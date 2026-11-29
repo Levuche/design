@@ -78,14 +78,22 @@ Before a release, check things that only bite in production:
    Kit's `docs/RELEASING.md` uses this annotated form; ui's README and
    every tag so far (ui v0.1.0 to v0.5.0, kit v0.1.0, v0.2.0) are plain
    `git tag vX.Y.Z`. Installs work the same; don't redo old tags.
-   Pushing tags is the owner's (or an agent the owner asked). Kit's release
+   Pushing tags is the owner's (or an agent the owner asked). A Claude
+   Duet cloud session can push branches but its tag push is refused (HTTP
+   403, 2026-11-29); don't look for another way, give the owner the exact
+   command with the merge commit's sha and wait. Kit's release
    workflow then publishes the GitHub release and checks the tag equals
    `package.json` and sits on `main`.
 5. Tags are never moved or deleted once used; fix with a new patch.
 6. Bump each consumer in its own PR (`chore/ui-x.y.z`, title "Use
-   @levuche/ui x.y.z"): `npm install github:Levuche/ui#vX.Y.Z`, read the
-   release's "An app must change", apply it, run that app's tests. Two
-   lines move in `package.json` and three in `package-lock.json`: the
+   @levuche/ui x.y.z"):
+   `npm install github:Levuche/ui#vX.Y.Z --package-lock-only --ignore-scripts`
+   (installs nothing). Name the
+   package on the command line: editing `package.json` and running plain
+   `npm install --package-lock-only` moves only the spec line and keeps the
+   old `version` and `resolved`. Read the
+   release's "An app must change", apply it, run that app's tests. One
+   line moves in `package.json` and three in `package-lock.json`: the
    `packages[""]` dependency spec, and under `node_modules/@levuche/ui` its
    `version` and `resolved` (`git+ssh://git@github.com/Levuche/ui.git#<sha>`).
    Prove the sha is the tag's commit:
@@ -105,8 +113,9 @@ issues against the merged PRs: the plan issues' boxes lag (app#45, web#83).
 ui/kit change merged → package release and tag → app/website bump PR into
 dev → app/website release. Never release an app that pins a package to
 `#dev`: app#74 did, and app#77 (2026-11-29) shipped ui from a dev commit to
-production. ui 0.6.0 (EditMode, BlockFrame) carries that code; the app moves
-to `#v0.6.0` in its own PR before its next release.
+production. ui 0.6.0 (EditMode, BlockFrame) carries that code: tagged
+v0.6.0 on 2026-11-29, and app#83 moves the app to it. Merge app#83 before
+the app's next release.
 
 ## Who approves
 
