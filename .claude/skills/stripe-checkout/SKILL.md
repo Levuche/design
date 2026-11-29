@@ -5,8 +5,8 @@ description: Stripe behind Buildbase for the $9 Levuche add-on - how checkout is
 
 # Stripe checkout
 
-> Shared skill. Canonical copy: `Levuche/design`
-> `.claude/skills/stripe-checkout/`. Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Levuche never calls Stripe directly. Buildbase holds the Stripe keys
 (Billing > Credentials) and starts Stripe Checkout when the app or website

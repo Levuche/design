@@ -1,6 +1,6 @@
 # Claude Code notes for this repo
 
-This repo is the Levuche brand, design tokens, design boards, and the canonical copy of the shared skills. It is public: never commit secrets, tokens, client or
+This repo is the Levuche brand, design tokens, design boards, and the only copy of the shared skills. It is public: never commit secrets, tokens, client or
 account ids, emails or anyone's personal data.
 
 ## Start here
@@ -16,17 +16,17 @@ account ids, emails or anyone's personal data.
 Whenever you fix, decide or find out something another session could run
 into, **update the matching skill in the same pull request** as the work,
 and say so in the PR under What changes. Skills live in
-`.claude/skills/<name>/SKILL.md`. Shared skills have their canonical copy here; edit them here and run
-`scripts/sync-skills.sh` to copy them into the other repos.
+`.claude/skills/<name>/SKILL.md`. The shared skills live only here: the
+other repos keep just their own skills and point here, so a shared change
+is made here once, in a PR into `main`.
 
-## This repo's own skills
+## This repo's own skill
 
-| Skill           | Use it for                                                                |
-| --------------- | ------------------------------------------------------------------------- |
-| `design-tokens` | Changing tokens, boards, logos and brand files, and syncing shared skills |
+| Skill           | Use it for                                                            |
+| --------------- | --------------------------------------------------------------------- |
+| `design-tokens` | Changing tokens, boards, logos and brand files, and the shared skills |
 
-Shared skills (same in every Levuche repo, listed in
-`.claude/skills/shared.txt`): `levuche-skills`, `levuche-map`,
+Shared skills (used by every Levuche repo): `levuche-skills`, `levuche-map`,
 `levuche-brand`, `levuche-design-system`, `levuche-release`,
 `levuche-live-check`, `levuche-sign-in-billing`, `buildbase`, `cloudflare`,
 `github`, `stripe-checkout`, `google-analytics`, `nextjs`, `testing`.

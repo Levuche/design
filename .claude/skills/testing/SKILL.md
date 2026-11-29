@@ -5,8 +5,8 @@ description: How Levuche code is tested and what CI runs - Playwright e2e with a
 
 # Testing
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/testing/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Official docs: Playwright `https://playwright.dev/docs/intro`, axe
 `https://github.com/dequelabs/axe-core-npm`, Vitest `https://vitest.dev`,

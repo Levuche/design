@@ -5,11 +5,8 @@ description: How sign-in works across levuche.com and app.levuche.com (one Build
 
 # Sign-in and billing
 
-> Shared skill. Canonical copy: `Levuche/design`
-> `.claude/skills/levuche-sign-in-billing/`. Change it there too (see
-> `levuche-skills`). Provider details: `buildbase`, `stripe-checkout`.
-> Full docs: `app/docs/AUTH.md`, `app/docs/SITES.md`,
-> `website/docs/BUILDBASE.md`.
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 ## Sign-in flow (both sites)
 

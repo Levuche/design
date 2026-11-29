@@ -5,8 +5,8 @@ description: Buildbase (@buildbase/sdk and the Buildbase console) as Levuche use
 
 # Buildbase
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/buildbase/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Levuche is its own product; Buildbase is a third-party service it uses for
 sign-in, workspaces, billing (Stripe), content, forms, email and analytics.

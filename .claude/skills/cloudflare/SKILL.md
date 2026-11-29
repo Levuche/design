@@ -5,8 +5,8 @@ description: Cloudflare as Levuche uses it - Workers built with OpenNext, wrangl
 
 # Cloudflare
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/cloudflare/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 ## Official docs
 

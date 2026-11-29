@@ -5,8 +5,8 @@ description: The Levuche brand - name and wordmark rules, logo files and how to 
 
 # Levuche brand
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/levuche-brand/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 The source of truth is the `Levuche/design` repo: `brand/` (logos, guide,
 favicons, social images, fonts, rollout checklist), `tokens/levuche-tokens.css`

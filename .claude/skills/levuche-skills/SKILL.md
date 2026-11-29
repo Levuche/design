@@ -5,8 +5,8 @@ description: How the Levuche skills work and the rule that keeps them growing. R
 
 # Levuche skills: what they are and how to keep them sharp
 
-> Shared skill. The canonical copy lives in `Levuche/design` at
-> `.claude/skills/levuche-skills/`. Edit it there, then sync it (below).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> Where skills live, below).
 
 Skills are the team's memory. A new session knows nothing about Levuche
 except what is in the repo, so everything we have learned the hard way
@@ -44,48 +44,47 @@ How to write it:
 
 ## Where skills live
 
-Every repo has `.claude/skills/<name>/SKILL.md`. Claude Code reads the
-`name` and `description` of each one and loads the full skill when a task
-matches, so the description must say **when** to use it.
+There is one copy of every skill. Nothing is copied between repos. Each
+skill's `description` says **when** to use it, so a session can pick the
+right one from the index below.
 
-**If your Skill tool doesn't list them, read the files.** A session that
-starts above the repos (cloud sessions with several repos start in their
-parent folder) gets each repo's `CLAUDE.md` but none of its skills in the
-Skill tool, even while working inside the repo (seen 2026-11-29). Then read
-`<repo>/.claude/skills/<name>/SKILL.md` with your file tools: this one,
-`levuche-map`, then the ones the tables below name for the job. Sessions
-that did this found what they needed in 5 to 200 seconds. A checkout on a
-branch cut before the skills merged has no `.claude/`: read them with
-`git show origin/dev:.claude/skills/<name>/SKILL.md`.
-
-- **Shared skills** apply to every repo: the owner's ways of working and
-  the providers we use. Their canonical copy is in `Levuche/design`
-  (default branch `main`, no `dev`, no build), and each other repo carries
-  an identical copy. The list is in `.claude/skills/shared.txt`.
+- **Shared skills** cover what more than one repo needs: what Levuche is
+  and its features, the repos and how they connect, brand, design tokens
+  and theme, sign-in and billing, releases, testing and the providers. They
+  live only in `Levuche/design`, `.claude/skills/<name>/SKILL.md` (default
+  branch `main`).
 - **Repo skills** start with the repo's name (`app-`, `website-`, `ui-`,
-  `kit-`, `design-`) and live only in that repo.
+  `kit-`, `design-`) and live only in that repo. Each repo's `CLAUDE.md`
+  lists its own and points here for the rest.
+
+### Reading them
+
+Skills load through `CLAUDE.md`, not on their own: a session that starts
+above the repos (cloud sessions with several repos start in their parent
+folder) gets each `CLAUDE.md` but none of the skills in its Skill tool
+(seen 2026-11-29), and a session in one repo never sees design's. So read
+the files: this one, `levuche-map`, then the ones the tables below name for
+the job. Sessions that did this found what they needed in 5 to 200 seconds.
+
+- **Design cloned beside the repo** (cloud sessions with all five, or your
+  own folder of clones): `../design/.claude/skills/<name>/SKILL.md`. Run
+  `git -C ../design pull` first if it may be old.
+- **Design not cloned**: clone it beside the repo
+  (`git clone https://github.com/Levuche/design ../design`; it is public),
+  or read one file from GitHub:
+  `gh api repos/Levuche/design/contents/.claude/skills/<name>/SKILL.md -H "Accept: application/vnd.github.raw"`.
 
 ### Changing a shared skill
 
-1. Make the change in the repo you are working in (same PR as the work).
-2. Copy it to `Levuche/design` too, in a `docs/<short-name>` branch and a
-   PR into `main`. With the repos cloned side by side:
-
-   ```sh
-   ../design/scripts/sync-skills.sh --pull app   # copy app's shared skills into design
-   ```
-
-3. Once the design PR merges, other repos pick it up the next time a
-   session runs the sync (`../design/scripts/sync-skills.sh` from design
-   copies every shared skill into each sibling repo), in a `docs/` branch
-   and a PR into `dev`. `--check` lists the copies that differ.
-
-If two sessions changed the same shared skill, merge both changes by hand;
-never drop someone else's lines.
+Change it in `Levuche/design`, in a `docs/<short-name>` branch and a PR
+into `main`, and link that PR from the PR with the work (which goes into
+`dev` in its own repo). Both say so under What changes. If two sessions
+changed the same skill, merge both changes by hand; never drop someone
+else's lines.
 
 ## The skills
 
-Shared (in every repo):
+Shared (only in `Levuche/design`):
 
 | Skill                     | Use it for                                                                  |
 | ------------------------- | --------------------------------------------------------------------------- |

@@ -5,8 +5,7 @@ description: How to prove a Levuche change works on the real sites after merge o
 
 # Checking it live
 
-> Shared skill. Canonical copy: `Levuche/design`
-> `.claude/skills/levuche-live-check/`. Change it there too (see
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
 > `levuche-skills`).
 
 "Done" means seen working on the real site, not "CI is green". Say what you

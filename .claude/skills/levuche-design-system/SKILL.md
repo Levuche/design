@@ -5,8 +5,7 @@ description: Levuche's design tokens and components - the two token families (--
 
 # Levuche design system
 
-> Shared skill. Canonical copy: `Levuche/design`
-> `.claude/skills/levuche-design-system/`. Change it there too (see
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
 > `levuche-skills`).
 
 ## Where things live

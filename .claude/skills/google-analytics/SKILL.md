@@ -5,8 +5,8 @@ description: Google Analytics 4 and Google Tag Manager on levuche.com and app.le
 
 # Google Analytics and Tag Manager
 
-> Shared skill. Canonical copy: `Levuche/design`
-> `.claude/skills/google-analytics/`. Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Official docs: Buildbase `/tracking/overview` and `/tracking/consent`
 (via `buildbase`), GA4 `https://support.google.com/analytics/answer/9304153`,

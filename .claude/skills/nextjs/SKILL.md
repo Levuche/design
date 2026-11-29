@@ -5,8 +5,8 @@ description: Next.js 16 App Router as the Levuche app and website run it on Clou
 
 # Next.js on Cloudflare (OpenNext)
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/nextjs/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Official docs: `https://nextjs.org/docs` (App Router),
 `https://opennext.js.org/cloudflare`, React `https://react.dev`. Check the

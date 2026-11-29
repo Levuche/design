@@ -1,6 +1,6 @@
 ---
 name: design-tokens
-description: Working in the Levuche/design repo - the token file and its version line, the canvas boards (.dc.html) and how they load tokens, brand assets (logos, favicons, social images, fonts, guide), the rollout checklist, the shared skills and the sync script, and the PR checklist. Use before changing a token, a board, a logo or brand file, or a shared skill in this repo.
+description: Working in the Levuche/design repo - the token file and its version line, the canvas boards (.dc.html) and how they load tokens, brand assets (logos, favicons, social images, fonts, guide), the rollout checklist, where the shared skills live, and the PR checklist. Use before changing a token, a board, a logo or brand file, or a shared skill in this repo.
 ---
 
 # The design repo
@@ -18,8 +18,7 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
 | `canvas/*.dc.html`, `canvas.json`                        | 34 boards exported from the hosted design canvas      |
 | `brand/logo/`, `favicon/`, `social/`, `fonts/`, `guide/` | brand assets                                          |
 | `brand/rollout-checklist.md`                             | launch, SEO, ownership and email checklist            |
-| `.claude/skills/`                                        | shared skills (canonical) and `shared.txt`            |
-| `scripts/sync-skills.sh`                                 | copies shared skills to sibling repos, or checks them |
+| `.claude/skills/`                                        | the shared skills (the only copy) and `design-tokens` |
 
 ## Changing a token
 
@@ -59,12 +58,10 @@ naming. Assets may not be reused outside Jagodana's products (`LICENSE`).
 
 ## Shared skills
 
-- Canonical copies live here. Edit, then from this repo with the others
-  cloned beside it: `scripts/sync-skills.sh` copies them into
-  `../app`, `../website`, `../ui`, `../kit`; `--check` lists differences;
-  `--pull <repo>` copies a repo's changed shared skills back here.
-- Add a new shared skill's name to `.claude/skills/shared.txt` and the
-  index in `levuche-skills`.
+- The shared skills live only here; the other repos keep just their own
+  and point here from `CLAUDE.md` (see `levuche-skills`).
+- A new shared skill goes in the index in `levuche-skills` and in the list
+  in each repo's `CLAUDE.md`.
 
 ## Known drift
 

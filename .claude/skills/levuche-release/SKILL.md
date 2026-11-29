@@ -5,9 +5,8 @@ description: How a Levuche change goes from a work branch to production - branch
 
 # Levuche release and deploy
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/levuche-release/`.
-> Change it there too (see `levuche-skills`). GitHub mechanics (rulesets,
-> checks, bypass) are in `github`.
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 ## One change
 

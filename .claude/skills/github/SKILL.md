@@ -5,8 +5,8 @@ description: GitHub as the Levuche repos use it - branch naming, rulesets and re
 
 # GitHub
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/github/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Official docs: `https://docs.github.com/en/actions` and
 `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets`.

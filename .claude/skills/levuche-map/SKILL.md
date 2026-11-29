@@ -5,8 +5,8 @@ description: Map of the whole Levuche product - what each of the five repos does
 
 # Levuche map
 
-> Shared skill. Canonical copy: `Levuche/design` `.claude/skills/levuche-map/`.
-> Change it there too (see `levuche-skills`).
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`).
 
 Levuche turns a creator's link in bio into a page (and later a shop) at
 `<handle>.levuche.page`. One page costs a $9 one-time add-on.
@@ -32,6 +32,22 @@ from app#74 (app#77 shipped that to production on 2026-11-29); ui 0.6.0 is
 the release to repin it to, before the next app release. The website is on
 `ui#v0.2.0`; both on `kit#v0.2.0`. Read the real pin with
 `git show origin/dev:package.json | grep levuche`.
+
+## What a creator can do today (R1, checked in code 2026-11-29)
+
+- Sign up or sign in once for levuche.com and the app (one shared
+  cookie); sign out in the app (levuche.com has no Sign out yet, app#15).
+- Pay the $9 add-on before a page goes live.
+- Claim a handle (reserved names refused) and start from a ready-made page.
+- Overview: the page's status, Edit, Publish and Copy link.
+- Editor: edit blocks in place; pictures up to 5 MB, kept in R2.
+- Publish, see versions, roll back, share a private preview link.
+- Take the page offline. Visitors can report a page; staff can pause it.
+- levuche.com: home, pricing, blog, docs, legal, contact form, web
+  analytics and Buildbase's cookie banner.
+
+What comes next is in the milestones (R2 Polish, R3 More pages) and the
+plan issues below. Update this list when a feature ships.
 
 ## Buildbase vs ours
 
