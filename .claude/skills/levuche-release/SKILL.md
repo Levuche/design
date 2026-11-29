@@ -37,9 +37,15 @@ description: How a Levuche change goes from a work branch to production - branch
 
 1. Make sure `dev` is green and checked on the dev site, signed in, phone and
    desktop, light and dark.
-2. PR from `dev` into `main`. App title `Release: <plain summary>`; body
-   lists the PRs released and says "Merge with a merge commit; that runs
-   the production deploy."
+2. PR from `dev` into `main` (an agent may open it; the owner merges).
+   Title `Release: <plain summary>` in both apps; body lists the PRs
+   released and says "Merge with a merge commit; that runs the production
+   deploy." List what reaches production with
+   `gh api repos/Levuche/<repo>/compare/main...dev --jq '.files[].filename'`
+   and say in the body whether it holds a migration, a `wrangler.jsonc`
+   change, a new secret or environment variable, or a CSP host. On the
+   release PR the deploy jobs show as skipped; that's expected (app#84,
+   website#97).
 3. **Merge commit**, never squash, so dev and main stay in step.
 4. The push to `main` deploys production (and applies migrations to the
    production D1). Watch the Deploy to Cloudflare run, then check the live
@@ -114,8 +120,8 @@ ui/kit change merged → package release and tag → app/website bump PR into
 dev → app/website release. Never release an app that pins a package to
 `#dev`: app#74 did, and app#77 (2026-11-29) shipped ui from a dev commit to
 production. ui 0.6.0 (EditMode, BlockFrame) carries that code: tagged
-v0.6.0 on 2026-11-29, and app#83 moves the app to it. Merge app#83 before
-the app's next release.
+v0.6.0 on 2026-11-29, app#83 moved the app to it on `dev`, and app#84
+releases that to production.
 
 ## Who approves
 

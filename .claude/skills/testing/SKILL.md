@@ -131,6 +131,11 @@ with the runner; to see one, reproduce locally (`npx playwright
 show-trace`) with the same project (`--project=phone`). A re-run job's
 first attempt is at `actions/runs/<id>/attempts/1/jobs`.
 
+A job that stops in `npm ci` with `ERR_SSL_CIPHER_OPERATION_FAILED` hit a
+download error on the runner, not a problem in the diff: re-run the failed
+jobs once (website#94's Preview link passed on its re-run). A second
+failure is a real one; read it.
+
 A Dependabot PR failing `npm ci` with "Missing … from lock file" has a
 broken lock (app#14 left out `ajv` and three more). The cause is
 Dependabot's newer npm leaving out `@buildbase/sdk`'s optional peer `ajv`,
