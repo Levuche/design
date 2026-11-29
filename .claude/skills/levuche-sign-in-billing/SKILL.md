@@ -23,7 +23,8 @@ description: How sign-in works across levuche.com and app.levuche.com (one Build
    because `router.refresh()` doesn't leave the `unauthorized()` boundary.
 
 Website: header shows "Sign in" + "Get started" (a real link to
-`/dashboard` that also calls `signIn`), or "Dashboard" when signed in.
+`/dashboard` that also calls `signIn`), or "Sign out" + "Dashboard" when
+signed in.
 `/dashboard` 307s to the app, carrying `?ref=`.
 
 ## Sign-out (both sites)
@@ -32,15 +33,15 @@ Website: header shows "Sign in" + "Get started" (a real link to
    from the browser (`POST /api/v1/public/logout`, `x-session-id`), then
    calls `onSignOut` → `POST /api/auth/signout`. The SDK clears local state
    **even when its revoke fails**.
-2. App `/api/auth/signout` only clears the cookie, with
-   `Domain=levuche.com` + `Max-Age=0` and the old host-only one. It doesn't
-   end the session at Buildbase itself, so if the browser's revoke fails the
-   session stays valid (up to 30 days) in any copy of the cookie (app#15).
+2. App `/api/auth/signout` ends the session at Buildbase itself
+   (`endSession()`, app#80) and clears the cookie, with
+   `Domain=levuche.com` + `Max-Age=0` and the old host-only one.
 3. levuche.com reads no cookie (or a 401 from Buildbase if a copy remains)
    and shows signed out on its next load. An open tab updates only on reload.
-4. levuche.com has the same `/api/auth/signout` (cookie only, no server
-   revoke) but **no Sign out control**: signed in, its header shows only
-   "Dashboard". Signing out "on levuche.com" needs a button there first.
+4. levuche.com's header has "Sign out" (SDK `signOut()`, same flow), and
+   its `/api/auth/signout` ends **every** copy of the session the browser
+   sent at Buildbase (`endSession()`), then clears the cookie (website,
+   app#15).
 5. Tests: app `e2e/auth.spec.ts` (cookie cleared, session ended); the
    stand-in's `.../logout` ends any `e2e-` session but
    the shared `e2e-session`. Localhost cookies have no `Domain`, so the
@@ -131,9 +132,10 @@ successUrl, cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   button and switcher hang.
 - Before website#65 (2026-11-26) levuche.com set a **host-only**
   `bb-session-id` (30 days). The app can't clear another host's host-only
-  cookie, so for someone holding one, app sign-out leaves levuche.com
-  signed in with that older session until it lapses or they sign in again
-  there (the website's sign-in expires it).
+  cookie. levuche.com's `/api/auth/session` now expires it on every check
+  and answers with the **last** copy the browser sent (the newer, shared
+  one). Read duplicates from the raw `Cookie` header (`sessionIdsIn()`):
+  Next's `request.cookies` keeps only the last value of a name.
 - Referral codes live in each site's local storage; links into the app must
   carry `?ref=` (kit `withReferral`, `forwardReferral`).
 
