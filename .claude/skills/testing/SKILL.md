@@ -83,9 +83,10 @@ plugin.
 
 `e2e/a11y.ts` `expectNoA11yViolations(page, include?)`: axe tags wcag2a,
 wcag2aa, wcag21a, wcag21aa, wcag22aa; fails on serious and critical. Wait
-for a non-empty title first. The website excludes `.saas-os-ui` (the
-Buildbase widget), so nothing Buildbase draws, the cookie banner included,
-is checked; test anything of ours inside it with its own axe call. axe counts opacity, so a button caught in its 150 ms
+for a non-empty title first. The website leaves out `.saas-os-ui` (the
+Buildbase widget) unless called with `{ buildbase: true }`; the cookie
+banner is checked that way on its copy in the `/ui` gallery
+(`e2e/cookies.spec.ts`). axe counts opacity, so a button caught in its 150 ms
 fade from `disabled:opacity-60` fails colour contrast (app#46): wait for the
 control to be enabled, or for `document.getAnimations()` to finish, before
 running axe.
@@ -104,6 +105,9 @@ running axe.
 - Clipboard: `context.grantPermissions(['clipboard-read', 'clipboard-write'])`
   before reading `navigator.clipboard`; the app's copy test is in
   `e2e/sites.spec.ts`.
+- Computed colours: compare against the token's exact `rgb()`, and wait
+  with `expect.poll` where the element has a colour transition (the SDK's
+  switch fades, so a read right after Space catches it half way).
 - Wait for the checkout page before pressing Pay in the buy test.
 - No sideways scroll at phone, tablet and desktop is a tested rule.
 - No test sends a real message, sign-up or payment, or reaches a real

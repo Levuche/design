@@ -44,10 +44,18 @@ Tag Manager `https://support.google.com/tagmanager`.
   `data-lv="dark"`.** The website maps it in `globals.css`
   (`[data-lv='dark'] .saas-os-ui`). The app has no `.saas-os-ui` overrides
   (2026-11-29), so its banner and dialogs are Buildbase's slate, light only.
-- As shipped it is a full-width strip in the page colour, with 32 to 36 px
-  buttons, a 2 px ring and an "off" switch near 1.3:1, and it covers the
-  footer. The website's axe check excludes `.saas-os-ui`, so it was never
-  checked.
+- Buildbase's default is a full-width strip in the page colour, with 32 to
+  36 px buttons, a 2 px ring and an "off" switch near 1.3:1, covering the
+  footer. The website (website#91) wraps it in
+  `src/components/cookie-banner.tsx` as a card in the start corner, styled
+  in `globals.css` "Cookie banner", with equal Reject all and Accept all,
+  and keeps room for it at the end of the page. Its look, keyboard use and
+  axe are tested on the copy in the `/ui` gallery. Where it sits and its
+  wording are still the owner's call (Levuche/design#6).
+- The `.saas-os-ui` HSL triplets in the website's `globals.css` round the
+  tokens, so `hsl(var(--primary))` comes out a shade off (rgb 36 38 122 for
+  36 37 122). Where the colour must be the token, set it with
+  `var(--lv-*)` itself, as the banner's buttons and switch do.
 - The SDK's own classes (`.saas-os-ui .h-9`…) are unlayered and two classes
   deep: Tailwind utilities passed in `className` lose to them, so style it
   in plain CSS starting `.saas-os-ui` with one more class. Such rules depend
