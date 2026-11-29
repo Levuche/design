@@ -28,7 +28,9 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
    names. Boards load their stylesheet from a canvas blob id
    (`/_blob/<id>`), so a hand edit doesn't reach them until the canvas
    re-exports (which changes every board's link and README's quoted id).
-   Say which you did in the PR.
+   Until then a new token is undefined on the boards; show it with a hex
+   swatch. Say which you did in the PR. `canvas.json` repeats each board's
+   title, so change it with the board.
 3. List the matching change for kit (`--lv-*`) or ui (`--site-*`) in the PR
    and make it there (`levuche-design-system`).
 4. Checklist: new version line, light and dark, WCAG 2.2 AA contrast, no
@@ -44,7 +46,9 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
 - Sticky notes mark what's Buildbase's and what's ours (dashboard: overview,
   inbox, short links, handle and domain are ours; account, members,
   billing are Buildbase's).
-- Only variables in markup; hex only in inline logos and accent swatches.
+- The colours board is the Brand board (`Brand.dc.html`, page
+  "0 · Tokens"); its swatches are hex. Elsewhere use only variables in
+  markup; hex only in inline logos.
 - Copy on boards is placeholder (`[BRACKETS]`, sample creator Desi Origins).
 
 ## Brand files
