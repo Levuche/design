@@ -41,6 +41,10 @@ plugin.
 - Unit: `node --test "src/**/*.test.ts" "sites/**/*.test.ts"` with
   `node:test` and `node:assert/strict`, beside the code. Node strips types,
   so tested files use relative `.ts` imports and no Next.
+- A unit test that needs @levuche/ui (its link checks, embeds, blocks)
+  loads it through `src/test/load-ui.ts` with `ui-hooks.mjs`, which compile
+  ui with the TypeScript already installed. No extra test dependency
+  (added in app PR #87, paste a link).
 - D1 tests apply all migrations to a throwaway local database
   (`wrangler d1 migrations apply DB --local --persist-to <tmp>`, then
   `getPlatformProxy`).
