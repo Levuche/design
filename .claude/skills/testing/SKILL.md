@@ -91,6 +91,13 @@ fade from `disabled:opacity-60` fails colour contrast (app#46): wait for the
 control to be enabled, or for `document.getAnimations()` to finish, before
 running axe.
 
+## Design lint and audit
+
+UI changes also pass the design floor in `levuche-design-system`: run
+Hallmark's static `sloplint` on the changed folder and fix every FAIL. For
+how pages render at 320 to 1920 px, run website's **Design audit** workflow
+(GitHub Actions has Chrome; cloud sessions don't) and read the job summary.
+
 ## Writing good tests (lessons)
 
 - Prefer roles and labels with exact names:

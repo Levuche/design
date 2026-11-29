@@ -12,7 +12,7 @@ description: Levuche's design tokens and components - the two token families (--
 
 | What                              | Where                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| Token source (v1.1)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
+| Token source (v1.2)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
 | Type, spacing, radius, components | `design/canvas/Brand.dc.html`, `Atoms.dc.html` (boards)                    |
 | Content length limits             | `design/canvas/Templates.dc.html`                                          |
 | Product theme for apps (`--lv-*`) | `kit/src/theme.css` → `@levuche/kit/theme.css`                             |
@@ -66,44 +66,49 @@ cards) is in the ui repo's `ui-blocks` skill. A theme only accepts plain
 colour values (`isSafeColor`); `fixContrast(theme)` repairs a creator's
 choice.
 
-## Type
+## Type (one scale, look A)
 
-- Design boards: Display 56/700, H1 36, H2 24, H3 19, Body 17 (line-height
-  1.6), Label 14/600, Caption 13, Control 15/600-700, Badge 13/600. (The
-  Brand board's "Title 22" disagrees with Atoms' H2 24/H3 19; Atoms wins.)
-- **levuche.com** uses kit's page scale: `text-display` clamp(34-48),
-  `text-h1` clamp(30-40), `text-h2` clamp(26-36), `text-h3` 20, `text-h4`
-  18, `text-lead`, `text-body` 16, `text-ui` 15, `text-caption` 13,
-  `text-price` 40, `text-logo` 22.
-- **The app** is a tool and uses a smaller product scale (app#62):
+The owner picked look A on 29 Nov 2026: the navy, amber and Sora we have,
+on one scale shared by levuche.com and the app. Kit 0.3 carries it. Five
+sizes, nothing in between:
 
-| Utility         | Value               | Use                                   |
-| --------------- | ------------------- | ------------------------------------- |
-| `text-title`    | 20px/1.25, 700      | a screen's h1                         |
-| `text-title-lg` | clamp(24-28px), 700 | a step on its own (sign in, 404, new) |
-| `text-section`  | 17px/1.3, 700       | h2 inside a screen, editor panels     |
-| `text-item`     | 15px/1.4, 700       | card or list item title               |
-| `text-copy`     | 15px/1.6            | running text                          |
-| `py-page`       | clamp(20-32px)      | above/below a screen                  |
-| `p-box`         | 16px                | inside a card                         |
-| `rounded-box`   | 14px                | card corners                          |
+| Utility        | Size        | Use                                                       |
+| -------------- | ----------- | --------------------------------------------------------- |
+| `text-display` | 36 to 52 px | the home page's main heading only                         |
+| `text-title`   | 22 to 28 px | a page's or section's heading, a screen's title           |
+| `text-lead`    | 17 px       | the line under a heading; card and item titles (bold)     |
+| `text-body`    | 15 px       | running text, menus, buttons, fields (16 on touch fields) |
+| `text-small`   | 13 px       | hints, badges, captions, small print                      |
 
-Keep these app preset names **out of `cn()`** (kit's tailwind-merge
-doesn't know them and may drop them); put them in plain `className`
-strings. A creator page drawn inside the app goes back to `text-base`.
+- Sora 700 for headings, 400 for text, 600 for buttons and labels. Line
+  height 1.6 for running text, about 1.1 to 1.2 for headings.
+- Kit's older names stay as aliases (`text-h1`, `text-h2` = title;
+  `text-h3`, `text-h4` = lead bold; `text-ui` = body; `text-caption` =
+  small; `text-price` = display). New code uses the five names.
+- The app's own presets (`text-title` 20, `text-section` 17, `text-item`
+  15, `text-copy` 15, `rounded-box` 14, `p-box` 16, in app globals.css)
+  move onto kit's names as the app adopts kit 0.3; until then keep them out
+  of `cn()` (kit's tailwind-merge doesn't know them).
+- No tracked capitals for labels: sentence case, `text-small font-semibold`.
+- Long text stays under about 68 characters a line (`max-w-measure`).
+- The design boards (Display 56, H1 36, H2 24, H3 19, Body 17) are older
+  than this scale; the table above wins.
 
 ## Space, size, shape
 
-- 4 px grid: 8, 12, 16, 24, 32, 48, 64, 96. Gutter `px-gutter`
-  clamp(16-32px).
+- Spacing in steps of 8: 8, 16, 24, 32, 48, 64, 96, 120 (4 only inside a
+  control). Gutter `px-gutter` 16 to 32, `py-section` 64 to 120 between
+  page bands, `p-card` 24 inside a card, `gap-split` 32 to 64 between
+  columns.
 - Containers (kit): `max-w-layout` 1240, `max-w-article` 820, `max-w-form`
   520, `max-w-narrow` 440, `max-w-measure` 68ch. `max-w-site` is the
   creator column (ui); don't reuse it for product screens.
-- Radii: 12 inputs and icon buttons, 20 cards (`rounded-card`), 28 hero,
-  999 buttons and badges; kit also has `rounded-tile` 10, `rounded-panel` 24.
+- Corners: 12 for fields, icon buttons and tiles (`rounded-tile`), 16 for
+  cards and panels (`rounded-card`, `rounded-panel`), 999 for buttons and
+  badges. `rounded-device` 40 is the phone drawing only.
 - Controls (kit and ui share the names, change both together):
-  `min-h-control` 40 px mouse / 44 touch, `control-md` 44/48,
-  `control-lg` 48/52.
+  `min-h-control` 44 px mouse / 48 touch, `control-md` 48/52,
+  `control-lg` 52/56. Nothing anyone taps is under 44 px.
 - Devices: phone 390, tablet 834 (editor uses 820), desktop 1440 (editor
   preview 1200).
 
@@ -128,15 +133,47 @@ outline, destructive, ghost, link`, `loading` prop.
 
 ## Focus, motion, accessibility
 
-- Focus ring: `outline: 3px solid var(--lv-accent)`, offset 3px. Inputs on
-  focus: 2px `--lv-primary` border plus a 3px `--lv-accent-soft` ring.
-- Motion: fade up 240 ms ease-out; nothing moves under
-  `prefers-reduced-motion`. Hover lift shadow is hard-coded on Atoms
-  (`0 6px 16px rgba(20,21,74,.28)`), not a token.
+- Focus ring: `outline: 3px solid var(--lv-focus)`, offset 2px (navy on
+  light, amber on dark; kit sets it on `:focus-visible`). It shows at once,
+  never animates, and is never removed without a replacement. Not
+  `--lv-accent`: amber on white is 1.75:1 and fails.
+- Field edges use `--lv-field-border` (shadcn `--input`), 3:1 or better on
+  every surface; `--lv-border` is for card edges and dividers only.
+- Motion: fade up 240 ms ease-out; animate `opacity` and `transform` only,
+  never `transition: all` or width and height. Nothing moves under
+  `prefers-reduced-motion`. Hover lift is `shadow-lift`.
+- `overflow-x: clip` on html and body; headings get `text-wrap: balance`.
 - Every screen ships light **and** dark. Touch targets ≥44 px. WCAG 2.2 AA
   contrast. Semantic HTML: `role="status"`/`alert`, `aria-invalid`,
   `aria-describedby`, labels, `aria-pressed` toggles.
 - Never white on amber. Never `--lv-brand` as text on dark.
+
+## Design floor (check before a PR)
+
+A screen isn't done until it passes these. They are adapted from Hallmark's
+gates (github.com/nutlope/hallmark, MIT licence, © its authors), in our own
+words and values:
+
+1. Colours, sizes, spacing and corners come from tokens and kit presets, not
+   pixel values in class lists.
+2. One focus ring, as above; field edges at 3:1.
+3. 44 px for anything tapped, with room between neighbours.
+4. Text from the five sizes; no tracked capitals; about 68 characters a line.
+5. A screen says one thing: about 80 words above the fold on a phone, one
+   main action.
+6. No sideways scroll at 320 px; nothing clipped or overlapping from 320 to
+   1920 px.
+7. Motion as above, with a reduced-motion fallback.
+
+**Lint:** run Hallmark's `sloplint` before pushing UI work. Static, from a
+clone of Hallmark at the pinned commit in website's
+`.github/workflows/design-audit.yml`:
+`node <hallmark>/skills/hallmark/scripts/sloplint.mjs src/`. FAIL lines
+must be fixed; REFLEX and WARN are judgement. The rendered check (8 widths,
+screenshots) needs Chrome, which cloud sessions can't download: run website's
+**Design audit** workflow (Actions, Run workflow, optional URLs) and read
+its summary and the `design-audit` artifact. Signed-in app screens answer
+401 to it; check those with the app's e2e stand-in.
 
 ## Changing a token (the flow)
 
@@ -158,7 +195,7 @@ outline, destructive, ghost, link`, `loading` prop.
 - Check the colour table before adding a token: `success`, `success-bg`
   and the other states already exist.
 - tailwind-merge must know custom utilities (kit and ui `cn.ts`), or
-  `text-h1 text-lv-text-2` drops the colour.
+  `text-title text-lv-text-2` drops the colour.
 - In CSS, use `var(--levuche-control)` (and `-md`, `-lg`), not
   `var(--spacing-control)`: kit defines the `--spacing-*` names in
   `@theme inline`, which Tailwind inlines into its utilities and never

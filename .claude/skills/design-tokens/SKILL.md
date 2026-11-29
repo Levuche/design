@@ -14,7 +14,7 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
 
 | Path                                                     | What                                                  |
 | -------------------------------------------------------- | ----------------------------------------------------- |
-| `tokens/levuche-tokens.css`                              | the only token file (v1.1 in its first-line comment)  |
+| `tokens/levuche-tokens.css`                              | the only token file (v1.2 in its first-line comment)  |
 | `canvas/*.dc.html`, `canvas.json`                        | 34 boards exported from the hosted design canvas      |
 | `brand/logo/`, `favicon/`, `social/`, `fonts/`, `guide/` | brand assets                                          |
 | `brand/rollout-checklist.md`                             | launch, SEO, ownership and email checklist            |

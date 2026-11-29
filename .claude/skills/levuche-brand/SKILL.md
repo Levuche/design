@@ -105,7 +105,7 @@ or key in a board, seed file, test or screenshot; the repos are public.
 
 ## Pitfalls
 
-- The brand guide and Brand board say tokens v1.0; the token file is v1.1.
+- The brand guide and Brand board say tokens v1.0; the token file is v1.2.
   Trust the token file.
 - `--lv-brand` stays navy in dark mode: don't use it for text or buttons on
   a dark background, use `--lv-primary`.
