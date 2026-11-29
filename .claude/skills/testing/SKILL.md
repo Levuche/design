@@ -125,8 +125,16 @@ failures are printed there as JSON (rule and nodes). The app's workflows
 upload no artifacts, so the traces Playwright keeps on failure are lost
 with the runner; to see one, reproduce locally (`npx playwright
 show-trace`) with the same project (`--project=phone`). A re-run job's
-first attempt is at `actions/runs/<id>/attempts/1/jobs`. A Dependabot PR failing `npm ci` with "Missing
-… from lock file": merge `dev` in, `npm install`, commit the lock.
+first attempt is at `actions/runs/<id>/attempts/1/jobs`.
+
+A Dependabot PR failing `npm ci` with "Missing … from lock file" has a
+broken lock (app#14 left out `ajv` and three more). Redo the bump on a
+`fix/` branch from today's `dev` (its own branch may be far behind):
+change `package.json`, then
+`npm install --package-lock-only --ignore-scripts` rewrites only the lock
+and installs nothing, so it needs no yes for installs. Check it with
+`npm ci --dry-run --ignore-scripts`, open the PR and say it replaces the
+Dependabot one (app#82).
 
 ## When you learn something
 
