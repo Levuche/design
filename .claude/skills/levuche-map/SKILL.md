@@ -28,8 +28,9 @@ sees block classes. Change a block or the theme in `ui`/`kit`, never in an
 app or `node_modules`.
 
 Known drift (check before relying on it): the app pinned `@levuche/ui#dev`
-from app#74 (app#77 shipped that to production on 2026-11-29); ui 0.6.0 is
-the release to repin it to, before the next app release. The website is on
+from app#74 (app#77 shipped that to production on 2026-11-29). ui v0.6.0
+was tagged on 2026-11-29 and app#83 moves the app to it; until that merges,
+dev still pins `#dev`. The website is on
 `ui#v0.2.0`; both on `kit#v0.2.0`. Read the real pin with
 `git show origin/dev:package.json | grep levuche`.
 

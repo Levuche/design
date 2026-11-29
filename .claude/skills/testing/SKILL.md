@@ -132,7 +132,12 @@ show-trace`) with the same project (`--project=phone`). A re-run job's
 first attempt is at `actions/runs/<id>/attempts/1/jobs`.
 
 A Dependabot PR failing `npm ci` with "Missing … from lock file" has a
-broken lock (app#14 left out `ajv` and three more). Redo the bump on a
+broken lock (app#14 left out `ajv` and three more). The cause is
+Dependabot's newer npm leaving out `@buildbase/sdk`'s optional peer `ajv`,
+which Node 22's npm requires, so expect it on most Dependabot lock bumps in
+app and website (website #76 to #78 and #95, 2026-11-29). Never merge one
+with red checks: #95 was, and every check on website `dev` failed until
+website#96 rewrote the lock with the command below on a `fix/` branch. Redo the bump on a
 `fix/` branch from today's `dev` (its own branch may be far behind):
 change `package.json`, then
 `npm install --package-lock-only --ignore-scripts` rewrites only the lock
