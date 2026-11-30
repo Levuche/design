@@ -30,8 +30,9 @@ app or `node_modules`.
 Known drift (check before relying on it): the app pinned `@levuche/ui#dev`
 from app#74 (app#77 shipped that to production on 2026-11-29). ui v0.6.0
 was tagged on 2026-11-29 and app#83 moved the app's `dev` to
-`ui#v0.6.0`; app#84 releases it. The website is on
-`ui#v0.2.0`; both on `kit#v0.2.0`. Read the real pin with
+`ui#v0.6.0`; app#84 releases it. The website is on `ui#v0.2.0`, and
+website#108 moves its `dev` to `ui#v0.7.1`; both on `kit#v0.2.0`. Read the
+real pin with
 `git show origin/dev:package.json | grep levuche`.
 
 ## What a creator can do today (R1, checked in code 2026-11-29)
