@@ -1,6 +1,6 @@
 ---
 name: levuche-design-system
-description: Levuche's design tokens and components - the two token families (--lv-* product, --site-* creator pages), every colour value light and dark, type, spacing, radii, focus, motion, control sizes, the app's sizing presets, kit and ui presets, buttons, inputs, badges, icons, accessibility rules, and how a token change travels from design to kit/ui to the apps. Use before styling any screen, adding a colour, size or component, building dashboard or editor layout, or changing a token.
+description: Levuche's design tokens and components - the two token families (--lv-* product, --site-* creator pages), every colour value light and dark, type, spacing, radii, focus, motion, control sizes, the app's sizing presets, kit and ui presets, buttons, inputs, badges, icons, accessibility rules, and how a token change travels from design to kit/ui to the apps. Use before styling any screen, adding a colour, size or component, building dashboard, editor or settings layout (tabs, sheets, settings rows, one main action), or changing a token.
 ---
 
 # Levuche design system
@@ -174,6 +174,50 @@ screenshots) needs Chrome, which cloud sessions can't download: run website's
 **Design audit** workflow (Actions, Run workflow, optional URLs) and read
 its summary and the `design-audit` artifact. Signed-in app screens answer
 401 to it; check those with the app's e2e stand-in.
+
+## Screen layout (product screens)
+
+The owner chose these for the app on 30 Nov 2026, for creators rather
+than developers (app#91, app#93). Follow them on any new screen in the app,
+and on levuche.com where they fit.
+
+- **Few places.** A creator's page has three tabs: Home, Page (the editor)
+  and Settings. New things go inside one of them, not into a new menu entry
+  or a side menu. Phone and desktop show the same three tabs.
+- **One main action per screen**, in `primary`; everything else is
+  `outline` or `quiet`. The same action is never offered twice on one
+  screen (one Publish, one Add, one Get started in view at a time).
+- **Home says what's next.** One card for the next step, in a fixed order
+  (put a taken-down page back online, publish changes visitors don't see
+  yet, finish setting up), then the live link. Not a grid of every feature.
+- **Settings is one screen of rows.** Each row is a `<details>` with a
+  title and a one-line summary of the current value, opening in place. Four
+  rows in view; the rest under **More**. Rare or risky things (taking a page
+  down, deleting) sit last under More. Deep links open a row with `?open=`.
+- **Open in place, don't navigate.** Editing a section opens it in the list
+  (an accordion, one open at a time). Short tasks that need focus (add a
+  section, publish) are a sheet: a native modal `<dialog>` that rises from
+  the bottom on a phone and sits centred on larger screens, with a title,
+  a Close button, Escape and a tap outside to close. Never put `flex` on
+  the dialog itself; put it on a child.
+- **After making something, land where you work on it** (the editor after
+  making a page), not on a summary screen.
+- **Phone editor bar.** Below `lg`, the editor's Preview or Edit toggle,
+  its save state and Publish sit in a bar fixed to the bottom; give the
+  screen bottom padding (`max-lg:pb-24`) so nothing hides under it, and lift
+  other floating things above it.
+- **Undo over confirm.** Removing something happens at once with an Undo
+  (about 10 seconds, and Ctrl+Z); keep a confirm step only for what can't
+  be undone, like deleting a page.
+- **Creators' words.** "Page" not "site", "section" not "block". Say what
+  happens next in plain words ("Update your page" once a page has been
+  published, not "Publish" again).
+- **Less scrolling.** About 80 words above the fold on a phone (Design
+  floor 5). Long help goes behind a Help link, not on the screen.
+- **Trap:** Chrome doesn't run animations inside a closed `<details>`, so
+  waiting on every `document.getAnimations()` to finish hangs; skip ones
+  whose target isn't drawn (`checkVisibility()`), as app's `e2e/a11y.ts`
+  does.
 
 ## Changing a token (the flow)
 
