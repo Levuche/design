@@ -15,7 +15,7 @@ canvas/            Every artboard from the Levuche design canvas, plus its index
 tokens/
   levuche-tokens.css   Design tokens v1.2 (--lv-* for product UI, --site-* for creator sites)
 brand/             Brand kit: logo, favicon set, social images, brand guide,
-                   Sora font files and the levuche.com rollout checklist
+                   Sora font files, email words and the levuche.com rollout checklist
 ```
 
 The `.dc.html` files are design-canvas artboards. They load `./support.js` and a stylesheet at `/_blob/4d3230c7f0c56e1f37d88a4aaef2bc1b`, which the canvas serves; that stylesheet is the same file as `tokens/levuche-tokens.css`.
@@ -24,10 +24,10 @@ The `.dc.html` files are design-canvas artboards. They load `./support.js` and a
 
 | Page | Boards |
 | --- | --- |
-| 0 · Tokens | Brand |
+| 0 · Tokens | Brand, Emails (sign-in code, welcome, receipt, launch; words in `brand/email/`), ShareImage (the 1200x630 share image, dark and light) |
 | 1–4 · System | Atoms, Molecules, Organisms, Templates |
-| Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout) |
-| Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states) |
+| Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout), CookieBanner (the consent card on phone, tablet and desktop) |
+| Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states), BuyFlow (buying a page before it goes live, the not-live-yet page), PageDownFlow (taking a page down, putting it back, deleting it and bringing it back), PagesFlow (more than one page: pick, add, page settings, publishing the changes), ReportsFlow (reports and pauses: the team’s screen, the paused page for its creator and visitors), PacksFlow (section packs: locked sections, buying a pack, which packs a page has), SocialConnectFlow (filling cards from a pasted link, connecting and disconnecting a social account) |
 | Editor | EditorDesktop/Tablet/Phone, EditorStates (phone editor sheets, insert tabs, publish error, unsaved changes, rollback), EditorGrid (arranging sections on the 10-column grid per screen) |
 | Creator site | SiteDesktop/Tablet/Phone, PackDesktop/Tablet/Phone, SitePagesFlow (video, contact sent and error, document, order and download, 404, removed, suspended, report) |
 | Source pages | Main, Dashboard, Inbox, Editor, SiteHome, Pack (the components the device boards import) |

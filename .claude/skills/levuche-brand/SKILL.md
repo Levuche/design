@@ -1,6 +1,6 @@
 ---
 name: levuche-brand
-description: The Levuche brand - name and wordmark rules, logo files and how to use them, colours and the amber rule, Sora, voice and copy style, placeholders, ownership lines, favicons, share images, page titles. Use before writing any copy people see, placing a logo, naming the product, adding a favicon or share image, or reviewing a screen for brand.
+description: The Levuche brand - name and wordmark rules, logo files and how to use them, colours and the amber rule, Sora, voice and copy style, placeholders, ownership lines, favicons, share images, page titles, emails. Use before writing any copy people see or an email, placing a logo, naming the product, adding a favicon or share image, or reviewing a screen for brand.
 ---
 
 # Levuche brand
@@ -99,9 +99,26 @@ or key in a board, seed file, test or screenshot; the repos are public.
 - Favicons and head snippet: `brand/favicon/` (`head-snippet.html`,
   `site.webmanifest`). Share image 1200×630: `brand/social/levuche-og-1200x630.png`;
   the website makes one per page with `scripts/share-images/make.py`.
+  The template behind both (layout, sizes, dark and light) is the Share
+  image board and `brand/social/template/make.py`, which makes one from a
+  title. Dark (navy) is the default; light puts the label on an amber pill,
+  never amber text on white. Change the two scripts' layout together.
 - Canonicals point at `https://levuche.com/...`; creator pages at their own
   `levuche.page` address. Nothing points at dev, previews or Buildbase.
 - Public addresses are `@levuche.com` role addresses; never a person's.
+
+## Emails
+
+- The words of every email Buildbase sends for Levuche live in
+  `brand/email/` (one Markdown file per template: sign-in code, welcome,
+  receipt, launch) and are drawn on the Emails board. Change the file and
+  the board together, then paste into Buildbase (Messaging > Templates).
+- Buildbase sends an unknown or empty merge tag as an empty string, silently.
+  Name each `[BRACKETED]` spot with the tag the template editor lists, and
+  send yourself a test.
+- No code in a subject line, no link and code in one email, one button at
+  most, the ownership footer on every email, and `{{unsubscribe}}` plus the
+  postal address on campaign mail.
 
 ## Pitfalls
 
