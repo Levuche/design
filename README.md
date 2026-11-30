@@ -27,7 +27,7 @@ The `.dc.html` files are design-canvas artboards. They load `./support.js` and a
 | 0 · Tokens | Brand |
 | 1–4 · System | Atoms, Molecules, Organisms, Templates |
 | Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout) |
-| Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states), BuyFlow (buying a page before it goes live, the not-live-yet page), PageDownFlow (taking a page down, putting it back, deleting it and bringing it back), PagesFlow (more than one page: pick, add, page settings, publishing the changes) |
+| Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states), BuyFlow (buying a page before it goes live, the not-live-yet page), PageDownFlow (taking a page down, putting it back, deleting it and bringing it back), PagesFlow (more than one page: pick, add, page settings, publishing the changes), ReportsFlow (reports and pauses: the team’s screen, the paused page for its creator and visitors) |
 | Editor | EditorDesktop/Tablet/Phone, EditorStates (phone editor sheets, insert tabs, publish error, unsaved changes, rollback) |
 | Creator site | SiteDesktop/Tablet/Phone, PackDesktop/Tablet/Phone, SitePagesFlow (video, contact sent and error, document, order and download, 404, removed, suspended, report) |
 | Source pages | Main, Dashboard, Inbox, Editor, SiteHome, Pack (the components the device boards import) |
