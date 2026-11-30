@@ -306,6 +306,14 @@
 "title": "Dashboard settings and empty states: light and dark",
 "page": "dashboard"
 },
+"BuyFlow.dc.html": {
+"x": 0,
+"y": 12590,
+"w": 1680,
+"h": 5520,
+"title": "Buying your page before it goes live, phone and desktop: light and dark",
+"page": "dashboard"
+},
 "EditorStates.dc.html": {
 "x": 0,
 "y": 5950,
@@ -372,6 +380,7 @@
 "Templates.dc.html",
 "OnboardingFlow.dc.html",
 "SettingsFlow.dc.html",
+"BuyFlow.dc.html",
 "EditorStates.dc.html",
 "SitePagesFlow.dc.html",
 "MarketingPages.dc.html"
@@ -417,6 +426,14 @@
 "fill": "blue",
 "page": "marketing"
 },
+"s-cookie": {
+"x": 1780,
+"y": 13010,
+"w": 440,
+"text": "Cookie banner (Levuche/design#6): Buildbase's CookieBanner, styled by the website.\n\u2022 A card at the bottom of the window, on the start side, 16 px from the edges, up to 544 px wide\n\u2022 Reject all and Accept all look the same; Choose is the outline button\n\u2022 The page keeps room at its end, so the card never covers the footer or the focused link\n\u2022 Words are Buildbase's own; Cookie settings in the footer opens it again\n\u2022 Shows only while something needs consent (web analytics or a tag)",
+"fill": "blue",
+"page": "marketing"
+},
 "t-dashboard": {
 "x": 0,
 "y": -300,
@@ -431,6 +448,14 @@
 "w": 440,
 "text": "From BuildBase, not redesigned:\n\u2022 Workspace switcher (one workspace = one site)\n\u2022 Members, invites, roles and permissions\n\u2022 Account, profile, security, sessions\n\u2022 Plans, billing, credits and invoices\n\u2022 Products, files and releases editor (ItemEditor, SellerItems)\n\u2022 Sales and orders (SellerSales, SellerHome)\n\u2022 Stripe Connect seller onboarding\n\nOurs: site overview, inbox, short links, handle and domain settings.",
 "fill": "blue",
+"page": "dashboard"
+},
+"s-flows": {
+"x": 1760,
+"y": 12590,
+"w": 440,
+"text": "Flows drawn from the app as it works (Levuche/design#8): the Home, Page and Settings tabs, one main button per screen, sheets for short tasks. Prices are placeholders; Buildbase's checkout and billing screens aren't redesigned.",
+"fill": "yellow",
 "page": "dashboard"
 },
 "t-editor": {
