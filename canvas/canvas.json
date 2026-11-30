@@ -345,6 +345,14 @@
 "h": 2700,
 "title": "levuche.com pricing and legal pages: light and dark",
 "page": "marketing"
+},
+"CookieBanner.dc.html": {
+"x": 0,
+"y": 13010,
+"w": 1700,
+"h": 3340,
+"title": "levuche.com cookie banner: phone, tablet, desktop, light and dark",
+"page": "marketing"
 }
 },
 "order": [
@@ -353,6 +361,7 @@
 "MarketingDesktop.dc.html",
 "MarketingTablet.dc.html",
 "MarketingPhone.dc.html",
+"CookieBanner.dc.html",
 "Dashboard.dc.html",
 "Inbox.dc.html",
 "DashboardDesktop.dc.html",
@@ -415,6 +424,14 @@
 "y": 0,
 "w": 420,
 "text": "From BuildBase, not redesigned:\n\u2022 Beta signup form (BetaForm) and approved-waitlist access\n\u2022 Hosted sign-in and sign-up pages\n\u2022 Cookie banner and consent\n\nOurs: this landing page only.",
+"fill": "blue",
+"page": "marketing"
+},
+"s-cookie": {
+"x": 1780,
+"y": 13010,
+"w": 440,
+"text": "Cookie banner (Levuche/design#6): Buildbase's CookieBanner, styled by the website.\n\u2022 A card at the bottom of the window, on the start side, 16 px from the edges, up to 544 px wide\n\u2022 Reject all and Accept all look the same; Choose is the outline button\n\u2022 The page keeps room at its end, so the card never covers the footer or the focused link\n\u2022 Words are Buildbase's own; Cookie settings in the footer opens it again\n\u2022 Shows only while something needs consent (web analytics or a tag)",
 "fill": "blue",
 "page": "marketing"
 },
