@@ -26,7 +26,7 @@ The `.dc.html` files are design-canvas artboards. They load `./support.js` and a
 | --- | --- |
 | 0 · Tokens | Brand |
 | 1–4 · System | Atoms, Molecules, Organisms, Templates |
-| Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout) |
+| Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout), CookieBanner (the consent card on phone, tablet and desktop) |
 | Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states) |
 | Editor | EditorDesktop/Tablet/Phone, EditorStates (phone editor sheets, insert tabs, publish error, unsaved changes, rollback) |
 | Creator site | SiteDesktop/Tablet/Phone, PackDesktop/Tablet/Phone, SitePagesFlow (video, contact sent and error, document, order and download, 404, removed, suspended, report) |
