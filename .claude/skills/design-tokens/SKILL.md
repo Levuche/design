@@ -15,7 +15,7 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
 | Path                                                     | What                                                  |
 | -------------------------------------------------------- | ----------------------------------------------------- |
 | `tokens/levuche-tokens.css`                              | the only token file (v1.2 in its first-line comment)  |
-| `canvas/*.dc.html`, `canvas.json`                        | 34 boards exported from the hosted design canvas      |
+| `canvas/*.dc.html`, `canvas.json`                        | boards: most exported from the canvas, some by hand   |
 | `brand/logo/`, `favicon/`, `social/`, `fonts/`, `guide/` | brand assets                                          |
 | `brand/rollout-checklist.md`                             | launch, SEO, ownership and email checklist            |
 | `.claude/skills/`                                        | the shared skills (the only copy) and `design-tokens` |
@@ -49,6 +49,14 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   "0 · Tokens"); its swatches are hex. Elsewhere use only variables in
   markup; hex only in inline logos.
 - Copy on boards is placeholder (`[BRACKETS]`, sample creator Desi Origins).
+- A board written by hand (not exported) follows an exported one's shape:
+  the `<x-dc>` wrapper, `<sc-for list="{{modes}}">` with `data-lv="{{m.id}}"`
+  for light and dark, the `data-props` preview size equal to the root
+  `width`/`height`, and an entry in `canvas.json` (`boards`, `order`, a note
+  if it needs one) placed below the page's lowest board. No browser on cloud
+  machines, so check tags balance and say the board wasn't rendered.
+- Tokens newer than the canvas blob (v1.2's `--lv-focus`) are undefined on
+  boards; write `var(--lv-focus, var(--lv-primary))`, same colours.
 
 ## Brand files
 

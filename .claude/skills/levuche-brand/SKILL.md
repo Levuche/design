@@ -83,6 +83,11 @@ Figures in tables and prices use `tabular-nums`.
   Contractions are fine.
 - No jargon in UI: "Sign in", "Get started", "Dashboard", "Publish".
 - Technical detail goes to logs, not to the creator.
+- Levuche is live, not in beta (owner, 2026-11-30). No "beta", "early
+  access", waitlist or "we approve creators" copy, forms, screens or terms
+  for Levuche itself, on any board or site. Sign-up goes straight in; the
+  signed-out action is "Get started". A creator's own waitlist form (Inbox
+  tab) is a creator feature and stays.
 
 ## Placeholders, never real data
 
