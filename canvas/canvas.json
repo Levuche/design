@@ -322,6 +322,14 @@
 "title": "Taking a page down, putting it back and deleting it: light and dark",
 "page": "dashboard"
 },
+"PagesFlow.dc.html": {
+"x": 0,
+"y": 26950,
+"w": 1680,
+"h": 5700,
+"title": "Pages in your site: pick, add, settings, publish (proposal): light and dark",
+"page": "dashboard"
+},
 "EditorStates.dc.html": {
 "x": 0,
 "y": 5950,
@@ -390,6 +398,7 @@
 "SettingsFlow.dc.html",
 "BuyFlow.dc.html",
 "PageDownFlow.dc.html",
+"PagesFlow.dc.html",
 "EditorStates.dc.html",
 "SitePagesFlow.dc.html",
 "MarketingPages.dc.html"
