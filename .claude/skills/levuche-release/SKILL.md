@@ -68,7 +68,9 @@ Before a release, check things that only bite in production:
 ## A release of ui or kit (packages)
 
 1. Every PR adds a CHANGELOG line under `## Unreleased` (ui groups:
-   Added, Changed, Fixed, **An app must change**).
+   Added, Changed, Fixed, **An app must change**). Before a release, hold
+   `git log --oneline origin/main..origin/dev` against Unreleased: ui#111
+   had no line, and the 0.7.0 release PR (ui#114) added it.
 2. Release PR into `dev` from `chore/release-x.y.z`: bump `version` in
    `package.json` **and** `package-lock.json` (its top and `packages[""]`),
    turn Unreleased into `## x.y.z (YYYY-MM-DD)` (ui) or `## x.y.z` (kit; its
@@ -121,7 +123,9 @@ dev → app/website release. Never release an app that pins a package to
 `#dev`: app#74 did, and app#77 (2026-11-29) shipped ui from a dev commit to
 production. ui 0.6.0 (EditMode, BlockFrame) carries that code: tagged
 v0.6.0 on 2026-11-29, app#83 moved the app to it on `dev`, and app#84
-releases that to production.
+releases that to production. app `dev` later pinned ui to a `dev` commit
+sha (5507bcc, from ui#110) to get a fix early: that is the same trap, so
+the next ui bump moves it back to a tag before any app release.
 
 ## Who approves
 
