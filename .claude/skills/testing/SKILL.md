@@ -1,6 +1,6 @@
 ---
 name: testing
-description: How Levuche code is tested and what CI runs - Playwright e2e with axe in app and website (desktop and phone projects, the stand-in Buildbase, preview runs, Access headers), node --test unit and D1 tests in the app, Vitest in kit, ui's plain specs, gallery e2e and Storybook story tests, Lighthouse and indexing checks on the website, and the test-writing lessons we learned. Use before writing or fixing a test, when a check fails, or before saying something is tested.
+description: How Levuche code is tested and what CI runs - Playwright e2e with axe in app and website (desktop, phone and tablet projects, the stand-in Buildbase, preview runs, Access headers), node --test unit and D1 tests in the app, Vitest in kit, ui's plain specs, gallery e2e and Storybook story tests, Lighthouse and indexing checks on the website, and the test-writing lessons we learned. Use before writing or fixing a test, when a check fails, or before saying something is tested.
 ---
 
 # Testing
@@ -48,6 +48,12 @@ plugin.
 - D1 tests apply all migrations to a throwaway local database
   (`wrangler d1 migrations apply DB --local --persist-to <tmp>`, then
   `getPlatformProxy`).
+- Playwright projects: `desktop` (Desktop Chrome), `phone` (Pixel 7) run
+  every spec; `tablet` (iPad gen 7 upright, 810 px, `isMobile`, in
+  Chromium through `defaultBrowserType`) runs only `sites`, `editor` and
+  `publish` (`testMatch`) to stay inside CI's 20 minutes (#25). 810 px is
+  below `lg`, so the editor shows its bottom bar as on a phone; code that
+  branches on `isMobile` treats a tablet as a phone.
 - e2e: **`npm run e2e:build`** (not `build`; CONTRIBUTING is wrong) loads
   `e2e/e2e.env` (made-up values) so sign-in goes to the stand-in Buildbase
   `e2e/mock-buildbase.mjs` (:3101); app on :3100.
