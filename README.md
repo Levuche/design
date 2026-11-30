@@ -15,7 +15,7 @@ canvas/            Every artboard from the Levuche design canvas, plus its index
 tokens/
   levuche-tokens.css   Design tokens v1.2 (--lv-* for product UI, --site-* for creator sites)
 brand/             Brand kit: logo, favicon set, social images, brand guide,
-                   Sora font files and the levuche.com rollout checklist
+                   Sora font files, email words and the levuche.com rollout checklist
 ```
 
 The `.dc.html` files are design-canvas artboards. They load `./support.js` and a stylesheet at `/_blob/4d3230c7f0c56e1f37d88a4aaef2bc1b`, which the canvas serves; that stylesheet is the same file as `tokens/levuche-tokens.css`.
@@ -24,7 +24,7 @@ The `.dc.html` files are design-canvas artboards. They load `./support.js` and a
 
 | Page | Boards |
 | --- | --- |
-| 0 · Tokens | Brand |
+| 0 · Tokens | Brand, Emails (sign-in code, welcome, receipt, launch; words in `brand/email/`) |
 | 1–4 · System | Atoms, Molecules, Organisms, Templates |
 | Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout) |
 | Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states) |

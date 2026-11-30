@@ -60,6 +60,14 @@
 "title": "Levuche brand and tokens v1.0",
 "page": "brand"
 },
+"Emails.dc.html": {
+"x": 0,
+"y": 2020,
+"w": 1680,
+"h": 6000,
+"title": "Emails: sign-in code, welcome, receipt, launch: light and dark",
+"page": "brand"
+},
 "MarketingDesktop.dc.html": {
 "x": 0,
 "y": 0,
@@ -334,6 +342,7 @@
 "order": [
 "Main.dc.html",
 "Brand.dc.html",
+"Emails.dc.html",
 "MarketingDesktop.dc.html",
 "MarketingTablet.dc.html",
 "MarketingPhone.dc.html",
