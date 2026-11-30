@@ -50,8 +50,10 @@ Tag Manager `https://support.google.com/tagmanager`.
   `src/components/cookie-banner.tsx` as a card in the start corner, styled
   in `globals.css` "Cookie banner", with equal Reject all and Accept all,
   and keeps room for it at the end of the page. Its look, keyboard use and
-  axe are tested on the copy in the `/ui` gallery. Where it sits and its
-  wording are still the owner's call (Levuche/design#6).
+  axe are tested on the copy in the `/ui` gallery. The design board is
+  `canvas/CookieBanner.dc.html` in Levuche/design (design#6): phone,
+  tablet and desktop, Choose open, keyboard focus, light and dark. Change
+  the board and `globals.css` together.
 - The `.saas-os-ui` HSL triplets in the website's `globals.css` round the
   tokens, so `hsl(var(--primary))` comes out a shade off (rgb 36 38 122 for
   36 37 122). Where the colour must be the token, set it with
