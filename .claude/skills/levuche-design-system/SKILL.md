@@ -214,6 +214,13 @@ and on levuche.com where they fit.
   published, not "Publish" again).
 - **Less scrolling.** About 80 words above the fold on a phone (Design
   floor 5). Long help goes behind a Help link, not on the screen.
+- **Arranging on the grid** (EditorGrid board). Every screen is ui's
+  10-column grid, and phone, tablet and desktop each keep their own
+  arrangement. Every drag has buttons or keys too (arrows move, Shift and
+  arrows resize; on a phone, Move and Wider buttons in a sheet), per WCAG
+  2.5.7. A handle that stops at a size limit says the limit in words.
+  Nothing overlaps: a section moves down, with Undo. Tab and screen readers
+  follow the Sections list, never the grid.
 - **Trap:** Chrome doesn't run animations inside a closed `<details>`, so
   waiting on every `document.getAnimations()` to finish hangs; skip ones
   whose target isn't drawn (`checkVisibility()`), as app's `e2e/a11y.ts`
@@ -236,6 +243,9 @@ and on levuche.com where they fit.
 
 ## Pitfalls
 
+- In the "Profile beside the rest" layout the app draws the profile column
+  on the **left** (app `sideFirst`), though ui's `defaultLayout` comment
+  puts it on the right on a desktop. Boards follow the app.
 - Check the colour table before adding a token: `success`, `success-bg`
   and the other states already exist.
 - tailwind-merge must know custom utilities (kit and ui `cn.ts`), or

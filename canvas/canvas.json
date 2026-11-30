@@ -314,6 +314,14 @@
 "title": "Editor states and phone editor: light and dark",
 "page": "editor"
 },
+"EditorGrid.dc.html": {
+"x": 0,
+"y": 7930,
+"w": 1680,
+"h": 11400,
+"title": "Arranging on the grid: desktop, tablet, phone (proposal): light and dark",
+"page": "editor"
+},
 "SitePagesFlow.dc.html": {
 "x": 3040,
 "y": 5530,
@@ -364,6 +372,7 @@
 "OnboardingFlow.dc.html",
 "SettingsFlow.dc.html",
 "EditorStates.dc.html",
+"EditorGrid.dc.html",
 "SitePagesFlow.dc.html",
 "MarketingPages.dc.html"
 ],
