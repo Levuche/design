@@ -338,6 +338,14 @@
 "title": "Reports and pauses: the team's screen, the creator and visitors: light and dark",
 "page": "dashboard"
 },
+"PacksFlow.dc.html": {
+"x": 0,
+"y": 42290,
+"w": 1680,
+"h": 6500,
+"title": "Section packs: locked sections, buying a pack, Settings (proposal): light and dark",
+"page": "dashboard"
+},
 "EditorStates.dc.html": {
 "x": 0,
 "y": 5950,
@@ -399,6 +407,7 @@
 "PageDownFlow.dc.html",
 "PagesFlow.dc.html",
 "ReportsFlow.dc.html",
+"PacksFlow.dc.html",
 "EditorStates.dc.html",
 "SitePagesFlow.dc.html",
 "MarketingPages.dc.html"
