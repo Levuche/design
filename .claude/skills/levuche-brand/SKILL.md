@@ -99,6 +99,10 @@ or key in a board, seed file, test or screenshot; the repos are public.
 - Favicons and head snippet: `brand/favicon/` (`head-snippet.html`,
   `site.webmanifest`). Share image 1200×630: `brand/social/levuche-og-1200x630.png`;
   the website makes one per page with `scripts/share-images/make.py`.
+  The template behind both (layout, sizes, dark and light) is the Share
+  image board and `brand/social/template/make.py`, which makes one from a
+  title. Dark (navy) is the default; light puts the label on an amber pill,
+  never amber text on white. Change the two scripts' layout together.
 - Canonicals point at `https://levuche.com/...`; creator pages at their own
   `levuche.page` address. Nothing points at dev, previews or Buildbase.
 - Public addresses are `@levuche.com` role addresses; never a person's.

@@ -24,7 +24,7 @@ The `.dc.html` files are design-canvas artboards. They load `./support.js` and a
 
 | Page | Boards |
 | --- | --- |
-| 0 · Tokens | Brand, Emails (sign-in code, welcome, receipt, launch; words in `brand/email/`) |
+| 0 · Tokens | Brand, Emails (sign-in code, welcome, receipt, launch; words in `brand/email/`), ShareImage (the 1200x630 share image, dark and light) |
 | 1–4 · System | Atoms, Molecules, Organisms, Templates |
 | Marketing site | MarketingDesktop, MarketingTablet, MarketingPhone, MarketingPages (pricing, legal and security layout) |
 | Dashboard | DashboardDesktop/Tablet/Phone, InboxDesktop/Tablet/Phone, OnboardingFlow, SettingsFlow (pages, brand and theme, handle and domain, short link, API keys, empty states) |
