@@ -386,6 +386,14 @@
 "title": "levuche.com pricing and legal pages: light and dark",
 "page": "marketing"
 },
+"ShareImage.dc.html": {
+"x": 0,
+"y": 8140,
+"w": 1680,
+"h": 3700,
+"title": "Share image template 1200x630: dark and light",
+"page": "brand"
+},
 "CookieBanner.dc.html": {
 "x": 0,
 "y": 13010,
@@ -437,7 +445,8 @@
 "SocialConnectFlow.dc.html",
 "EditorStates.dc.html",
 "SitePagesFlow.dc.html",
-"MarketingPages.dc.html"
+"MarketingPages.dc.html",
+"ShareImage.dc.html"
 ],
 "notes": {
 "t-brand": {

@@ -4,7 +4,7 @@
 - `guide/`: one-page brand guide (PDF, PNG, SVG)
 - `logo/`: icon, full logo, on-dark logo, wordmark and glyph (SVG and PNG)
 - `favicon/`: favicon set, web manifest and the `<head>` snippet
-- `social/`: share image 1200x630, square 1080, avatar 400
+- `social/`: share image 1200x630, square 1080, avatar 400, and the share image template (`template/make.py`, examples in dark and light)
 - `fonts/`: Sora (Open Font License)
 - `email/`: the emails Buildbase sends for Levuche, one Markdown file per template
 
