@@ -188,8 +188,8 @@ and on levuche.com where they fit.
   `outline` or `quiet`. The same action is never offered twice on one
   screen (one Publish, one Add, one Get started in view at a time).
 - **Home says what's next.** One card for the next step, in a fixed order
-  (back online, finish setting up, publish your changes), then the live
-  link. Not a grid of every feature.
+  (put a taken-down page back online, publish changes visitors don't see
+  yet, finish setting up), then the live link. Not a grid of every feature.
 - **Settings is one screen of rows.** Each row is a `<details>` with a
   title and a one-line summary of the current value, opening in place. Four
   rows in view; the rest under **More**. Rare or risky things (taking a page
