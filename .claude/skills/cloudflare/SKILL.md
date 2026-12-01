@@ -115,6 +115,13 @@ Workers > the Worker > Observability. The app writes `csp-violation` lines
 from `/api/csp-report`, and logs Buildbase refusals. Logs keep the message
 you log: log status and code, not only the stack.
 
+`"observability": { "enabled": true }` alone also turns on invocation logs,
+which store every request's headers (visitor IP and user agent) for 7
+days. The levuche.page Worker sets `"logs": { "invocation_logs": false }`
+so creator pages keep no visitor's IP; `console.error` lines still show.
+The setting is inheritable, so `env.dev` follows it. From 2026-12-01,
+stored logs also count toward Cloudflare Observability usage.
+
 ## Pitfalls
 
 - Cloudflare's dashboard/API can have incidents (503/504). Retry later;
