@@ -335,7 +335,7 @@
 "y": 26950,
 "w": 1680,
 "h": 5700,
-"title": "Pages in your site: pick, add, settings, publish (proposal): light and dark",
+"title": "Pages in your site: pick, add, settings, publish: light and dark",
 "page": "dashboard"
 },
 "ReportsFlow.dc.html": {
@@ -351,7 +351,7 @@
 "y": 42290,
 "w": 1680,
 "h": 6500,
-"title": "Section packs: locked sections, buying a pack, Settings (proposal): light and dark",
+"title": "Section packs: locked sections, buying a pack, Settings: light and dark",
 "page": "dashboard"
 },
 "SocialConnectFlow.dc.html": {
@@ -359,7 +359,7 @@
 "y": 48910,
 "w": 1680,
 "h": 4100,
-"title": "Connecting a social account (proposal): light and dark",
+"title": "Connecting a social account: light and dark",
 "page": "dashboard"
 },
 "EditorStates.dc.html": {

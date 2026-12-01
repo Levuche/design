@@ -209,6 +209,12 @@ and on levuche.com where they fit.
 - **Undo over confirm.** Removing something happens at once with an Undo
   (about 10 seconds, and Ctrl+Z); keep a confirm step only for what can't
   be undone, like deleting a page.
+- **Decided (owner, 2026-12-01).** Removing one page from a site is
+  undone, not confirmed: it only goes at the next publish (PagesFlow).
+  Section packs are bought per page, an add-on on that page's workspace
+  (PacksFlow). Disconnecting a social account asks first, because the
+  platform drops the access and Levuche can't take that back
+  (SocialConnectFlow). A creator's own waitlist section stays.
 - **Creators' words.** "Page" not "site", "section" not "block". Say what
   happens next in plain words ("Update your page" once a page has been
   published, not "Publish" again).
