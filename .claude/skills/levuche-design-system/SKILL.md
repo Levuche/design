@@ -199,7 +199,14 @@ and on levuche.com where they fit.
   section, publish) are a sheet: a native modal `<dialog>` that rises from
   the bottom on a phone and sits centred on larger screens, with a title,
   a Close button, Escape and a tap outside to close. Never put `flex` on
-  the dialog itself; put it on a child.
+  the dialog itself; put it on a child. **Owner asked (2026-12-01):** Add
+  a section is a sidebar, not a centred sheet, so it holds every section
+  (search, group buttons, a line each and a slot for a small preview);
+  from `sm` up it runs the screen's height at the left, on a phone it
+  rises nearly to the top. PacksFlow still draws it centred; its contents
+  hold. Paid-pack sections are listed there locked, with the pack's name
+  (owner, 2026-12-01); until packs are on sale, picking one shows what's in
+  its pack and adds nothing.
 - **After making something, land where you work on it** (the editor after
   making a page), not on a summary screen.
 - **Phone editor bar.** Below `lg`, the editor's Preview or Edit toggle,
