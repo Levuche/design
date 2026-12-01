@@ -204,7 +204,9 @@ and on levuche.com where they fit.
   (search, group buttons, a line each and a slot for a small preview);
   from `sm` up it runs the screen's height at the left, on a phone it
   rises nearly to the top. PacksFlow still draws it centred; its contents
-  hold.
+  hold. Paid-pack sections are listed there locked, with the pack's name
+  (owner, 2026-12-01); until packs are on sale, picking one shows what's in
+  its pack and adds nothing.
 - **After making something, land where you work on it** (the editor after
   making a page), not on a summary screen.
 - **Phone editor bar.** Below `lg`, the editor's Preview or Edit toggle,
