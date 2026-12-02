@@ -57,6 +57,18 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   machines, so check tags balance and say the board wasn't rendered.
 - Tokens newer than the canvas blob (v1.2's `--lv-focus`) are undefined on
   boards; write `var(--lv-focus, var(--lv-primary))`, same colours.
+- Selling boards (design#38): StartSellingFlow, SellingPublishFlow,
+  PackLockFlow (dashboard), SaleCardFlow, BuyerPreviewFlow (editor),
+  BuyerJourneyFlow (creator site). Fee and price figures on them are
+  placeholders only (`$[PRICE]`, `[FEE]%`, `$[YOU GET]`; see the glossary in
+  `levuche-brand`); proposed numbers never go in this public repo. Stripe's
+  own screens are a grey dashed frame, never redrawn. The owner's sale-card
+  pick (A or B) is recorded in SaleCardFlow's note and the `s-salecard`
+  canvas note, with no names.
+- A scaled-down preview of a real-width frame (See what buyers see) is a
+  fixed-size box holding the frame with `transform: scale()`, marked
+  `inert` and `aria-hidden`, so its fields and headings stay out of the
+  page's own.
 
 ## Brand files
 

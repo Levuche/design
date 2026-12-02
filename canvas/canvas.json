@@ -409,6 +409,54 @@
 "h": 3340,
 "title": "levuche.com cookie banner: phone, tablet, desktop, light and dark",
 "page": "marketing"
+},
+"StartSellingFlow.dc.html": {
+"x": 0,
+"y": 53130,
+"w": 1680,
+"h": 8000,
+"title": "Start selling: the checklist at 320 px and desktop, light and dark",
+"page": "dashboard"
+},
+"SellingPublishFlow.dc.html": {
+"x": 0,
+"y": 61250,
+"w": 1680,
+"h": 6380,
+"title": "Publish with selling: Needs a fix lines and Selling on this page: light and dark",
+"page": "dashboard"
+},
+"PackLockFlow.dc.html": {
+"x": 0,
+"y": 67750,
+"w": 1680,
+"h": 5670,
+"title": "Section pack lock with the price, and players from before packs: light and dark",
+"page": "dashboard"
+},
+"SaleCardFlow.dc.html": {
+"x": 0,
+"y": 19450,
+"w": 1680,
+"h": 5780,
+"title": "Sale card, versions A and B, and the price-changed state: light and dark",
+"page": "editor"
+},
+"BuyerPreviewFlow.dc.html": {
+"x": 0,
+"y": 25350,
+"w": 1680,
+"h": 5400,
+"title": "See what buyers see: four frames and What you get: light and dark",
+"page": "editor"
+},
+"BuyerJourneyFlow.dc.html": {
+"x": 0,
+"y": 10490,
+"w": 1680,
+"h": 6290,
+"title": "Buyer journey on levuche.page at 320 px: creator brand light and dark",
+"page": "site"
 }
 },
 "order": [
@@ -455,7 +503,13 @@
 "EditorGrid.dc.html",
 "SitePagesFlow.dc.html",
 "MarketingPages.dc.html",
-"ShareImage.dc.html"
+"ShareImage.dc.html",
+"StartSellingFlow.dc.html",
+"SellingPublishFlow.dc.html",
+"PackLockFlow.dc.html",
+"SaleCardFlow.dc.html",
+"BuyerPreviewFlow.dc.html",
+"BuyerJourneyFlow.dc.html"
 ],
 "notes": {
 "t-brand": {
@@ -609,6 +663,30 @@
 "text": "Atomic design (Brad Frost): atoms \u2192 molecules \u2192 organisms \u2192 templates \u2192 pages.\n\nEvery level uses only tokens: --lv-* for Levuche screens, --site-* for creator sites. Each artboard shows light and dark.\n\nPages = the device frames on the '5 \u00b7 Page' tabs.",
 "fill": "yellow",
 "page": "atoms"
+},
+"s-selling": {
+"x": 1760,
+"y": 53130,
+"w": 440,
+"text": "Selling on creator pages (Levuche/design#38): Start selling, Publish with selling and the section pack lock. The sale card and See what buyers see are on the editor page; the buyer journey is on the creator site page.\n\nEvery price, fee and percentage is a placeholder ($[PRICE], [FEE]%). Real numbers live in Buildbase and are the owner's; never write them on a board.\n\nStripe's own screens are grey frames, never redrawn.",
+"fill": "yellow",
+"page": "dashboard"
+},
+"s-salecard": {
+"x": 1760,
+"y": 19450,
+"w": 440,
+"text": "Owner's pick between sale card A and B: open.\n\nA: the Put on sale press is the agreement for that section.\nB: the same card plus an unticked \"I confirm the above\" box.\n\nThe team recommends A. When the owner picks, write \"Picked: A\" or \"Picked: B\" and the date here and on the board, then drop the other version.",
+"fill": "yellow",
+"page": "editor"
+},
+"s-buyer": {
+"x": 1760,
+"y": 10490,
+"w": 440,
+"text": "Buyer journey (Levuche/design#38): the section's Buy link and its two labels, /buy with and without the EU box, its four states, Stripe's page as a grey frame and the order page. All script-free, drawn at 320 px in the creator's brand.",
+"fill": "blue",
+"page": "site"
 }
 },
 "designSystems": []
