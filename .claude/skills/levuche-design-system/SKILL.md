@@ -129,6 +129,14 @@ outline, destructive, ghost, link`, `loading` prop.
 - Icons 24 px box, 2 px stroke, `currentColor`, round caps; next to words or
   inside a named control.
 - Skeletons `surface-2`, `aria-hidden`.
+- Nothing moves when sign-in or loaded data answers (owner, 2 Dec 2026). A
+  control that waits on it holds its final size meanwhile: a disabled,
+  `aria-hidden` placeholder of the same size (website header:
+  `ActionLoading`), and labels that swap (Get started / Dashboard, Sign in
+  / Signing in…) share one grid cell with the others `invisible`, so the
+  width never changes. Don't make a slot appear or vanish when the answer
+  comes; if a state shows nothing, decide before paint (home reads whether
+  a session cookie came, as a layout hint only).
 - Card in the app: `bg-lv-card border-lv-border rounded-box p-box border-2`.
 
 ## Focus, motion, accessibility
