@@ -105,6 +105,19 @@ Tag Manager `https://support.google.com/tagmanager`.
   mounts the agent itself, since it replaces the root layout.
 - CSP: `script-src https://js-agent.newrelic.com`, `connect-src
   https://bam.nr-data.net https://bam.eu01.nr-data.net`.
+- **Signed-in user:** `new-relic-user.tsx` calls `setErrorUser(user.id)`
+  from `useSaaSAuth()` (Buildbase id only, never email or name; null on
+  sign-out), mounted in the Buildbase provider.
+- **Source maps (app#165):** with the secret `NEW_RELIC_USER_API_KEY` (a
+  user key) set, `productionBrowserSourceMaps` is on and the deploy step
+  runs build, `node scripts/new-relic-sourcemaps.mjs <site url>`, deploy.
+  Turbopack names maps apart from their chunks, so pair each chunk with
+  its map through the chunk's `//# sourceMappingURL=` comment, never by
+  file name. Upload as `sourcemap` + `javascriptUrl` (the chunk's address)
+  to `sourcemaps.service[.eu].newrelic.com/v2/applications/<app id>/sourcemaps`
+  with header `Api-Key`; hashed chunk names need no release name. Then
+  delete every `.map` (CSS too) under `.next/static` and
+  `.open-next/assets/_next/static`, so none is served.
 - **Workers (backend):** New Relic's Node agent can't run on Workers. Use
   Cloudflare's OpenTelemetry export (Observability > Destinations,
   `https://otlp.nr-data.net/v1/traces` and `/v1/logs`, header `api-key` =
