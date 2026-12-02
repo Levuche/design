@@ -82,23 +82,26 @@ yourself. When the owner changes one, change it here in the same PR.
 
 ## Publish gates (`sellingGates` codes)
 
-| Code                  | Blocks when                                                      |
-| --------------------- | ---------------------------------------------------------------- |
-| `page-not-paid`       | The $9 page add-on isn't bought                                  |
-| `selling-off`         | `sellingOpen(site)` is false                                     |
-| `seller-not-ready`    | Buildbase says the seller can't sell (payouts paused only warns) |
-| `holder-missing`      | No account holder recorded or they left                          |
-| `terms-stale`         | Current Seller-terms or fee version not accepted for this page   |
-| `section-unconfirmed` | A selling section has no current sale card                       |
-| `price-changed`       | Live price or currency differs from the confirmed one            |
-| `product-gone`        | Item removed, unpublished or not this seller's                   |
-| `policies-missing`    | Terms, Refund or Privacy policy missing on a selling page        |
-| `sell-kind`           | A `sell` ref that isn't `ItemSell` of this seller                |
-| `pack-missing`        | A section from a pack the page doesn't own                       |
+| Code                  | Blocks when                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page-not-paid`       | The page add-on (feature `site`) isn't bought                                                                                                  |
+| `selling-off`         | `sellingOpen(site)` is false                                                                                                                   |
+| `seller-not-ready`    | `abilities.canSell` is false (`canGetPaid` false or a `payoutsDisabledReason` only warns)                                                      |
+| `holder-missing`      | No account holder recorded or they left                                                                                                        |
+| `terms-stale`         | Current Seller-terms or fee version not accepted for this page (versions from `SELLER_TERMS_VERSIONS`, empty until the website publishes them) |
+| `section-unconfirmed` | A selling section has no current sale card                                                                                                     |
+| `price-changed`       | Live price or currency differs from the confirmed one                                                                                          |
+| `product-gone`        | Item removed, unpublished or not this seller's                                                                                                 |
+| `policies-missing`    | Terms, Refund or Privacy policy missing on a selling page                                                                                      |
+| `sell-kind`           | A `sell` ref that isn't `ItemSell` of this seller                                                                                              |
+| `pack-missing`        | A section from a pack the page doesn't own                                                                                                     |
 
 Adding a gate needs three things in the same PR: the code in `sellingGates`,
 its Needs a fix words in `selling-copy.ts`, and a row in the contract test
-(client line, `publishSite` refusal, `publish_site` output).
+(client line, `publishSite` refusal, `publish_site` output). Gates live in
+`app/src/lib/selling/gates.ts`; `loadSellingContext` in `src/lib/selling.ts`
+is the only Buildbase caller. Sections on the free list (`KEPT_FREE`, such as
+pasted-link players) never trigger a gate.
 
 ## What AI agents may never do
 
@@ -111,7 +114,10 @@ Agents (the app's MCP tools, and you as a coding agent) never:
   refuses any agent `sell`);
 - buy a section pack or anything else (the `billing` request group is
   always-ask), or refund;
-- publish a page whose selling changed since the creator confirmed it;
+- publish a page that sells or holds pack sections: `publish_draft`
+  refuses it with `selling_needs_creator`, even under Allow without asking,
+  because the agent can't see the creator's confirmation (app#192; the
+  owner may narrow this to changed selling only);
 - make a production purchase, change a console setting, or turn on
   Buildbase's own selling or billing MCP tools;
 - press Agree, complete Stripe's onboarding, press Put on sale or publish
