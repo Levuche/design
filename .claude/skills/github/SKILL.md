@@ -82,8 +82,8 @@ old one). Start from the current `dev`:
 ## Dependabot
 
 Weekly grouped updates into `dev`. The owner holds them during a launch;
-some majors are ignored on purpose (eslint 10, TypeScript 7, Node 26 types
-in website's `dependabot.yml`). Merge them after checking the preview.
+some majors are ignored on purpose (eslint 10, TypeScript 7, Node types
+above 22, in app's and website's `dependabot.yml`; app#133). Merge them after checking the preview.
 A Dependabot PR with a broken lock fails every check in seconds at
 `npm ci`; `testing` says how to redo it. Once `dev` has the same bump (the
 `fix/` PR that replaces it is merged), Dependabot closes its own PR within
