@@ -1,0 +1,189 @@
+---
+name: levuche-selling
+description: Rules for creators selling from Levuche pages and for section packs - seller of record, Seller terms and per-section consent, fees, publish gates, the /buy and /order routes, what AI agents may never do, and the checks before selling work is done. Load before touching selling, products, checkout, fees, seller terms, consent records or section packs in any Levuche repo, and again before you finish.
+---
+
+# Selling on Levuche
+
+> Shared skill: it lives only in `Levuche/design`. Edit it there (see
+> `levuche-skills`). Read `levuche-map`, `buildbase` and `stripe-checkout`
+> too; this skill holds the selling rules, they hold the providers.
+
+Creators sell their own products from their page; Levuche hosts it, takes a
+small fee per sale and sells its own section packs. Buildbase selling and
+Stripe Connect move the money.
+
+## Planned decisions (from the plan in `Levuche/app#183`)
+
+The team settled these; the owner confirms them in that issue's "Owner
+decisions needed". Until then, build to them and do not reopen them
+yourself. When the owner changes one, change it here in the same PR.
+
+| #   | Rule                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | **Storefront.** The creator is the seller of record: refunds, disputes, Stripe's fee and tax are theirs. Every buyer screen says "Sold by [creator]".                         |
+| D2  | One Buildbase fee rule, read at runtime. No percentage or price is ever written in code or copy. Fee numbers are the owner's and live only in Buildbase.                      |
+| D3  | The seller is the page's workspace. The person who agreed and did Stripe's form is the **account holder**; they can't be removed or demoted while selling is on.              |
+| D4  | One Seller-terms clickwrap per page per version (Levuche Terms and "18 or over" folded in). One recorded **Put on sale** press per selling section.                           |
+| D5  | Fees: kit `feeSplit` shown by ui `<SaleSplit>` (Buyer pays / Levuche fee / Stripe's card fee, about / You get about).                                                         |
+| D6  | Section packs (`growth`, `media`, `feeds`, `developer`): try in the draft, buy before live, per page. Selling sections are always `core` and free.                            |
+| D7  | A buyer's press is a plain link to `/buy/<blockId>` on the sites Worker. Creator pages never get script.                                                                      |
+| D8  | See what buyers see: section, `/buy`, grey Stripe frame, order page.                                                                                                          |
+| D9  | `sellingGates` is the one list of publish checks (Publish sheet, `publishSite`, agent `publish_site`).                                                                        |
+| D10 | Agents draft; creators commit (see below).                                                                                                                                    |
+| D11 | `sellingOpen(site)` = `SELLING` env AND `ops_flags.selling` AND `sites.selling_allowed`. Pages outside the pilot list show no selling sections. No Buildbase manual approval. |
+| D12 | Done = the dev runbook passed, not just CI.                                                                                                                                   |
+
+## Rules that must never break
+
+1. **Phase 0 before any seller.** Never onboard a seller until the owner
+   confirms Storefront in that environment. Never delete the dev test seller.
+2. **No number in code.** Prices come from the Buildbase item; fees from
+   `feeRuleFor(typeKey)` and `feeSplit` (integer cents). The section's price
+   field is locked to the product. A test compares every rendered fee line
+   with `feeSplit`.
+3. **Creator pages sell `ItemSell` only**, of that page's own seller.
+   `PlanSell` and `CreditSell` name Levuche's own catalog; refuse them in ui
+   and in the server gate.
+4. **Price shown = price charged.** `/buy` refuses when Buildbase's live price
+   or currency differs from the confirmed one, and the editor shows
+   "Confirm the new price".
+5. **Consent records are insert-only** (`consents`, `sale_confirmations`,
+   `buyer_consents`). No update or delete path. Store who, when, version,
+   hash of the text actually shown and country. Never IP, never buyer email.
+6. **Staleness is computed, never stored.** A sale card is stale only when
+   item, variant, price, amount, currency or type changes
+   (`cardCurrent`). Terms and fee versions are checked once per page
+   (`pageTermsCurrent`). A terms bump must never re-open every section.
+7. **Any legal text change bumps its version.** A known version whose text
+   hash differs fails Start selling closed and alerts staff.
+8. **Fail closed.** If Buildbase can't answer (entitlements, seller state,
+   items), gates block with "Can't check selling right now, try again".
+   Read pack features with `strictAbsent`.
+9. **Live pages keep `default-src 'none'` and `form-action 'none'`.** Only
+   `/buy` responses may send `form-action 'self' <checkout host>`; they also
+   send `Cache-Control: no-store` and `Referrer-Policy: no-referrer`.
+   No live HTML contains `data-sell`.
+10. **Only POST `/buy` calls Buildbase.** It checks `Origin` and our own
+    per-IP limit first, ignores any price or item in the body, and answers
+    303 only to an allowlisted checkout host.
+11. **`/buy` decides every state**, because cached pages never repaint:
+    `sold-out`, `not-on-sale`, `not-taking-orders`, `busy`. Buyer words
+    never name Stripe, review or a reason.
+12. **`savedProps` keeps app-owned fields** (`sell`). A save that drops them
+    takes a product off sale silently.
+13. **Never paywall selling.** Every block that sells stays in the `core`
+    pack.
+14. **Free sections go ahead.** A page with no selling and no pack sections
+    publishes exactly as before: no selling lines, no lock, no extra step,
+    no Buildbase selling call. An e2e test guards it.
+15. **Never silently remove a live media player** (grandfather with
+    `pack_grants` in the deploy that closes the pasted-link leak).
+
+## Publish gates (`sellingGates` codes)
+
+| Code                  | Blocks when                                                      |
+| --------------------- | ---------------------------------------------------------------- |
+| `page-not-paid`       | The $9 page add-on isn't bought                                  |
+| `selling-off`         | `sellingOpen(site)` is false                                     |
+| `seller-not-ready`    | Buildbase says the seller can't sell (payouts paused only warns) |
+| `holder-missing`      | No account holder recorded or they left                          |
+| `terms-stale`         | Current Seller-terms or fee version not accepted for this page   |
+| `section-unconfirmed` | A selling section has no current sale card                       |
+| `price-changed`       | Live price or currency differs from the confirmed one            |
+| `product-gone`        | Item removed, unpublished or not this seller's                   |
+| `policies-missing`    | Terms, Refund or Privacy policy missing on a selling page        |
+| `sell-kind`           | A `sell` ref that isn't `ItemSell` of this seller                |
+| `pack-missing`        | A section from a pack the page doesn't own                       |
+
+Adding a gate needs three things in the same PR: the code in `sellingGates`,
+its Needs a fix words in `selling-copy.ts`, and a row in the contract test
+(client line, `publishSite` refusal, `publish_site` output).
+
+## What AI agents may never do
+
+Agents (the app's MCP tools, and you as a coding agent) never:
+
+- accept or record any terms, consent or sale card (no tool, and the server
+  actions reject the agent Actor; they need a cookie session);
+- start or complete seller onboarding, or touch payouts;
+- set or change a `sell` ref, product, price or fee (`settingsProblems`
+  refuses any agent `sell`);
+- buy a section pack or anything else (the `billing` request group is
+  always-ask), or refund;
+- publish a page whose selling changed since the creator confirmed it;
+- make a production purchase, change a console setting, or turn on
+  Buildbase's own selling or billing MCP tools;
+- press Agree, complete Stripe's onboarding, press Put on sale or publish
+  selling changes in a browser, even on the dev test page: a person does
+  those steps. You may run test-mode buyer steps on dev (Stripe test cards,
+  Buildbase test keys); never a real card, never production.
+
+Agents may add a selling section ("Not on sale yet · added by your
+assistant"), read `get_selling_status` and report gate codes. The catalog
+follows `sellingVisible(site)`, like the editor.
+
+## Words
+
+- What creators sell is a **product**. What Levuche sells is a **section
+  pack**. Never "pack" for a creator's product in creator or buyer copy
+  (code keeps `featured-pack`).
+- All selling strings live in `app/src/lib/selling-copy.ts`. Banned there:
+  beta, approval, waitlist, Buildbase, Stripe Connect, merchant of record,
+  platform fee. `STRIPE_AGREEMENT_SENTENCE` is the one exemption.
+- Say "about" for Stripe's fee. Never promise a payout date.
+- Never name other companies in copy, issues or PRs.
+
+## Before you call selling work done
+
+1. Ran every check in the repo's `CLAUDE.md` "Before you push" (app adds
+   `npm test` and the e2e run; ui adds stories and e2e).
+2. No spec passed only on retry (grep CI logs for `retry #`).
+3. Every new state has a story, an e2e test and a line in `selling-copy.ts`.
+4. Every new gate is in the contract test; every server action has a test
+   that POSTs to it directly, including with an agent token.
+5. Fee lines on screen equal `feeSplit` for the fixture amounts.
+6. For anything a buyer or money touches: walked the relevant runbook steps
+   on app-dev with Buildbase test keys and wrote what you saw at each step.
+7. PR evidence has cropped screenshots with **no ids, emails or account
+   names**.
+8. Things tests can't prove are marked `[counsel]` or `[Stripe]` in the
+   issue, not claimed.
+9. Updated this skill (and any other skill you relied on) in the same PR.
+
+## Dev sandbox runbook (app-dev, Buildbase test keys, dev test page only)
+
+Test mode only: no money moves. Steps marked (person) are never done by
+an agent.
+
+Start selling to Ready (person) -> pick the product, Put on sale, publish
+(person; summary row = card) -> `/buy` shows "Sold by" and the policies -> pay with the cards
+ending 4242 (order page and download), 0002 (declined, no order), 3155
+(3-D Secure), 0259 (dispute on the creator's sandbox account) -> refund one
+in `<SellerSales>` (person) -> change the price (`/buy` refuses, editor asks) ->
+pause the seller and flip the kill switch (refuses within 60 s, recovers)
+-> no CSP reports in the console. Write what you saw at each step. Phase 1
+dev exit: 10 orders from $1 to $500 with **zero cents** of fee mismatch.
+
+## Pitfalls
+
+- Live selling needs a Grow/Scale plan **and** Buildbase's pilot list while
+  the pilot runs; without both, buyers read "This app cannot take payments
+  right now".
+- Guest checkout is rate limited per address and per app; from the Worker
+  the address is Cloudflare's. Our own limit must trip first.
+- Buildbase sends no webhook for seller state. `/buy` reads it; checkout
+  refuses a paused seller; a site pause also pauses the seller.
+- app-dev's CSP is report-only: embedded onboarding can work there and be
+  blocked in production. Test the production build's CSP.
+- Cloudflare Access sits in front of app-dev and turns webhooks into
+  redirects. Only one signed path may bypass it.
+- The order page is not a durable medium for the EU waiver; the receipt
+  must carry the consent line before the box is turned on.
+
+## When you learn something
+
+Add it here in the same PR: a trap under Pitfalls, a rule under Rules, a
+new state under Words and the gate table. One or two lines, the fact then
+why. Fix anything your change made wrong. Never write ids, keys, emails or
+names. Mention the skill change in the PR under What changes.

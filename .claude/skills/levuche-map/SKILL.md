@@ -67,7 +67,8 @@ later inbox, short links and custom domains.
 1. Read the issue and its milestone. Plan: `Levuche/app#45` (release plan)
    and `#36` (app plan). Milestones R1 Launch → R2 Polish → R3 More pages
    and stats → R4 Selling and extras. Finish R1 first; no new features into
-   a release under way. Website launch checklist: `Levuche/website#83`.
+   a release under way. Selling itself is planned in the milestone "Selling
+   on creator pages" (tracking issue `Levuche/app#183`). Website launch checklist: `Levuche/website#83`.
 2. Read the repo's `CLAUDE.md`, README "Start here", then its `docs/`
    (app: AUTH, BRANCHES, DATABASE, DEPLOY, SITES; website: BUILDBASE,
    BRANCHES, DEPLOY, TESTING; kit: RELEASING).
@@ -82,6 +83,7 @@ later inbox, short links and custom domains.
 | Creator pages on levuche.page                 | app `app-sites`, ui `ui-blocks`                           |
 | Database, migrations, uploads, moderation     | app `app-data`                                            |
 | Sign-in, accounts, buying the add-on          | `levuche-sign-in-billing`, `buildbase`, `stripe-checkout` |
+| Creators selling, fees, seller terms, packs   | `levuche-selling` (with `buildbase`, `stripe-checkout`)   |
 | Tags, analytics, cookie banner, CSP hosts     | `google-analytics`                                        |
 | Workers, domains, D1, R2, secrets             | `cloudflare`                                              |
 | Branches, PRs, checks, merging                | `github`, `levuche-release`                               |
