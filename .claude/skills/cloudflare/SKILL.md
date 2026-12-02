@@ -100,6 +100,21 @@ Turning on R2 needs a card on the Cloudflare account (owner only; the
 checkout shows $0 due but still asks for card details, so an agent
 stops there). Buckets are private; a deploy fails until its bucket exists.
 
+## Analytics Engine (page stats, Levuche/app#167)
+
+- The sites Worker writes page views and `/go/` clicks to Workers Analytics
+  Engine: binding `PAGE_STATS`, datasets `levuche_page_stats` and
+  `levuche_page_stats_dev` (`sites/wrangler.jsonc`, `sites/src/stats.ts`).
+- Bindings aren't inherited by `env.dev`: name the binding again there.
+- A dataset is created on its first write; nothing to make by hand.
+  Writes are dropped in local dev. Don't await `writeDataPoint`.
+- Limits (docs, read 2026-12-02): 20 blobs, 20 doubles, 1 index (96 bytes)
+  per point, 250 points per request, 3 months kept. Data is sampled:
+  count with `SUM(_sample_interval)`. Free: 100k points written a day;
+  Paid: 10M a month included.
+- Reading it needs the SQL API and a token with Account Analytics Read
+  (owner, app#27).
+
 ## Access (team-only dev sites)
 
 dev.levuche.com, app-dev.levuche.com and preview links belong behind
