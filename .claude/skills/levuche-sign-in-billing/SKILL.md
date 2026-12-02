@@ -22,9 +22,10 @@ description: How sign-in works across levuche.com and app.levuche.com (one Build
 4. Page does a full `window.location.reload()` (guarded to once per 10 s)
    because `router.refresh()` doesn't leave the `unauthorized()` boundary.
 
-Website: header shows "Sign in" + "Get started" (a real link to
-`/dashboard` that also calls `signIn`), or "Sign out" + "Dashboard" when
-signed in.
+Website: the header has one button, "Get started" (a real link to
+`/dashboard` that also calls `signIn`) signed out, or "Dashboard" signed
+in, with a same-size placeholder while sign-in is checked (website skill
+`website-pages`). Sign out is in the app's account menu.
 `/dashboard` 307s to the app, carrying `?ref=`.
 
 ## Sign-out (both sites)
