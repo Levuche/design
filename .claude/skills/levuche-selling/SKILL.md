@@ -132,6 +132,13 @@ follows `sellingVisible(site)`, like the editor.
   beta, approval, waitlist, Buildbase, Stripe Connect, merchant of record,
   platform fee. `STRIPE_AGREEMENT_SENTENCE` is the one exemption.
 - Say "about" for Stripe's fee. Never promise a payout date.
+- The words come from the selling boards in `canvas/` (design PR #42):
+  `StartSellingFlow`, `SaleCardFlow`, `BuyerPreviewFlow`,
+  `BuyerJourneyFlow`, `SellingPublishFlow` and `PackLockFlow`. The glossary
+  (product vs section pack, banned words) is in `levuche-brand`.
+- Fee and price numbers never go in a public repo, board, fixture or PR.
+  Use placeholders such as `[FEE]%`, `$[PRICE]` and `$[YOU GET]`, or a
+  made-up rule in tests, marked as made up.
 - Never name other companies in copy, issues or PRs.
 
 ## Before you call selling work done
