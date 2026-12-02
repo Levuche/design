@@ -1,6 +1,6 @@
 ---
 name: google-analytics
-description: Google Analytics 4 and Google Tag Manager on levuche.com and app.levuche.com, loaded through Buildbase Tracking & tags (never hard-coded), with the SDK cookie banner, consent defaults, CSP hosts, Cloudflare Web Analytics, and how to verify in GA Realtime. Use before adding or changing any tag, pixel, analytics goal, cookie banner or CSP host for tags.
+description: Google Analytics 4, Google Tag Manager and Microsoft Clarity on levuche.com and app.levuche.com, loaded through Buildbase Tracking & tags (never hard-coded), with the SDK cookie banner, consent defaults, CSP hosts, Cloudflare Web Analytics, New Relic error tracking (browser and Workers), and how to verify. Use before adding or changing any tag, pixel, analytics goal, cookie banner, error tracking or CSP host for tags.
 ---
 
 # Google Analytics and Tag Manager
@@ -83,6 +83,41 @@ Tag Manager `https://support.google.com/tagmanager`.
   and `cloudflareinsights.com` (connect); both are allowed.
 - Update the **Cookies** and **Privacy** legal docs in Buildbase content
   when vendors or cookies change.
+
+## Errors: New Relic (Levuche/app#170, owner's choice 2026-12-02)
+
+- **New Relic only, no Sentry**, matching Buildbase's own site and console.
+  Clarity, GA4 and Crisp cover the rest; creator pages get none of them.
+- **Browser:** `src/lib/new-relic.ts` and `src/components/new-relic-browser.tsx`
+  in app and website (same code; the app also hides `/draft/<token>` and
+  `/api/uploads/<token>` with New Relic's `obfuscate`). Off unless
+  `NEXT_PUBLIC_NEW_RELIC_ACCOUNT_ID`, `_LICENSE_KEY` (browser key
+  `NRJS-…`, public) and `_APP_ID` are set; `_REGION` `eu` switches the
+  beacon to `bam.eu01.nr-data.net`. GitHub repository variables
+  `NEW_RELIC_ACCOUNT_ID`, `NEW_RELIC_BROWSER_KEY`, `NEW_RELIC_APP_ID`,
+  `NEW_RELIC_REGION`, passed by the dev deploy job only until the owner
+  says go for production.
+- Cookie-less (`privacy.cookies_enabled: false`), session replay and
+  session traces off, so it is **not** behind the cookie banner (Buildbase
+  does the same). Turning either on means putting it behind consent.
+- `error.tsx` and `global-error.tsx` call `reportError(error, 'page' |
+  'root')`, which waits up to 15 s for the async agent. `global-error`
+  mounts the agent itself, since it replaces the root layout.
+- CSP: `script-src https://js-agent.newrelic.com`, `connect-src
+  https://bam.nr-data.net https://bam.eu01.nr-data.net`.
+- **Workers (backend):** New Relic's Node agent can't run on Workers. Use
+  Cloudflare's OpenTelemetry export (Observability > Destinations,
+  `https://otlp.nr-data.net/v1/traces` and `/v1/logs`, header `api-key` =
+  the **ingest** license key, secret, only in Cloudflare), then the
+  destinations in each `wrangler.jsonc` (app#204). Add them to wrangler only
+  after the destination exists. It uses Cloudflare Observability pricing
+  (new from 2026-12-01).
+
+## Pitfalls
+
+- `TAG_SCRIPT_ORIGINS` (SDK 1.9.0) misses Microsoft Clarity: add
+  `https://scripts.clarity.ms` (script) and `https://*.clarity.ms`
+  (connect) to the CSP yourself.
 
 ## Verify it works
 
