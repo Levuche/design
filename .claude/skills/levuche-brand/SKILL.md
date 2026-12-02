@@ -89,6 +89,43 @@ Figures in tables and prices use `tabular-nums`.
   signed-out action is "Get started". A creator's own waitlist form (Inbox
   tab) is a creator feature and stays.
 
+## Selling words (glossary)
+
+Creators sell from their pages, and Levuche sells its own section packs.
+Keep the two apart in every string a creator or buyer reads. The boards
+that fix these words are StartSellingFlow, SaleCardFlow, BuyerPreviewFlow,
+SellingPublishFlow and PackLockFlow (dashboard and editor pages) and
+BuyerJourneyFlow (creator site page); the app keeps them in one module,
+`src/lib/selling-copy.ts`, which must match the boards word for word.
+The selling rules themselves are in `levuche-selling`.
+
+| Say                      | For                                                             | Not                                                    |
+| ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------ |
+| product                  | what a creator sells on their page (a download first)           | "pack" or "item" in creator or buyer text              |
+| section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page   | "pack" for a creator's product                         |
+| Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)                | anything that reads as Levuche selling it              |
+| Seller terms             | the one selling agreement per page, with 18+ and Levuche Terms  | "contract", "application"                              |
+| Put on sale              | the recorded press on each sale card                            | "submit", "request"                                    |
+| Levuche fee              | Levuche's part of a sale, shown as `[FEE]%` on boards           | "platform fee", a number written in copy               |
+| Stripe's card fee, about | Stripe's part, always an estimate                               | "card fee" alone (reads as a second charge)            |
+| You get about            | what the creator keeps                                          | a promised payout date ("Stripe sets when you're paid") |
+
+- Banned in selling copy: beta, approval, waitlist, Buildbase, Stripe
+  Connect, merchant of record, platform fee, and "pack" for a creator's
+  product. The one exemption is Stripe's agreement sentence under the
+  Seller-terms box, quoted as Stripe gives it.
+- Buyer words never name Stripe, a review or a reason; a state says what
+  is true ("Not taking orders right now") and gives a way back.
+- Code keeps `featured-pack` for the block; the creator reads "Featured
+  product".
+- Fee and price numbers are the owner's and live in Buildbase. Boards,
+  issues, PRs and these skills show them only as placeholders: `$[PRICE]`,
+  `[FEE]%`, `$[FEE]`, `$[CARD FEE]`, `$[YOU GET]`, `$[NEW PRICE]`. Never
+  write a proposed fee or pack price in a public repo.
+- Known drift: older creator-site boards (SitePagesFlow, Molecules, the
+  Pack boards) still call creator products "packs" ("Origins reel pack",
+  "See the packs"). The glossary wins; fix them when you touch them.
+
 ## Placeholders, never real data
 
 Prices, fees, legal text, contacts, keys, dates and order numbers in
