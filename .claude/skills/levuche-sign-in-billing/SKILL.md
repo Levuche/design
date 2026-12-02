@@ -98,13 +98,18 @@ accounts start with none.
 
 - A site goes live only when its workspace has feature `site`:
   `workspace.entitlement?.features?.['site'] === true` (anything else is no).
-- Find the offer by what it grants (`siteOffer(offers)`: item
-  `{ itemSlug: 'site', itemKind: 'feature' }`, prefer `purchasable`); never
-  hard-code slug, name or price. They live in Buildbase Billing > Add-ons.
-- `buySite` action: `bb.addOns.purchase(workspaceId, { offerSlug, currency,
-successUrl, cancelUrl, metadata })`. `checkout` → redirect to Stripe;
-  `payment_required` → hosted invoice; return to
-  `/sites/<id>/publish?done=paid|not-paid`.
+- Find the offer by the feature it grants (`addOnOffer(offers, feature)`:
+  item `{ itemSlug: <feature>, itemKind: 'feature' }`, prefer `purchasable`);
+  never hard-code slug, name or price. They live in Buildbase Billing >
+  Add-ons. The same goes for section packs (`pack-growth`, `pack-media`,
+  `pack-feeds`, `pack-developer`, app#196).
+- `buyAddOn(slug)` action (`site` or a `pack-*` feature only):
+  `bb.addOns.purchase(workspaceId, { offerSlug, currency, successUrl,
+cancelUrl, metadata })`. `checkout` → redirect to Stripe;
+  `payment_required` → hosted invoice. The page returns to
+  `/sites/<id>/publish?done=paid|not-paid`; a pack returns to Settings >
+  Section packs with `done=pack-…`. Only `workspace:billing:manage` may buy:
+  anyone else is redirected back with a plain line, not an error.
 - On refusal, log status, code, reason and message as JSON
   (`Buildbase did not start the checkout`) and put only a safe tag in the
   URL (`?done=not-bought&why=<CODE>`); `whyNoCheckout` turns known codes
