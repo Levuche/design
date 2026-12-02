@@ -104,6 +104,10 @@ menu path:
 - **Entitlement checks fail open** for slugs a plan version doesn't
   mention, unless `strictAbsent` is set. Gate on the slug (`site`), not on a
   plan name.
+- **`strictAbsent` can still answer "unknown"**: `featureState` and
+  `entitlementIsKnown` say unknown when the entitlement has no `standing`
+  and no `planSlug`. Treat unknown as can't-check and fail closed, and make
+  a stand-in send `standing` (app#196).
 - **Contact form captcha**: turn on "Require a captcha" only after the code
   that solves the Built-in check is deployed in that environment, or every
   message is refused.

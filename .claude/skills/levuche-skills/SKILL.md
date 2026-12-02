@@ -99,6 +99,7 @@ Shared (only in `Levuche/design`):
 | `cloudflare`              | Workers, OpenNext, D1, R2, routes, custom domains, tokens, Access           |
 | `github`                  | Actions, rulesets, required checks, Dependabot, PR template, bypass merge   |
 | `stripe-checkout`         | Stripe behind Buildbase: Managed Payments, logs, seller name, test buys     |
+| `levuche-selling`         | Creators selling: Seller terms, fees, publish gates, /buy, packs, agents    |
 | `google-analytics`        | GA4 and Tag Manager through Buildbase Tracking & tags, consent, CSP         |
 | `nextjs`                  | Next.js 16 app router on Cloudflare, CSP headers, server/client rules       |
 | `testing`                 | Playwright e2e and axe, node and Vitest unit tests, Storybook, what CI runs |
