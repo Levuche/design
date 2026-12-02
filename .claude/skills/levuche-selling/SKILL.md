@@ -55,6 +55,9 @@ yourself. When the owner changes one, change it here in the same PR.
    item, variant, price, amount, currency or type changes
    (`cardCurrent`). Terms and fee versions are checked once per page
    (`pageTermsCurrent`). A terms bump must never re-open every section.
+   Agreeing early to an upcoming version is kept and counts from that
+   version's date; a consent keeps the fee rule it was shown with (and its
+   hash). A fee rise needs 30 days' notice (PROPOSAL, for counsel).
 7. **Any legal text change bumps its version.** A known version whose text
    hash differs fails Start selling closed and alerts staff.
 8. **Fail closed.** If Buildbase can't answer (entitlements, seller state,
@@ -111,13 +114,19 @@ Agents (the app's MCP tools, and you as a coding agent) never:
   actions reject the agent Actor; they need a cookie session);
 - start or complete seller onboarding, or touch payouts;
 - set or change a `sell` ref, product, price or fee (`settingsProblems`
-  refuses any agent `sell`);
+  refuses any agent `sell` or `sellLabels`, and on a selling section also
+  its price, old price, saving line and checkout link, writing nothing;
+  `savedProps` keeps the creator's `sell` on every save, rule 12);
 - buy a section pack or anything else (the `billing` request group is
   always-ask), or refund;
 - publish a page that sells or holds pack sections: `publish_draft`
   refuses it with `selling_needs_creator`, even under Allow without asking,
   because the agent can't see the creator's confirmation (app#192; the
-  owner may narrow this to changed selling only);
+  owner may narrow this to changed selling only). It also refuses when the
+  live version sells, and `rollback_version` refuses going to or from a
+  version that sells, both with `selling_needs_creator`;
+- make a selling write over HTTP: those routes answer any bearer token 403
+  first (`refuseAgentRequest`), before reading anything;
 - make a production purchase, change a console setting, or turn on
   Buildbase's own selling or billing MCP tools;
 - press Agree, complete Stripe's onboarding, press Put on sale or publish
@@ -191,6 +200,12 @@ dev exit: 10 orders from $1 to $500 with **zero cents** of fee mismatch.
   blocked in production. Test the production build's CSP.
 - Cloudflare Access sits in front of app-dev and turns webhooks into
   redirects. Only one signed path may bypass it.
+- Buildbase charges its one live fee rule at once; there is no scheduled
+  rule. A fee rise on a date needs a scheduled rule in Buildbase or the
+  owner changing the rule that day, so nets after a rise show only once the
+  new rule is live.
+- Nets need Stripe's estimate from the deploy setting `STRIPE_FEE_ESTIMATE`
+  (owner-set, never a number in code); while it is unset, no nets show.
 - The order page is not a durable medium for the EU waiver; the receipt
   must carry the consent line before the box is turned on.
 
