@@ -80,8 +80,14 @@ Before a release, check things that only bite in production:
    README and `stories/docs/GettingStarted.mdx`). Sweep the README for
    stale "work in flight" notes. Titles: ui "Prepare the x.y.z release",
    kit "Release x.y.z". ui#102 is a model.
-3. PR `dev` → `main`, merge commit.
-4. Tag the merge commit on `main`:
+3. PR `dev` → `main`, merge commit. Merge the release PR into `dev`
+   first, and check `git show origin/dev:package.json` says x.y.z before
+   merging this one: kit#24 went in a minute before kit#25, so `main` said
+   0.4.0 and needed kit#26 (2 Dec 2026).
+4. Tag the merge commit on `main`, only once `git pull` shows it and
+   `git show HEAD:package.json` says x.y.z (kit `v0.4.0` was pushed onto
+   the old `main` with 0.3.1's code; it was left alone and 0.4.1 is the
+   release):
    `git switch main && git pull && git tag -a vX.Y.Z -m "@levuche/<package> X.Y.Z" && git push origin vX.Y.Z`.
    Kit's `docs/RELEASING.md` uses this annotated form; ui's README and
    every tag so far (ui v0.1.0 to v0.5.0, kit v0.1.0, v0.2.0) are plain
