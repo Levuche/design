@@ -1,6 +1,8 @@
 # Levuche emails
 
-The emails Buildbase sends for Levuche, in the Levuche voice. Each file is
+The emails Buildbase sends for Levuche, in the Levuche voice. The branded
+HTML version of every Buildbase template (what sends today) is built in
+`html/`; see `html/README.md`. The files below are the original copy. Each file is
 one template: a subject line and a Markdown body, which Buildbase turns into
 a single-column email that works in every mail app. The board
 `canvas/Emails.dc.html` shows them laid out, light and dark.

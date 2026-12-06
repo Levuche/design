@@ -161,6 +161,23 @@ or key in a board, seed file, test or screenshot; the repos are public.
 - No code in a subject line, no link and code in one email, one button at
   most, the ownership footer on every email, and `{{unsubscribe}}` plus the
   postal address on campaign mail.
+- Every Buildbase system template (84) is branded HTML with an Unlayer
+  design, built from `brand/email/html/` (`content/<id>.md` -> `build.py` ->
+  `out/<id>.html` + `.design.json`). Change the content file and rebuild;
+  never hand-edit `out/`. Apply to dev first, test, then promote to
+  production (Settings > Changes) so both stay the same. Details and API
+  calls: `brand/email/html/README.md`.
+- Email pictures (logo, eight hero pictures) are public Buildbase assets in
+  the production org; plain storage URLs, so the same HTML works in dev.
+  levuche.com itself is not reachable from cloud sessions, so it can't be
+  checked from there.
+- Sign-in emails (category `auth`, 18 templates) can only be changed by an
+  agent when "Sign-in emails" is on under Security > AI agents; otherwise
+  save a proposal (`PUT .../proposal`) for a person to apply. Test sends
+  (a workflow hot-run) and promoting dev to production need the connector's
+  `console:destructive` scope.
+- Changing a template to HTML leaves its old `markdown` and `text` fields as
+  they were; the HTML is what sends.
 
 ## Pitfalls
 
