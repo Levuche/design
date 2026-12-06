@@ -121,7 +121,9 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   (app#429, for #282) takes `addon.revoked` and `addon.expired` for the page
   add-on, finds it by the `site` feature it grants, sets the page offline and
   stores Buildbase's reason in `sites.billing_hold`. Home tells the creator,
-  and Put back online asks Buildbase again. Pack revokes are logged; the
+  and the workspace owner gets one email (app#447: address read with the org
+  key from `GET /api/workspaces/{id}`, which needs `workspaces` read on the
+  key's API role). Put back online asks Buildbase again. Pack revokes are logged; the
   `pack-missing` publish check holds those sections back. `payment.refunded`
   is logged only. Every event id is kept, so a replay changes nothing. Until
   the owner adds the webhook and `BUILDBASE_WEBHOOK_SECRET` in an environment,

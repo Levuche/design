@@ -136,6 +136,9 @@ menu path:
   in place (app#429).
 - **A webhook to an environment behind Cloudflare Access** gets Access's
   sign-in page unless that one path has a bypass (app-dev).
+- **The org API's `GET /api/workspaces/{id}`** returns a workspace's owner
+  (`createdBy`) and members with their emails. The org key's API role needs
+  `workspaces` read, or it answers 401 in plain text (app#447).
 
 ## When you learn something
 
