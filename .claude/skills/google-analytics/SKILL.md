@@ -95,8 +95,13 @@ Tag Manager `https://support.google.com/tagmanager`.
   `NRJS-…`, public) and `_APP_ID` are set; `_REGION` `eu` switches the
   beacon to `bam.eu01.nr-data.net`. GitHub repository variables
   `NEW_RELIC_ACCOUNT_ID`, `NEW_RELIC_BROWSER_KEY`, `NEW_RELIC_APP_ID`,
-  `NEW_RELIC_REGION`, passed by the dev deploy job only until the owner
-  says go for production.
+  `NEW_RELIC_REGION` feed the dev deploy job. The production deploy job
+  (app#427, website#198) reads its own `PRODUCTION_NEW_RELIC_ACCOUNT_ID`,
+  `PRODUCTION_NEW_RELIC_BROWSER_KEY`, `PRODUCTION_NEW_RELIC_APP_ID`,
+  `PRODUCTION_NEW_RELIC_REGION` (and `PRODUCTION_CRISP_WEBSITE_ID`), not
+  dev's names, because an unset environment variable falls back to the
+  repository variable of the same name. They stay empty until the cookie and
+  privacy wording naming these tools is published (website#126).
 - Cookie-less (`privacy.cookies_enabled: false`), session replay and
   session traces off, so it is **not** behind the cookie banner (Buildbase
   does the same). Turning either on means putting it behind consent.

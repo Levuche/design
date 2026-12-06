@@ -117,7 +117,15 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   into plain words.
 - Publish, rollback and "Put back online" all check `paid` on the server.
 - Receipts: "Billing and receipts" opens Buildbase's subscription screen.
-- A refund or dispute doesn't take a site down yet (needs billing webhooks).
+- Refunds and disputes: the signed app webhook `POST /api/webhooks/buildbase`
+  (app#429, for #282) takes `addon.revoked` and `addon.expired` for the page
+  add-on, finds it by the `site` feature it grants, sets the page offline and
+  stores Buildbase's reason in `sites.billing_hold`. Home tells the creator,
+  and Put back online asks Buildbase again. Pack revokes are logged; the
+  `pack-missing` publish check holds those sections back. `payment.refunded`
+  is logged only. Every event id is kept, so a replay changes nothing. Until
+  the owner adds the webhook and `BUILDBASE_WEBHOOK_SECRET` in an environment,
+  a refund there still leaves the page live.
 
 ## Prices on levuche.com
 

@@ -126,6 +126,16 @@ menu path:
   else is refused at upload. Video for the website has to come from
   another host. Nothing in our repos records the host Buildbase serves
   content images from; read it from a real asset URL, don't guess it.
+- **`addon.revoked` names only the offer** (`offerSlug`/`offerId`), not the
+  feature it granted. Read the feature from the public add-on catalog
+  (`GET /api/v1/public/<envId>/add-ons`) and answer non-2xx when that read
+  fails, so Buildbase retries. A refund or dispute of an add-on also sends
+  `addon.revoked` with reason `refunded`; `payment.refunded` names a charge,
+  not an add-on, so don't act on it alone. Some reasons (`upgraded`,
+  `max_per_subject`, `version_moved`, `included_in_plan`) leave the feature
+  in place (app#429).
+- **A webhook to an environment behind Cloudflare Access** gets Access's
+  sign-in page unless that one path has a bypass (app-dev).
 
 ## When you learn something
 
