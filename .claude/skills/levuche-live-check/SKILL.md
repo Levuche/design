@@ -1,6 +1,6 @@
 ---
 name: levuche-live-check
-description: How to prove a Levuche change works on the real sites after merge or release - which address shows what, waiting for the deploy run, getting past Cloudflare Access, signed-in checks, phone/tablet/desktop and light/dark, CSP console checks, levuche.page states, health endpoints, indexing checks, and how to report what you saw. Use after any merge into dev or main, before saying something is done or fixed, and when the owner reports a bug on a live page.
+description: How to prove a Levuche change works on the real sites after merge or release - which address shows what, waiting for the deploy run, getting past Cloudflare Access, signed-in checks, phone/tablet/desktop and light/dark, CSP console checks, levuche.page states, team roles, health endpoints, indexing checks, and how to report what you saw. Use after any merge into dev or main, before saying something is done or fixed, and when the owner reports a bug on a live page.
 ---
 
 # Checking it live
@@ -60,6 +60,44 @@ saw, where and when; say plainly what you couldn't check.
   can't shrink, say phone widths weren't checked.
 - Sharing screenshots from the owner's Chrome may not be possible; describe
   what you saw in words.
+
+## Team roles (owner, admin, editor, viewer)
+
+Run after anything that changes who may do what, and before a release
+that carries such a change. The matrix is the app's `docs/ROLES.md`;
+`e2e/roles.spec.ts` already runs it on every pull request against the
+stand-in Buildbase server, so the live run is about real accounts, real
+mail and the real Buildbase setup.
+
+- **People**: one test page on app-dev with an owner and one teammate per
+  role, each a separate account the owner made for testing (an agent never
+  opens accounts). Sign each in from a separate browser profile, not tabs.
+- **Each role, phone (390) and desktop (1440)**: Settings shows the
+  read-only notice only for a viewer, Leave page for everyone but the
+  owner, Delete page only for the owner, and a "who can" line wherever a
+  control isn't theirs. An editor sees no sales or receipts; a viewer can
+  copy the private link but not turn it off; an admin can't delete the page
+  or connect payouts; the owner can't leave, and deleting the owner's
+  account is refused while teammates remain.
+- **Changes while open**: lower a role while that person has the editor
+  open; their next save is refused and the screen turns read-only. Remove
+  them and the page shows "You're no longer on this page". Two editors
+  saving the same section: the second is told it changed meanwhile, and
+  nothing is overwritten.
+- **Invitation**: invite a new address, sign up from the mail's link,
+  accept, land on the page as the role picked. The invite link must open
+  app-dev, not production.
+- **Team mail**: read each team email once in an inbox (the templates are
+  Buildbase's, on its development environment for app-dev). Check the
+  wording and that every link opens app-dev.
+  Don't show addresses in a recording.
+- **AI agents**: an agent connected by a viewer can read but every change
+  answers `forbidden`; one connected by an editor can publish but not
+  delete. After the person is removed, the agent's next call is refused,
+  while the page's API keys they made still work and show who made them.
+- **Server, not screen**: a hidden button is not the check. Where a role
+  shouldn't act, also try the request (the sale card answers 403
+  `not_allowed`).
 
 ## Quick checks without a browser
 
