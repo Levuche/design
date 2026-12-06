@@ -82,6 +82,11 @@ menu path:
   no default sender, sign-in codes are not sent ("Email sign-in is
   unavailable for this organization").
 - API keys with an owner role: review and deactivate unused ones.
+- **API roles and deletes** when the agent connector lacks the
+  `console:destructive` scope: it refuses roles (blueprint) and deletes even
+  after a reconnect (6 Dec 2026). Do them in the console, Settings > API
+  roles (Create API role, tick the boxes, **Save permissions**), or in the
+  owner's browser with their yes.
 
 ## Pitfalls we have hit
 
@@ -136,6 +141,10 @@ menu path:
   in place (app#429).
 - **A webhook to an environment behind Cloudflare Access** gets Access's
   sign-in page unless that one path has a bypass (app-dev).
+- **API roles are per environment**: a role made in production is not in
+  development. Switch with the Environment button at the top of the console
+  sidebar and make it again, then reload the role's page and check Current
+  permissions, since a box ticked before Save can be dropped (website#210).
 - **The org API's `GET /api/workspaces/{id}`** returns a workspace's owner
   (`createdBy`) and members with their emails. The org key's API role needs
   `workspaces` read, or it answers 401 in plain text (app#447).
