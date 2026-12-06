@@ -49,8 +49,13 @@ old one). Start from the current `dev`:
   are authored by the account the agent pushes with, so the owner merges
   them as an org admin by ticking **"Merge without waiting for requirements
   to be met (bypass rules)"**. Tell them exactly that.
-- An agent's own merge attempt is refused by the platform; don't retry or
-  look for another route. The owner merges.
+- The owner merges. An agent merges only when the owner asks it to merge a
+  named PR in that conversation. Then the REST call
+  `gh api -X PUT repos/Levuche/<repo>/pulls/<n>/merge -f merge_method=squash`
+  (`merge` for a release PR into `main`) works: app#467 went into `dev`
+  that way on 6 Dec 2026, on the owner's ask. Without that ask, or if the
+  call is refused, don't retry or look for another route; tell the owner
+  what to press.
 - Merging a release PR used to delete `dev` (auto-delete head branches).
   If `dev` is gone after a release, recreate it from `main`.
 

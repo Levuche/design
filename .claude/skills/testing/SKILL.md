@@ -29,6 +29,23 @@ why it can't be fixed.
 First time: `npx playwright install --with-deps chromium`. Where Chromium
 won't install, push and read CI. Prettier checks Markdown too.
 
+In a Claude Code cloud session a Chromium is pre-installed at
+`/opt/pw-browsers/chromium`, but it may be an older build than the repo's
+pinned Playwright wants (6 Dec 2026: build 1243 there, 1255 for
+Playwright 1.65.1), so `npx playwright test` says the browser isn't
+installed. Don't run `playwright install` there. Keep a config outside the
+repo (a file in the repo trips Prettier and the lint), such as
+`/tmp/pw-app.config.ts`, that imports the repo's config and adds
+`launchOptions: { executablePath: '/opt/pw-browsers/chromium' }` to `use`
+and to every project's `use`, gives `testDir` as an absolute path and sets
+`cwd` on each `webServer` to the repo. Then run
+`npx playwright test -c /tmp/pw-app.config.ts --trace off <specs>`. Kill
+old servers first (`mock-buildbase`, `next start`, `wrangler dev`), as
+`reuseExistingServer` picks up a stale build. On that older Chromium a few
+ui phone specs (action card, axe) fail and `test:stories` can't launch;
+say so in the PR and let CI decide. Under load, pass `--workers 2` as CI
+does: some app specs time out with more.
+
 Without `node_modules` (installing needs the owner's yes in a new session),
 a global `prettier` fails in app, ui and website: their `.prettierrc` loads
 `prettier-plugin-tailwindcss`. Check with
