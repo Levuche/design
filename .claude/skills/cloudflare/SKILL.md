@@ -148,6 +148,18 @@ so creator pages keep no visitor's IP; `console.error` lines still show.
 The setting is inheritable, so `env.dev` follows it. From 2026-12-01,
 stored logs also count toward Cloudflare Observability usage.
 
+Reading the logs for a health check (Cloudflare connector, `POST
+/accounts/<id>/workers/observability/telemetry/query`): group by
+`$workers.scriptName` and `$workers.outcome`, then by `$metadata.message`
+for `$metadata.level` error and warn. Before calling an `exceededCpu` a live
+problem, group it by `$workers.scriptVersion.id` and read that version: on
+7 Dec 2026 every hit in a week (levuche-com and levuche-app-dev) came from a
+pull-request preview version (`workers/triggered_by: version_upload`), never
+from what's deployed. Ordinary requests run up to about 1 s of CPU, so the
+live Workers aren't near a limit. Agent refusals on `/mcp` are logged as
+`Agent call failed` at error level; they are the role checks working, not
+faults.
+
 ## Pitfalls
 
 - Cloudflare's dashboard/API can have incidents (503/504). Retry later;

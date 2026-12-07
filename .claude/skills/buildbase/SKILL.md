@@ -156,6 +156,26 @@ menu path:
 - **The connector's approval for a role change** may never show to the
   owner (the call just stops). Hand them the console path instead:
   Settings > API roles, the role, tick the box, **Save permissions**.
+- **The folder tree route answers 500**: `GET /api/docs/folders/tree` and
+  `/api/blogs/folders/tree` (the server SDK's `docs.tree()` and
+  `blogs.tree()`) failed with "Internal server error" on every call in both
+  environments on 7 Dec 2026, while `GET /api/docs/folders` answered. The
+  website falls back to each folder's `url`, so its pages still work, but
+  every blog and docs render logs a warning. Check the route before
+  debugging the site's folder code.
+- **One server content client per request on Workers**: the SDK's client
+  shares in-flight reads between callers, so a client kept for a whole
+  Worker instance lets one request await a read another request started,
+  which fails with "This promise was created by a request that has since
+  ended". Keep the cache (`memoryCache()`) per instance and build the client
+  per request around it (website `src/lib/content.ts`).
+- **A collection the code reads must exist in both environments**:
+  `blog-authors` was in the code and docs but in neither environment, so
+  every blog page logged "not found collection:blog-authors". Making one
+  through the connector is `POST /api/collections`, then `POST
+  .../versions` with only `name`, then `PATCH .../versions/<id>` with
+  `fields`, then `PATCH` with `live: true` (fields and `live` can't be sent
+  on create).
 
 ## When you learn something
 
