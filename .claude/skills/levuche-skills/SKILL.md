@@ -93,6 +93,7 @@ Shared (only in `Levuche/design`):
 | `levuche-brand`           | Name, logo, voice, copy rules, what the owner expects from writing          |
 | `levuche-design-system`   | Tokens, type sizes, spacing, components, states, icon buttons, layouts      |
 | `levuche-release`         | Branches, PRs into dev, releasing dev to main, tags, who merges             |
+| `levuche-new-section`     | Every step a new section or setting needs, in all five repos, before done   |
 | `levuche-live-check`      | Proving a change works on dev and production before calling it done         |
 | `levuche-sign-in-billing` | Shared sign-in across levuche.com and the app, the $9 add-on, checkout      |
 | `buildbase`               | Buildbase SDK and console: environments, clients, add-ons, content, tags    |
@@ -126,6 +127,14 @@ Repo skills (only in their repo; each repo's `CLAUDE.md` lists them):
   before saying how it is. Say when something is inferred.
 - Finish the outcome, not the step: merged, released, checked live
   (`levuche-live-check`).
+- A new section, component or setting isn't done at the component: its
+  words, story, tests, docs, editor entry, agent catalog, help guide and
+  levuche.com page are part of it (`levuche-new-section`). Do them or say
+  in the pull request what's left, with an issue; nobody should have to
+  ask (owner, 7 Dec 2026).
+- Work for a module that isn't built yet (selling, until `Levuche/app#340`
+  has the owner's go) stays pending: label the issue `pending: <module>`
+  and don't build ahead of it.
 - Merging into `dev` and releasing to `main` are the owner's. Open the PR,
   get it green, give the link and say exactly what to tick
   (`levuche-release`).

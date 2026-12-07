@@ -28,6 +28,7 @@ is made here once, in a PR into `main`.
 
 Shared skills (used by every Levuche repo): `levuche-skills`, `levuche-map`,
 `levuche-brand`, `levuche-design-system`, `levuche-release`,
+`levuche-new-section`,
 `levuche-live-check`, `levuche-sign-in-billing`, `levuche-selling`,
 `buildbase`, `cloudflare`, `github`, `stripe-checkout`, `google-analytics`,
 `nextjs`, `testing`.
