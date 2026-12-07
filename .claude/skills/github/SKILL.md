@@ -59,6 +59,33 @@ old one). Start from the current `dev`:
 - Merging a release PR used to delete `dev` (auto-delete head branches).
   If `dev` is gone after a release, recreate it from `main`.
 
+## When CI runs (app, website, ui, kit)
+
+Each change is tested once before merge and once after it, never twice at
+the same time (since December 2026; before, every push to a work branch ran
+CI a second time beside its pull request).
+
+- A pull request into `dev` or `main` runs the whole `ci.yml`, end-to-end
+  tests included. This run gives the required checks. A new push to the pull
+  request cancels its older run.
+- A push runs `ci.yml` only on `dev` and `main`, so each merged commit runs
+  the whole suite once more. These runs are never cancelled: each commit has
+  its own concurrency group. In the app, a push to a `docs/` branch also runs
+  the end-to-end tests (not Check and build) to make the guide pictures.
+- A push to any other branch runs nothing until it has a pull request. To
+  test a branch without one, use Actions > CI > Run workflow.
+- Deploys wait for CI: `deploy.yml` (app, website) and the Storybook deploy
+  (ui) start with a **Wait for CI** job that waits for the push run of
+  `ci.yml` on the same commit and stops the deploy if it failed or was
+  cancelled. Nothing broken reaches dev or production. After a failed CI run
+  that passes on rerun, rerun the deploy's failed jobs.
+- A release PR (`dev` into `main`) is tested as a pull request, then again on
+  `main` after the merge, before production deploys.
+- Dependabot PRs are tested by their pull request only.
+- Required checks are matched by job name, so renaming a job (Branch rules,
+  Check and build, Check and test, End-to-end tests, Storybook tests) breaks
+  the ruleset until it is updated.
+
 ## Opening a PR
 
 1. Fill the repo's `.github/pull_request_template.md`: **What changes**
