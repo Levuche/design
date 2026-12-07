@@ -54,7 +54,8 @@ twice.
   and `@` AAAA `100::` (the bare domain, which shows the Levuche intro).
   Both proxied. Universal SSL covers the domain and one level of
   subdomains, which is all handles need.
-- Adding DNS records and editing tokens are the owner's (dashboard).
+- Adding DNS records and editing tokens are the owner's (dashboard), or an
+  agent's on the owner's ask through the Cloudflare connector.
 
 ## The deploy API token
 
@@ -113,7 +114,17 @@ stops there). Buckets are private; a deploy fails until its bucket exists.
   count with `SUM(_sample_interval)`. Free: 100k points written a day;
   Paid: 10M a month included.
 - Reading it needs the SQL API and a token with Account Analytics Read
-  (owner, app#27).
+  (app#27, app#460). That token is the account-owned "levuche page stats
+  read (Analytics Engine SQL)", made 7 Dec 2026 on the owner's ask through
+  the Cloudflare connector, and set as the Worker secret
+  `CF_ANALYTICS_TOKEN` on `levuche-app`, `levuche-app-dev`, `levuche-sites`
+  and `levuche-sites-dev`. `CF_ACCOUNT_ID` comes from the deploy
+  (`--var`), never the repo. Check a new token with `SHOW TABLES` on the
+  SQL API: it lists `levuche_page_stats` and `levuche_page_stats_dev`.
+- levuche.page is on the Free plan, which allows one rate limiting rule
+  (10 s period and block, per IP and data centre). It is "Link pings and
+  short links: 30 per 10 s per visitor" on paths containing `/_c/` or
+  `/go/` (app#457). Another rule there means editing that one.
 
 ## Access (team-only dev sites)
 
