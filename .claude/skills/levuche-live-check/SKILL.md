@@ -1,6 +1,6 @@
 ---
 name: levuche-live-check
-description: How to prove a Levuche change works on the real sites after merge or release - which address shows what, waiting for the deploy run, getting past Cloudflare Access, signed-in checks, phone/tablet/desktop and light/dark, CSP console checks, levuche.page states, team roles, health endpoints, indexing checks, and how to report what you saw. Use after any merge into dev or main, before saying something is done or fixed, and when the owner reports a bug on a live page.
+description: How to prove a Levuche change works on the real sites after merge or release - which address shows what, waiting for the deploy run, getting past Cloudflare Access, signed-in checks, phone/tablet/desktop and light/dark, CSP console checks, levuche.page states, team roles, the selling kill switch, health endpoints, indexing checks, and how to report what you saw. Use after any merge into dev or main, before saying something is done or fixed, and when the owner reports a bug on a live page.
 ---
 
 # Checking it live
@@ -98,6 +98,30 @@ mail and the real Buildbase setup.
 - **Server, not screen**: a hidden button is not the check. Where a role
   shouldn't act, also try the request (the sale card answers 403
   `not_allowed`).
+
+## Selling switches and the kill switch
+
+Run after anything that touches selling's switches or gates, and before
+a release that carries one. Dev only (app-dev, the owner's test page in
+the pilot); turning selling off in production is the owner's call.
+
+- **Three switches** (app#186): the deploy's `SELLING` variable, the kill
+  switch on `/staff` (staff only, every page at once, no deploy) and the
+  page's place in the selling pilot (also on `/staff`). A page takes orders
+  only with all three on; the kill switch stops orders, never editing.
+- **Staff screen**: `/staff` shows the Selling panel ("Pages in the pilot
+  take orders." or "No page takes orders."). With `SELLING` unset it says
+  selling isn't on in this deploy. Each flip writes a log line with who and
+  when.
+- **Turn it off**, then on the test page: Publish with a selling section
+  lists "Selling is off on this page right now" and offers to hide the
+  selling sections; the rest still publishes. An agent's
+  `get_selling_status` answers `takes_orders: false`. Turn it back on and
+  both recover without a deploy.
+- **Fail closed**: a missing `ops_flags` row reads as off.
+- **Pending**: the `/buy` and `/order` checks on levuche.page wait on
+  app#190 and app#191; the runbook in `levuche-selling` has the steps once
+  they exist. Add them here then.
 
 ## Quick checks without a browser
 
