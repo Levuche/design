@@ -434,6 +434,14 @@
 "title": "Section pack lock with the price, and players from before packs: light and dark",
 "page": "dashboard"
 },
+"StatsFlow.dc.html": {
+"x": 0,
+"y": 73540,
+"w": 1680,
+"h": 19990,
+"title": "Stats tab and Home summary: phone, tablet, desktop, light and dark",
+"page": "dashboard"
+},
 "SaleCardFlow.dc.html": {
 "x": 0,
 "y": 19450,
@@ -507,6 +515,7 @@
 "StartSellingFlow.dc.html",
 "SellingPublishFlow.dc.html",
 "PackLockFlow.dc.html",
+"StatsFlow.dc.html",
 "SaleCardFlow.dc.html",
 "BuyerPreviewFlow.dc.html",
 "BuyerJourneyFlow.dc.html"
@@ -669,6 +678,14 @@
 "y": 53130,
 "w": 440,
 "text": "Selling on creator pages (Levuche/design#38): Start selling, Publish with selling and the section pack lock. The sale card and See what buyers see are on the editor page; the buyer journey is on the creator site page.\n\nEvery price, fee and percentage is a placeholder ($[PRICE], [FEE]%). Real numbers live in Buildbase and are the owner's; never write them on a board.\n\nStripe's own screens are grey frames, never redrawn.",
+"fill": "yellow",
+"page": "dashboard"
+},
+"s-stats": {
+"x": 1760,
+"y": 73540,
+"w": 440,
+"text": "Stats (Levuche/design#51): drawn from the Stats tab and Home card as they shipped (Levuche/app#461), so the code wins where they differ. Everyone on the page's team sees the same tab; selling numbers join later, with selling. Chart and stat-tile rules are in levuche-design-system.",
 "fill": "yellow",
 "page": "dashboard"
 },

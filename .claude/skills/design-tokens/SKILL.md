@@ -53,8 +53,17 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   the `<x-dc>` wrapper, `<sc-for list="{{modes}}">` with `data-lv="{{m.id}}"`
   for light and dark, the `data-props` preview size equal to the root
   `width`/`height`, and an entry in `canvas.json` (`boards`, `order`, a note
-  if it needs one) placed below the page's lowest board. No browser on cloud
-  machines, so check tags balance and say the board wasn't rendered.
+  if it needs one) placed below the page's lowest board. To see one
+  without the canvas, write a preview beside it: the token file inlined in
+  a `<style>`, the `sc-for` body repeated once per mode with
+  `data-lv="light"`/`"dark"`, then screenshot it and run axe with the
+  cloud session's Chromium (`require('playwright')`, axe-core from npm in
+  `/tmp`). Measure each frame's `scrollHeight` against its height so
+  nothing is cut. Long boards are easiest from a small generator script
+  kept outside the repo. Say in the PR it was checked on a preview, not
+  the canvas.
+- `canvas.json` has a duplicate `s-cookie` key, so a JSON load and dump
+  drops one and rewrites the file: add entries as text.
 - Tokens newer than the canvas blob (v1.2's `--lv-focus`) are undefined on
   boards; write `var(--lv-focus, var(--lv-primary))`, same colours.
 - Selling boards (design#38): StartSellingFlow, SellingPublishFlow,
@@ -65,6 +74,13 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   own screens are a grey dashed frame, never redrawn. The owner's sale-card
   pick (A or B) is recorded in SaleCardFlow's note and the `s-salecard`
   canvas note, with no names.
+- StatsFlow (design#51) is drawn from the shipped Stats tab and Home card
+  (app#461), not ahead of it: where they differ, the code wins and the
+  board is fixed. Chart and stat-tile rules: `levuche-design-system`.
+- The header wordmark is `--lv-brand` in light and `--lv-text` in dark
+  (`levuche-brand`). Inline styles can't switch on mode, so give it a
+  class and a `[data-lv="dark"]` rule in the board's `<helmet>` style, as
+  StatsFlow does.
 - A scaled-down preview of a real-width frame (See what buyers see) is a
   fixed-size box holding the frame with `transform: scale()`, marked
   `inert` and `aria-hidden`, so its fields and headings stay out of the
@@ -87,8 +103,9 @@ naming. Assets may not be reused outside Jagodana's products (`LICENSE`).
 
 The brand guide, Brand board title and `brand/README.md` still say v1.0;
 footer wording on boards differs from the rollout checklist; Brand board
-"Title 22" vs Atoms H2 24 / H3 19. Fix in a PR when touching those files,
-or note it.
+"Title 22" vs Atoms H2 24 / H3 19; twelve older boards draw the header
+wordmark in `--lv-brand` in dark mode too, navy on navy. Fix in a PR when
+touching those files, or note it.
 
 ## When you learn something
 

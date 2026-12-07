@@ -189,9 +189,12 @@ The owner chose these for the app on 30 Nov 2026, for creators rather
 than developers (app#91, app#93). Follow them on any new screen in the app,
 and on levuche.com where they fit.
 
-- **Few places.** A creator's page has three tabs: Home, Page (the editor)
-  and Settings. New things go inside one of them, not into a new menu entry
-  or a side menu. Phone and desktop show the same three tabs.
+- **Few places.** A creator's page started with three tabs (Home, Page,
+  Settings); it now has six, as tabs under the header: Home, Page (the
+  editor), Brand, Stats, Answers and Settings (app `site-tabs.tsx`). Add a
+  tab only for a place creators use often (products and sales will be
+  one); everything else goes inside a tab. Never a side menu. Phone and
+  desktop show the same tabs.
 - **One main action per screen**, in `primary`; everything else is
   `outline` or `quiet`. The same action is never offered twice on one
   screen (one Publish, one Add, one Get started in view at a time).
@@ -246,6 +249,39 @@ and on levuche.com where they fit.
   waiting on every `document.getAnimations()` to finish hangs; skip ones
   whose target isn't drawn (`checkVisibility()`), as app's `e2e/a11y.ts`
   does.
+
+## Charts and stat tiles (Stats tab, Stats board)
+
+Drawn on `canvas/StatsFlow.dc.html` from the app's Stats tab and Home card
+(app#461, app#482). Follow them for any number or chart in the product.
+
+- **Stat tile**: a card with a `text-small` `--lv-text-2` label (`<dt>`),
+  the number in `text-title` bold with tabular figures (`<dd>`), and the
+  change beside it in words: "+18% on the 30 days before", "new since …",
+  "same as …". No arrows or red and green: the sign and words carry it.
+  Three in a row from `sm`, stacked on a phone.
+- **One series, one colour**: bars in `--lv-primary` (navy light, amber
+  dark), anchored to the baseline, 4 px rounded tops, 2 px gaps, no legend
+  (the heading names the series). Axis labels and values stay in text
+  inks, never the series colour. Max and 0 on the side; first and last
+  label underneath.
+- **Markers** in `--lv-text` (8 px dots under a bar, "a version went live")
+  get their own key line under the chart.
+- **Ranked lists**: name, count and share on one line, a 6 px bar under it
+  in `--lv-primary` on a `--lv-border` track, sized to the top row. Ten
+  rows, the rest behind "Show all N".
+- **Hover and keyboard**: each bar shows a tooltip in `--lv-text` on
+  `--lv-bg` (day, numbers); every chart has "Show as a table" under it with
+  the same numbers, which is what keyboards and screen readers use. The
+  plot itself is `role="img"` with a one-line label.
+- **Contrast** (checked 7 Dec 2026): bar on card 12.96:1 light and 9.46:1
+  dark; bar on track 9.89:1 and 7.13:1; dots 16.99:1 and 14.90:1. The
+  track is decoration (1.3:1) and carries nothing alone.
+- **More than one series** (later: sales beside views): don't put two
+  scales on one chart; draw two charts, and run the dataviz palette check
+  before picking a second colour. Status colours stay for status.
+- **Empty and failing**: no chart without data. Say there's nothing yet and
+  the next step (no visits), or one status line when numbers can't be read.
 
 ## Changing a token (the flow)
 
