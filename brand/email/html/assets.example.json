@@ -1,0 +1,14 @@
+{
+ "base": "https://storage.googleapis.com/buildbase/orgs/[ORG ID]/assets/",
+ "logo": "[email-logo-on-dark.png file name]",
+ "heroes": {
+  "security": "[email-hero-security.jpg file name]",
+  "billing": "[email-hero-billing.jpg file name]",
+  "bookings": "[email-hero-bookings.jpg file name]",
+  "earnings": "[email-hero-earnings.jpg file name]",
+  "messages": "[email-hero-messages.jpg file name]",
+  "orders": "[email-hero-orders.jpg file name]",
+  "team": "[email-hero-team.jpg file name]",
+  "welcome": "[email-hero-welcome.jpg file name]"
+ }
+}
