@@ -148,6 +148,14 @@ menu path:
 - **The org API's `GET /api/workspaces/{id}`** returns a workspace's owner
   (`createdBy`) and members with their emails. The org key's API role needs
   `workspaces` read, or it answers 401 in plain text (app#447).
+- **Member emails need `users` read too**: with only `workspaces` read, the
+  workspace's member list comes back without the users' emails, with no
+  error. The levuche.page form emails then went to nobody, silently, until
+  `users` read was added to production's `sites-mailer` role (7 Dec 2026,
+  app#512). Give any key that emails members both.
+- **The connector's approval for a role change** may never show to the
+  owner (the call just stops). Hand them the console path instead:
+  Settings > API roles, the role, tick the box, **Save permissions**.
 
 ## When you learn something
 
