@@ -79,8 +79,9 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   board is fixed. Chart and stat-tile rules: `levuche-design-system`.
 - The header wordmark is `--lv-brand` in light and `--lv-text` in dark
   (`levuche-brand`). Inline styles can't switch on mode, so give it a
-  class and a `[data-lv="dark"]` rule in the board's `<helmet>` style, as
-  StatsFlow does.
+  `class="lv-wordmark"` and the `[data-lv="dark"] .lv-wordmark` rule in
+  the board's `<helmet>` style, as every board with a wordmark does since
+  the dark-wordmark fix. A new board copies both.
 - A scaled-down preview of a real-width frame (See what buyers see) is a
   fixed-size box holding the frame with `transform: scale()`, marked
   `inert` and `aria-hidden`, so its fields and headings stay out of the
@@ -103,9 +104,8 @@ naming. Assets may not be reused outside Jagodana's products (`LICENSE`).
 
 The brand guide, Brand board title and `brand/README.md` still say v1.0;
 footer wording on boards differs from the rollout checklist; Brand board
-"Title 22" vs Atoms H2 24 / H3 19; twelve older boards draw the header
-wordmark in `--lv-brand` in dark mode too, navy on navy. Fix in a PR when
-touching those files, or note it.
+"Title 22" vs Atoms H2 24 / H3 19. Fix in a PR when touching those files,
+or note it.
 
 ## When you learn something
 
