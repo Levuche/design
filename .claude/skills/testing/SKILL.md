@@ -81,6 +81,42 @@ plugin.
 - Against a preview: `E2E_BASE_URL=<preview> npm run e2e`; mock-only specs
   start with `test.skip(Boolean(process.env.E2E_BASE_URL), …)`.
 
+### Selling and live pages in e2e (app#185)
+
+- **The sites Worker runs in e2e**: `playwright.config.ts` starts it with
+  `wrangler dev` on :3102, on the app's own local D1
+  (`--persist-to ../.wrangler/state`), so a page published in the app is
+  read as a visitor gets it. The handle is the first part of the path
+  (`localhost:3102/<handle>`, `SITES_PATH_HOST`), as on the dev Worker.
+  Keep `--local-upstream localhost:3102`: without it wrangler hands the
+  Worker the first route's host and every path answers the intro.
+- **`e2e/live-page.ts`** holds the shared helpers for those specs:
+  `APP`, `MOCK`, `SITES`, `newCreator()`, `newHandle()`, `signInAs()` and
+  `livePage(page, request, name)`, which makes a page, empties the
+  sections still to fill in, pays for it in the stand-in and publishes it,
+  answering `{ id, handle }`.
+- **The stand-in's selling half** is `e2e/stand-in-selling.mjs` (imported
+  by `mock-buildbase.mjs`, free of HTTP so
+  `src/lib/selling/stand-in.test.ts` checks each answer against
+  Buildbase's published contract). Its head comment lists every route.
+  Test helpers: `POST /e2e/seller` (none, onboarding, ready,
+  payouts_paused, restricted, paused), `POST /e2e/item` (on sale, sold
+  out, removed, a new amount retires the old price), `POST /e2e/selling-off`
+  and `POST /e2e/rate-limit` (scoped to a `workspaceId` so parallel specs
+  don't see each other), `POST /e2e/fee-rule` (`now` or `raised`), and
+  `GET /e2e/calls` and `GET /e2e/reads` to prove what was or wasn't asked.
+- Fee rules there are `MADE_UP_FEE_RULES`, never Levuche's real fee; buyer
+  names and emails are never kept in the call log. Keep both true.
+- **Projects**: `buy.spec.ts` runs only in `buy-chromium`, `buy-firefox`
+  and `buy-webkit` (local only; CI installs all three engines for it), and
+  the phone project skips `sites-worker` and `selling`. Every selling spec
+  skips on a preview: a deployed preview has neither the stand-in nor the
+  Worker.
+- Selling sits behind three switches (`src/lib/selling/switches.ts`): the
+  deploy's `SELLING`, the kill switch `ops_flags.selling` and the page's
+  pilot place. A test that needs orders turns all three on; one that tests
+  "off" turns one off and checks the others don't matter.
+
 ## Website
 
 - e2e needs `npm run build` first (seed content, no Buildbase). Import
