@@ -81,6 +81,7 @@ later inbox, short links and custom domains.
 | Anything people see (copy, logo, look)        | `levuche-brand`, `levuche-design-system`                  |
 | Dashboard / editor screens                    | app `app-editor-dashboard`                                |
 | Creator pages on levuche.page                 | app `app-sites`, ui `ui-blocks`                           |
+| A new section, component or setting, anywhere | `levuche-new-section`, then ui `ui-blocks`                |
 | Database, migrations, uploads, moderation     | app `app-data`                                            |
 | Sign-in, accounts, buying the add-on          | `levuche-sign-in-billing`, `buildbase`, `stripe-checkout` |
 | Creators selling, fees, seller terms, packs   | `levuche-selling` (with `buildbase`, `stripe-checkout`)   |
