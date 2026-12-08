@@ -76,24 +76,25 @@ later inbox, short links and custom domains.
    work may be in `/mnt/project-files` (task notes, status, owner steps);
    treat them as claims to check.
 
-| Job                                           | Skill                                                     |
-| --------------------------------------------- | --------------------------------------------------------- |
-| Anything people see (copy, logo, look)        | `levuche-brand`, `levuche-design-system`                  |
-| Dashboard / editor screens                    | app `app-editor-dashboard`                                |
-| Creator pages on levuche.page                 | app `app-sites`, ui `ui-blocks`                           |
-| A new section, component or setting, anywhere | `levuche-new-section`, then ui `ui-blocks`                |
-| Database, migrations, uploads, moderation     | app `app-data`                                            |
-| Sign-in, accounts, buying the add-on          | `levuche-sign-in-billing`, `buildbase`, `stripe-checkout` |
-| Creators selling, fees, seller terms, packs   | `levuche-selling` (with `buildbase`, `stripe-checkout`)   |
-| Tags, analytics, cookie banner, CSP hosts     | `google-analytics`                                        |
-| Workers, domains, D1, R2, secrets             | `cloudflare`                                              |
-| Branches, PRs, checks, merging                | `github`, `levuche-release`                               |
-| Proving it works on the real site             | `levuche-live-check`                                      |
-| Next.js and OpenNext specifics                | `nextjs`                                                  |
-| Tests (Playwright, axe, node test, Storybook) | `testing`                                                 |
-| Website pages, content, SEO                   | website `website-pages`                                   |
-| Kit helpers and releases                      | kit `kit-package`                                         |
-| Token or brand asset changes                  | design `design-tokens`                                    |
+| Job                                                  | Skill                                                                   |
+| ---------------------------------------------------- | ----------------------------------------------------------------------- |
+| Anything people see (copy, logo, look)               | `levuche-brand`, `levuche-design-system`                                |
+| Dashboard / editor screens                           | app `app-editor-dashboard`                                              |
+| Creator pages on levuche.page                        | app `app-sites`, ui `ui-blocks`                                         |
+| A new section, component or setting, anywhere        | `levuche-new-section`, then ui `ui-blocks`                              |
+| A new or changed example page (levuche.com/examples) | `levuche-new-section` "Example pages": ui first, then app, then website |
+| Database, migrations, uploads, moderation            | app `app-data`                                                          |
+| Sign-in, accounts, buying the add-on                 | `levuche-sign-in-billing`, `buildbase`, `stripe-checkout`               |
+| Creators selling, fees, seller terms, packs          | `levuche-selling` (with `buildbase`, `stripe-checkout`)                 |
+| Tags, analytics, cookie banner, CSP hosts            | `google-analytics`                                                      |
+| Workers, domains, D1, R2, secrets                    | `cloudflare`                                                            |
+| Branches, PRs, checks, merging                       | `github`, `levuche-release`                                             |
+| Proving it works on the real site                    | `levuche-live-check`                                                    |
+| Next.js and OpenNext specifics                       | `nextjs`                                                                |
+| Tests (Playwright, axe, node test, Storybook)        | `testing`                                                               |
+| Website pages, content, SEO                          | website `website-pages`                                                 |
+| Kit helpers and releases                             | kit `kit-package`                                                       |
+| Token or brand asset changes                         | design `design-tokens`                                                  |
 
 ## Who does what
 

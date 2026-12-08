@@ -1,6 +1,6 @@
 ---
 name: levuche-new-section
-description: Everything a new or changed creator page section (a ui block, component or setting) needs before it is done, across all five repos - ui code, words in six languages, registry, story, tests, README and CHANGELOG; the ui release; the app's editor list, names, drawing, no-script check, agents and help guide; levuche.com's gallery, guide entry, component doc, share picture and search; the live check. Use before adding or changing any section, component or setting in ui, before offering one in the app or on levuche.com, and again before saying the work is done.
+description: Everything a new or changed creator page section (a ui block, component or setting) needs before it is done, across all five repos - ui code, words in six languages, registry, story, tests, README and CHANGELOG; the ui release; the app's editor list, names, drawing, no-script check, agents and help guide; levuche.com's gallery, guide entry, component doc, share picture and search; the live check; and the steps for a new or changed example page on levuche.com/examples. Use before adding or changing any section, component or setting in ui, before adding or changing an example page, before offering one in the app or on levuche.com, and again before saying the work is done.
 ---
 
 # A new section, start to finish
@@ -104,6 +104,38 @@ Then the ui release (`levuche-release`): version PR, release PR, tag.
 
 `levuche-live-check`: add it to a real page on dev, publish, and look at the
 live page with no script on a phone and a computer. Then say what you saw.
+
+## Example pages (a new one, or a change to one)
+
+The example pages on levuche.com/examples exist in **three** places, and
+"Get started" on one only works when all three agree:
+
+- `Levuche/ui`, `src/system/examples/`: the list the **app** reads
+  (`exampleBySlug`) to make a copy. This is the home of an example.
+- `Levuche/website`, `src/lib/examples/`: what levuche.com draws.
+- `Levuche/app`, `src/lib/example-start.ts`: how a copy is saved (sections,
+  look, frame, and for a page of tiles its `grid` as the arrangement on
+  each screen, with even rows).
+
+An example added on levuche.com alone looks finished and isn't: the app
+doesn't know its address and opens an ordinary new page, saying nothing.
+That happened with the first 20 pages of tiles (Levuche/app#536). So, in
+this order:
+
+1. **ui**: add or change it in `src/system/examples/` (never rename a
+   brand or reorder a list: the slug is its address). The Pages/Example
+   pages story checks every example. CHANGELOG, README, `ui-blocks`.
+   Release and tag.
+2. **app**: bump ui. If the example needs something a copy doesn't keep
+   yet (as an arrangement once did), add it to `example-start.ts` with a
+   test, and an end-to-end test that starts a page from one.
+3. **website**: bump ui, add the same example, its pictures, and the
+   counts in `e2e/examples.spec.ts`. The build stops if an example here
+   isn't in ui or differs (`src/lib/examples/app-match.ts`); don't weaken
+   that check to get a build through.
+4. **Live**: open one new example on levuche.com, press Get started
+   signed out and signed in, and see the copy in the app look like the
+   example on a phone, a tablet and a computer.
 
 ## In the pull request
 
