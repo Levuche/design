@@ -170,7 +170,8 @@ words and values:
 5. A screen says one thing: about 80 words above the fold on a phone, one
    main action.
 6. No sideways scroll at 320 px; nothing clipped or overlapping from 320 to
-   1920 px.
+   1920 px. The layout check in app and website e2e tests this on every
+   page (`levuche-ui-review`).
 7. Motion as above, with a reduced-motion fallback.
 
 **Lint:** run Hallmark's `sloplint` before pushing UI work. Static, from a
