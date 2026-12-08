@@ -90,6 +90,7 @@ later inbox, short links and custom domains.
 | Workers, domains, D1, R2, secrets                    | `cloudflare`                                                            |
 | Branches, PRs, checks, merging                       | `github`, `levuche-release`                                             |
 | Proving it works on the real site                    | `levuche-live-check`                                                    |
+| Checking a change looks right before it ships        | `levuche-ui-review`                                                     |
 | Next.js and OpenNext specifics                       | `nextjs`                                                                |
 | Tests (Playwright, axe, node test, Storybook)        | `testing`                                                               |
 | Website pages, content, SEO                          | website `website-pages`                                                 |

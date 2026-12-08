@@ -95,6 +95,7 @@ Shared (only in `Levuche/design`):
 | `levuche-release`         | Branches, PRs into dev, releasing dev to main, tags, who merges             |
 | `levuche-new-section`     | Every step a new section or setting needs, in all five repos, before done   |
 | `levuche-live-check`      | Proving a change works on dev and production before calling it done         |
+| `levuche-ui-review`       | Layout check and screenshot review before any change people see ships       |
 | `levuche-sign-in-billing` | Shared sign-in across levuche.com and the app, the $9 add-on, checkout      |
 | `buildbase`               | Buildbase SDK and console: environments, clients, add-ons, content, tags    |
 | `cloudflare`              | Workers, OpenNext, D1, R2, routes, custom domains, tokens, Access           |

@@ -154,6 +154,17 @@ fade from `disabled:opacity-60` fails colour contrast (app#46): wait for the
 control to be enabled, or for `document.getAnimations()` to finish, before
 running axe.
 
+## Layout check (app and website)
+
+`e2e/layout.ts`, the same file in both repos, fails on text outside its
+card or button, text cut off, cards past the side of the screen, squeezed
+columns and text over text, which a sideways-scroll test misses because the
+page clips its overflow. `e2e/layout.spec.ts` runs it on every website page
+in the sitemap and every app screen at 320 to 1440 px, light and dark, in
+the `desktop` project (it sets its own widths; the phone project skips it).
+The app's runs only against the stand-in. How to use it, `stress` for
+Buildbase words, what may be ignored: `levuche-ui-review`.
+
 ## Design lint and audit
 
 UI changes also pass the design floor in `levuche-design-system`: run
@@ -179,7 +190,11 @@ how pages render at 320 to 1920 px, run website's **Design audit** workflow
   with `expect.poll` where the element has a colour transition (the SDK's
   switch fades, so a read right after Space catches it half way).
 - Wait for the checkout page before pressing Pay in the buy test.
-- No sideways scroll at phone, tablet and desktop is a tested rule.
+- No sideways scroll at phone, tablet and desktop is a tested rule, and
+  not enough on its own: the layout check above covers what it misses.
+- A seed that stands in for Buildbase (website `content/buildbase/*.json`)
+  must have what production has: pricing broke live because the seed had
+  one card and production two, so no test drew the real page (8 Dec 2026).
 - No test sends a real message, sign-up or payment, or reaches a real
   service.
 - Before axe, wait for the state you mean to check. axe skips disabled
