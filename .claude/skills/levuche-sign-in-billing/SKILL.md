@@ -115,6 +115,12 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   (`Buildbase did not start the checkout`) and put only a safe tag in the
   URL (`?done=not-bought&why=<CODE>`); `whyNoCheckout` turns known codes
   into plain words.
+- The yearly `no-badge` add-on (app#8) lets a page hide the floating "Get
+  your own page" badge: bought from Settings > Footer through the same
+  `buyAddOn`, read with `strictAbsent` like the packs (`ownsNoBadge`), and
+  needed on the server before `show_badge` may be 0. When it's revoked or
+  expires the billing webhook shows the badge again (`badge-back`). Its
+  price is set only in Buildbase.
 - Publish, rollback and "Put back online" all check `paid` on the server.
 - Receipts: "Billing and receipts" opens Buildbase's subscription screen.
 - Refunds and disputes: the signed app webhook `POST /api/webhooks/buildbase`
