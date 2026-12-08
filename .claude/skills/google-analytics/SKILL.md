@@ -42,8 +42,8 @@ Tag Manager `https://support.google.com/tagmanager`.
   variables (HSL triplets). Read the SDK's theming doc before styling it.
 - **The SDK's dark mode keys off a `.dark` class; Levuche uses
   `data-lv="dark"`.** The website maps it in `globals.css`
-  (`[data-lv='dark'] .saas-os-ui`). The app has no `.saas-os-ui` overrides
-  (2026-11-29), so its banner and dialogs are Buildbase's slate, light only.
+  (`[data-lv='dark'] .saas-os-ui`), and so does the app (8 Dec 2026): its
+  banner and dialogs take the `--lv-*` tokens in both modes.
 - Buildbase's default is a full-width strip in the page colour, with 32 to
   36 px buttons, a 2 px ring and an "off" switch near 1.3:1, covering the
   footer. The website (website#91) wraps it in

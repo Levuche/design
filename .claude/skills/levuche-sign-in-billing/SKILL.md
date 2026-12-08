@@ -80,8 +80,8 @@ in, with a same-size placeholder while sign-in is checked (website skill
   app#60); app trims Buildbase UI (no workspace create button, no danger
   zone, no auto plan dialog); `handleEvent` refreshes on events except
   `workspace:changed`.
-- Import `@buildbase/sdk/css` **before** `globals.css`; the website styles
-  `.saas-os-ui` with Levuche colours (keep light and dark in step).
+- Import `@buildbase/sdk/css` **before** `globals.css`; website and app both
+  style `.saas-os-ui` with Levuche colours (keep light and dark in step).
 - The SDK logs a refused sign-in only in development builds; show the
   message yourself (website#7).
 - Without Buildbase values (`isAuthConfigured` false) every feature turns

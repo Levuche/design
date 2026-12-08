@@ -11,7 +11,23 @@ description: Buildbase (@buildbase/sdk and the Buildbase console) as Levuche use
 Levuche is its own product; Buildbase is a third-party service it uses for
 sign-in, workspaces, billing (Stripe), content, forms, email and analytics.
 Screens that "open Buildbase" (hosted sign-in, account settings, billing
-dialogs) are Buildbase's and are not redesigned by us.
+dialogs) are Buildbase's and are not redesigned by us. The dialogs the SDK
+draws inside our pages (Switch workspace, Account and its tabs, Members,
+Plan & Billing, the cookie banner) are themed, though: both `globals.css`
+files set the SDK's variables on `.saas-os-ui` to the `--lv-*` tokens as
+HSL triplets, light and under `[data-lv='dark']`. The list of variables is
+at `/pre-built-ui/theming`; a hex or `hsl()` value there breaks the SDK's
+tints. Change a token and both copies change by hand.
+
+The SDK's stylesheet is Tailwind 3 and our apps are Tailwind 4, and both
+answer the same class names. Tailwind 4 moves and sizes with `translate`,
+`rotate` and `scale` where Tailwind 3 uses `transform`, so an SDK element
+whose class our own code also uses gets both: the search icon in Switch
+workspace sat too high (8 Dec 2026). The app turns the three properties
+off inside `.saas-os-ui`, and patches a few of the dialogs' own layout
+slips, in its `globals.css`; its skill `app-editor-dashboard` has the list
+and what to recheck after an SDK bump. levuche.com has not been checked
+for the same.
 
 ## Official docs: read them, don't guess
 
