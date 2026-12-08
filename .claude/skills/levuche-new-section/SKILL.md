@@ -68,12 +68,18 @@ Then the ui release (`levuche-release`): version PR, release PR, tag.
    to add and set it, with a real screen picture where a step needs one.
 7. Draw it on levuche.page: check it in the preview and on sites-dev
    (`app-sites`), phone and desktop, light and dark.
+8. Section help link: add its id to `GALLERY_PAGES` in
+   `src/lib/section-help.ts` once its gallery page is on levuche.com (step
+   3.2). `section-help.test.ts` fails for an offered section without one,
+   so do the website's gallery entry first (app#470).
 
 ## 3. In `Levuche/website` (`website-pages`, `website-docs`)
 
 1. Bump ui in step with the app.
 2. Gallery: `src/lib/gallery.ts` (`GALLERY`, with the editor's name and a
    sample), in step with the app's `EDITOR_BLOCKS` and `LINK_BLOCKS`.
+   Its component goes in `PLAIN` in `src/components/gallery/draw-block.tsx`
+   too, or its preview and share picture are an empty box (website#264).
 3. Guide entry: `src/lib/gallery-guide.ts` (`GUIDES`: goals, good for, a
    tip, related sections, search keywords). The catalog e2e fails without it.
 4. Component doc: Buildbase Docs, folder `components`, slug = the section
