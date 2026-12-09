@@ -136,6 +136,19 @@ Tag Manager `https://support.google.com/tagmanager`.
 - `TAG_SCRIPT_ORIGINS` (SDK 1.9.0) misses Microsoft Clarity: add
   `https://scripts.clarity.ms` (script) and `https://*.clarity.ms`
   (connect) to the CSP yourself.
+- **Clarity recordings need the CSS where Clarity's servers can fetch it.**
+  Clarity fetches stylesheets and fonts itself (as `Clarity-Bot`); a site
+  behind Cloudflare Access answers with the sign-in page, so the replay is
+  a grey page with no styles (app-dev, 9 Dec 2026). The Access application
+  "Levuche dev open paths" (Bypass, everyone) holds the built-file paths
+  `app-dev.levuche.com/_next/static`, `app-dev.levuche.com/backgrounds` and
+  `dev.levuche.com/_next/static`; pages, `/api` and uploads stay behind
+  Access. Add a new dev host's `/_next/static` there too.
+- **Every word as dots in a recording is Clarity's Strict masking**
+  (Settings > Masking). Use Balanced: it still hides inputs, numbers and
+  emails. Mark what holds other people's words or details with
+  `data-clarity-mask="true"` (app: Answers list, Sales list, staff report
+  details, order view, account menu name and email).
 
 ## Verify it works
 
