@@ -15,6 +15,13 @@ description: How sign-in works across levuche.com and app.levuche.com (one Build
    (401, same URL; needs `experimental.authInterrupts`).
 2. Sign in → `auth.signIn(returnPath)` → Buildbase's hosted page (email
    code). Full-page redirect, so no CSP entry needed.
+   The SDK keeps `returnPath` in localStorage for **10 minutes only**
+   (`saas-auth-intent`), in that one browser. A sign-up that takes longer
+   (email code, verification opened elsewhere) comes back to the default
+   address, the app's `/`. So never rely on `returnPath` alone for a flow
+   that must survive sign-up: keep the intent in our own cookie (path `/`)
+   and have the landing page send them on. Example: the showcase claim
+   (app `src/lib/pending-claim.ts`, app skill `app-editor-dashboard`).
 3. Back with a one-time code → SDK `handleAuthentication` → `POST
 /api/auth/token` → `exchangeCode({ code, clientId, clientSecret })` →
    httpOnly cookie. That route is the **only** file that reads the client
