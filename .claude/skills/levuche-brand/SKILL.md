@@ -50,8 +50,16 @@ and the boards in `canvas/`. Tokens and components are in
 - Don't recolour, stretch, rotate, outline, shadow, or add words inside the
   lockup. Keep the SVGs' embedded metadata; don't hand-edit them.
 - Inline logos carry `role="img" aria-label="Levuche"`.
-- In the apps the header wordmark is text in Sora: `text-logo text-lv-brand
-dark:text-lv-text`.
+- Every header and simple page in the app, on levuche.page's own screens
+  (not live, free address) and on levuche.com shows the **icon beside the
+  wordmark**, never the word alone (owner, 9 Dec 2026). The word is text in
+  Sora (`text-logo text-lv-brand dark:text-lv-text`), the icon the brand
+  file's paths with its square kept navy in dark mode. One component per
+  repo: app `src/components/levuche-logo.tsx` (`LevucheLogo`,
+  `LevucheLogoMark`, `logoClasses`; also used by the sites Worker, so it is
+  an `@source` in `sites/src/site.css`), website `src/components/logo.tsx`.
+  The signed-in app header passes `compact`: under 360 px only the icon
+  shows (the word stays for screen readers), so nothing overlaps at 320.
 
 ## Colour (the short version)
 
@@ -99,16 +107,16 @@ BuyerJourneyFlow (creator site page); the app keeps them in one module,
 `src/lib/selling-copy.ts`, which must match the boards word for word.
 The selling rules themselves are in `levuche-selling`.
 
-| Say                      | For                                                             | Not                                                    |
-| ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------ |
-| product                  | what a creator sells on their page (a download first)           | "pack" or "item" in creator or buyer text              |
-| section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page   | "pack" for a creator's product                         |
-| Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)                | anything that reads as Levuche selling it              |
-| Seller terms             | the one selling agreement per page, with 18+ and Levuche Terms  | "contract", "application"                              |
-| Put on sale              | the recorded press on each sale card                            | "submit", "request"                                    |
-| Levuche fee              | Levuche's part of a sale, shown as `[FEE]%` on boards           | "platform fee", a number written in copy               |
-| Stripe's card fee, about | Stripe's part, always an estimate                               | "card fee" alone (reads as a second charge)            |
-| You get about            | what the creator keeps                                          | a promised payout date ("Stripe sets when you're paid") |
+| Say                      | For                                                            | Not                                                     |
+| ------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- |
+| product                  | what a creator sells on their page (a download first)          | "pack" or "item" in creator or buyer text               |
+| section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page  | "pack" for a creator's product                          |
+| Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)               | anything that reads as Levuche selling it               |
+| Seller terms             | the one selling agreement per page, with 18+ and Levuche Terms | "contract", "application"                               |
+| Put on sale              | the recorded press on each sale card                           | "submit", "request"                                     |
+| Levuche fee              | Levuche's part of a sale, shown as `[FEE]%` on boards          | "platform fee", a number written in copy                |
+| Stripe's card fee, about | Stripe's part, always an estimate                              | "card fee" alone (reads as a second charge)             |
+| You get about            | what the creator keeps                                         | a promised payout date ("Stripe sets when you're paid") |
 
 - Banned in selling copy: beta, approval, waitlist, Buildbase, Stripe
   Connect, merchant of record, platform fee, and "pack" for a creator's
