@@ -50,8 +50,16 @@ and the boards in `canvas/`. Tokens and components are in
 - Don't recolour, stretch, rotate, outline, shadow, or add words inside the
   lockup. Keep the SVGs' embedded metadata; don't hand-edit them.
 - Inline logos carry `role="img" aria-label="Levuche"`.
-- In the apps the header wordmark is text in Sora: `text-logo text-lv-brand
-dark:text-lv-text`.
+- Every header and simple page in the app, on levuche.page's own screens
+  (not live, free address) and on levuche.com shows the **icon beside the
+  wordmark**, never the word alone (owner, 9 Dec 2026). The word is text in
+  Sora (`text-logo text-lv-brand dark:text-lv-text`), the icon the brand
+  file's paths with its square kept navy in dark mode. One component per
+  repo: app `src/components/levuche-logo.tsx` (`LevucheLogo`,
+  `LevucheLogoMark`, `logoClasses`; also used by the sites Worker, so it is
+  an `@source` in `sites/src/site.css`), website `src/components/logo.tsx`.
+  The signed-in app header passes `compact`: under 360 px only the icon
+  shows (the word stays for screen readers), so nothing overlaps at 320.
 
 ## Colour (the short version)
 
