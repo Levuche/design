@@ -107,16 +107,16 @@ BuyerJourneyFlow (creator site page); the app keeps them in one module,
 `src/lib/selling-copy.ts`, which must match the boards word for word.
 The selling rules themselves are in `levuche-selling`.
 
-| Say                      | For                                                             | Not                                                    |
-| ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------ |
-| product                  | what a creator sells on their page (a download first)           | "pack" or "item" in creator or buyer text              |
-| section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page   | "pack" for a creator's product                         |
-| Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)                | anything that reads as Levuche selling it              |
-| Seller terms             | the one selling agreement per page, with 18+ and Levuche Terms  | "contract", "application"                              |
-| Put on sale              | the recorded press on each sale card                            | "submit", "request"                                    |
-| Levuche fee              | Levuche's part of a sale, shown as `[FEE]%` on boards           | "platform fee", a number written in copy               |
-| Stripe's card fee, about | Stripe's part, always an estimate                               | "card fee" alone (reads as a second charge)            |
-| You get about            | what the creator keeps                                          | a promised payout date ("Stripe sets when you're paid") |
+| Say                      | For                                                            | Not                                                     |
+| ------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- |
+| product                  | what a creator sells on their page (a download first)          | "pack" or "item" in creator or buyer text               |
+| section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page  | "pack" for a creator's product                          |
+| Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)               | anything that reads as Levuche selling it               |
+| Seller terms             | the one selling agreement per page, with 18+ and Levuche Terms | "contract", "application"                               |
+| Put on sale              | the recorded press on each sale card                           | "submit", "request"                                     |
+| Levuche fee              | Levuche's part of a sale, shown as `[FEE]%` on boards          | "platform fee", a number written in copy                |
+| Stripe's card fee, about | Stripe's part, always an estimate                              | "card fee" alone (reads as a second charge)             |
+| You get about            | what the creator keeps                                         | a promised payout date ("Stripe sets when you're paid") |
 
 - Banned in selling copy: beta, approval, waitlist, Buildbase, Stripe
   Connect, merchant of record, platform fee, and "pack" for a creator's
