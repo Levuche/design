@@ -206,6 +206,11 @@ dev exit: 10 orders from $1 to $500 with **zero cents** of fee mismatch.
   new rule is live.
 - Nets need Stripe's estimate from the deploy setting `STRIPE_FEE_ESTIMATE`
   (owner-set, never a number in code); while it is unset, no nets show.
+- Buildbase's product form ("What a buyer gets") can't add files, so a
+  download made there gives nothing. The app adds a `file` benefit on the
+  series `levuche-<itemId>` and shows Buildbase's `SellerFiles` beside the
+  form (`Levuche/app#779`). Uploads go from the browser to a signed Google
+  Cloud Storage URL, so production's CSP needs that host in `connect-src`.
 - The order page is not a durable medium for the EU waiver; the receipt
   must carry the consent line before the box is turned on.
 
