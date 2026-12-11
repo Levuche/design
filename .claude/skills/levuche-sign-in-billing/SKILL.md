@@ -151,6 +151,27 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   asks "For which page?" when signed in with several workspaces; signed out
   → sign in to `/pricing?buy=<slug>` then resumes once.
 
+## Affiliate program (app#571)
+
+- The Levuche program is the app's own Buildbase program (Billing >
+  Selling > Affiliates), one per environment: 30% (`percentBps` 3000),
+  30-day window and hold, $50 least payout, PayPal or Wise, open to join,
+  `covers.sources` add-on, credit pack and plan (never `order`: creators'
+  sales pay Levuche 5%, so 30% of them would cost more than it earns),
+  `tieOn: first_payment`, no `tieDays` (for life). These mirror
+  levuche.com's `AFFILIATE` (`src/lib/affiliate.ts`): change both together.
+- A billing payment carries no referral, so the customer is tied: SDK 1.13
+  and later send the kept `?ref=` token at sign-in and claim it for a
+  signed-in person (`POST /me/referral`); 1.9 and older never tie, so
+  nothing earns. A second account is needed to test: one's own link earns
+  nothing (`self_referral`).
+- The app's `/affiliates` finds the program with the org key
+  (`GET /api/marketplace/affiliate-programs?owner=app`), so no program id
+  is kept in code or a variable; none active reads as "not open yet".
+- Affiliates must be turned on in the selling settings first, or creating a
+  program is `409 AFFILIATE_REFUSED`. Sellers' own programs
+  (`sellerPrograms`) stay off until the owner decides.
+
 ## Pitfalls
 
 - Production has its own client (`BUILDBASE_PRODUCTION_CLIENT_ID`) and an
