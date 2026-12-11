@@ -204,7 +204,9 @@ dev exit: 10 orders from $1 to $500 with **zero cents** of fee mismatch.
   the pilot runs; without both, buyers read "This app cannot take payments
   right now".
 - Guest checkout is rate limited per address and per app; from the Worker
-  the address is Cloudflare's. Our own limit must trip first.
+  the address is Cloudflare's, so `/buy` starts it on Buildbase's server
+  route with the buyer's `buyerIp` and the org key (`Levuche/app#350`). Our
+  own limit must trip first.
 - Buildbase sends no webhook for seller state. `/buy` reads it; checkout
   refuses a paused seller; a site pause also pauses the seller.
 - app-dev's CSP is report-only: embedded onboarding can work there and be

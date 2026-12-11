@@ -192,6 +192,14 @@ menu path:
   .../versions` with only `name`, then `PATCH .../versions/<id>` with
   `fields`, then `PATCH` with `live: true` (fields and `live` can't be sent
   on create).
+- **Guest checkout from a server shares one limit**: Buildbase limits
+  guest checkouts per buyer address (10 a minute, 20 an hour), so the
+  browser route `/api/v1/guest/{orgId}/items/{id}/checkout` called from a
+  Worker counts every buyer as Cloudflare's address. Start it on the server
+  route `/api/v1/server/commerce/guest/items/{itemId}/checkout` with the org
+  key (`Authorization: Bearer`, its API role creating `marketplace_orders`)
+  and `buyerIp` from `CF-Connecting-IP`, plus `buyerIpCountry`
+  (`Levuche/app#350`). A role without it answers 401 or 403.
 
 ## When you learn something
 
