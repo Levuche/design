@@ -166,9 +166,10 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   signed-in person (`POST /me/referral`); 1.9 and older never tie, so
   nothing earns. A second account is needed to test: one's own link earns
   nothing (`self_referral`).
-- The app's `/affiliates` reads the program named by the repository
-  variables `AFFILIATE_PROGRAM_ID` (dev) and `PRODUCTION_AFFILIATE_PROGRAM_ID`
-  (built in as `NEXT_PUBLIC_AFFILIATE_PROGRAM_ID`) from the guest route
+- The app's `/affiliates` reads the program named by the variable
+  `AFFILIATE_PROGRAM_ID`, one value per GitHub environment (development,
+  preview, production; built in as `NEXT_PUBLIC_AFFILIATE_PROGRAM_ID`) from
+  the guest route
   `GET /api/v1/guest/<org>/affiliate-programs/<id>`, no key; a dev
   environment's `<org>` is `<orgId>-<envKey>`. Unset, paused or not the
   app's reads as "not open yet". The org key can't list programs: it is an
