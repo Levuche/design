@@ -158,16 +158,23 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   30-day window and hold, $50 least payout, PayPal or Wise, open to join,
   `covers.sources` add-on, credit pack and plan (never `order`: creators'
   sales pay Levuche 5%, so 30% of them would cost more than it earns),
-  `tieOn: first_payment`, no `tieDays` (for life). These mirror
+  `tieOn: first_payment`, no `tieDays` (for life), `recurrence: all` (every
+  payment of a subscription earns, owner's choice 2026-12-11). These mirror
   levuche.com's `AFFILIATE` (`src/lib/affiliate.ts`): change both together.
 - A billing payment carries no referral, so the customer is tied: SDK 1.13
   and later send the kept `?ref=` token at sign-in and claim it for a
   signed-in person (`POST /me/referral`); 1.9 and older never tie, so
   nothing earns. A second account is needed to test: one's own link earns
   nothing (`self_referral`).
-- The app's `/affiliates` finds the program with the org key
-  (`GET /api/marketplace/affiliate-programs?owner=app`), so no program id
-  is kept in code or a variable; none active reads as "not open yet".
+- The app's `/affiliates` reads the program named by the repository
+  variables `AFFILIATE_PROGRAM_ID` (dev) and `PRODUCTION_AFFILIATE_PROGRAM_ID`
+  (built in as `NEXT_PUBLIC_AFFILIATE_PROGRAM_ID`) from the guest route
+  `GET /api/v1/guest/<org>/affiliate-programs/<id>`, no key; a dev
+  environment's `<org>` is `<orgId>-<envKey>`. Unset, paused or not the
+  app's reads as "not open yet". The org key can't list programs: it is an
+  `app-server` key, and `/api/marketplace/*` takes only a console session or
+  an `admin` key (`403 ADMIN_SCOPE_REQUIRED`). Check a key's `keyRole` before
+  calling a console route with it.
 - Affiliates must be turned on in the selling settings first, or creating a
   program is `409 AFFILIATE_REFUSED`. Sellers' own programs
   (`sellerPrograms`) stay off until the owner decides.
