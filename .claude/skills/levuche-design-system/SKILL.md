@@ -12,7 +12,7 @@ description: Levuche's design tokens and components - the two token families (--
 
 | What                              | Where                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| Token source (v1.2)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
+| Token source (v2.0)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
 | Type, spacing, radius, components | `design/canvas/Brand.dc.html`, `Atoms.dc.html` (boards)                    |
 | Content length limits             | `design/canvas/Templates.dc.html`                                          |
 | Product theme for apps (`--lv-*`) | `kit/src/theme.css` → `@levuche/kit/theme.css`                             |
@@ -31,27 +31,56 @@ description: Levuche's design tokens and components - the two token families (--
   the colours.
 - The one allowed nesting: the editor (`--lv-*`) shows a `data-site`
   preview. `BlockFrame` (editor chrome inside the preview) uses `--lv-*`.
-- In code use the Tailwind names (`bg-lv-card`, `text-lv-text-2`,
-  `border-lv-border`, `bg-site-surface`), never hex.
+- In code use the Tailwind names (`bg-lv-surface`, `text-lv-text-2`,
+  `border-lv-line`, `bg-site-surface`), never hex.
 
 ## `--lv-*` colours (light / dark)
 
-| Token                            | Light                             | Dark                              | Use                                        |
-| -------------------------------- | --------------------------------- | --------------------------------- | ------------------------------------------ |
-| `bg`                             | `#FFFFFF`                         | `#0D0E26`                         | page                                       |
-| `surface` / `surface-2`          | `#F6F7FD` / `#EEF0FB`             | `#14153A` / `#1C1E4A`             | bands, skeletons                           |
-| `card`                           | `#FFFFFF`                         | `#181A42`                         | cards                                      |
-| `border`                         | `#DDE0F3`                         | `#2C2E63`                         | lines, 2px card and input borders          |
-| `text` / `text-2` / `text-3`     | `#14154A` / `#3A3B5C` / `#5B5D7E` | `#F1F2FC` / `#C9CBF2` / `#A3A6D6` | text levels                                |
-| `link`                           | `#24257A`                         | `#FFCB66`                         | links                                      |
-| `brand` / `brand-2`              | `#24257A` / `#33358F`             | same                              | logo, brand bands (**not** dark-mode text) |
-| `accent` / `on-accent`           | `#FFB627` / `#24257A`             | `#FFB627` / `#14154A`             | highlights                                 |
-| `accent-soft` / `on-accent-soft` | `#FFF4DC` / `#6B4A00`             | `#3A2C08` / `#FFD27A`             | draft badge, notes                         |
-| `primary` / `on-primary`         | `#24257A` / `#FFFFFF`             | `#FFB627` / `#14154A`             | main action                                |
-| `success-bg` / `success`         | `#E3F5EA` / `#1C6B3A`             | `#0F3320` / `#8FE0B0`             | live badge                                 |
-| `danger` / `danger-border`       | `#9B1C1C` / `#F3D3D3`             | `#FF9B9B` / `#5A2626`             | errors, delete                             |
-| `canvas`                         | `#E9EBF7`                         | `#090A1C`                         | editor backdrop                            |
-| `shadow`                         | `0 20px 50px rgba(20,21,74,.16)`  | `rgba(0,0,0,.45)`                 | raised panels                              |
+Tokens v2.0 (the app redesign, Dec 2026). New screens use these names; the
+redesign's boards call them without the `--lv-` prefix (`--canvas`,
+`--surface`, `--line`).
+
+| Token                                    | Light                             | Dark                              | Use                                          |
+| ---------------------------------------- | --------------------------------- | --------------------------------- | -------------------------------------------- |
+| `canvas`                                 | `#F6F7FD`                         | `#0D0E26`                         | page background behind cards                 |
+| `surface` / `surface-2` / `surface-3`    | `#FFFFFF` / `#EEF0FB` / `#E3E5F8` | `#14153A` / `#1C1E4A` / `#25275A` | cards and panels, hover, pressed or selected |
+| `line` / `line-strong`                   | `#E3E5F3` / `#7B7DA3`             | `#2C2E63` / `#7072AE`             | dividers and card edges / field edges (3:1)  |
+| `text` / `text-2` / `text-3`             | `#14154A` / `#3A3B5C` / `#5B5D7E` | `#F1F2FC` / `#C9CBF2` / `#A3A6D6` | text levels                                  |
+| `link`                                   | `#24257A`                         | `#FFCB66`                         | links                                        |
+| `brand` / `on-brand`                     | `#24257A` / `#FFFFFF`             | same                              | logo, brand bands (**not** dark-mode text)   |
+| `brand-soft` / `on-brand-soft`           | `#E8E9FA` / `#24257A`             | `#24265C` / `#D6D8FA`             | selected menu item, info notes               |
+| `primary` / `-hover` / `-active`         | `#24257A` / `#33358F` / `#1B1C61` | `#FFB627` / `#FFC24D` / `#E8A21A` | main action                                  |
+| `on-primary`                             | `#FFFFFF`                         | `#14154A`                         | text on the main action                      |
+| `accent` / `on-accent`                   | `#FFB627` / `#14154A`             | same                              | highlights, the unpublished-changes dot      |
+| `accent-strong`                          | `#9E6400`                         | `#FFB627`                         | amber text on surface or canvas              |
+| `accent-soft` / `on-accent-soft`         | `#FFF4DC` / `#6B4A00`             | `#3A2C08` / `#FFD27A`             | draft badge, notes                           |
+| `success` / `success-soft` / `on-…-soft` | `#1C6B3A` / `#E3F5EA` / `#14532D` | `#8FE0B0` / `#0F3320` / `#A7EBC2` | live badge                                   |
+| `danger` / `danger-hover` / `on-danger`  | `#B42318` / `#912018` / `#FFFFFF` | `#FF9B9B` / `#FFB4B4` / `#14154A` | errors, delete                               |
+| `danger-soft` / `on-danger-soft`         | `#FDECEC` / `#8A1C14`             | `#3A1717` / `#FFC2C2`             | error banners                                |
+| `focus`                                  | `#24257A`                         | `#FFB627`                         | the focus ring                               |
+| `overlay`                                | `rgba(13,14,38,.48)`              | `rgba(0,0,0,.6)`                  | behind dialogs and sheets                    |
+| `skeleton` / `skeleton-shine`            | `#E9EBF7` / `#F4F5FC`             | `#1F2150` / `#2A2C62`             | loading placeholders                         |
+| `tooltip` / `on-tooltip`                 | `#14154A` / `#FFFFFF`             | `#F1F2FC` / `#14154A`             | tooltips and toasts                          |
+| `tooltip-ok` / `tooltip-err`             | `#8FE0B0` / `#FF9B9B`             | `#1C6B3A` / `#B42318`             | toast icons                                  |
+
+`canvas` and `surface` changed meaning in v2.0: v1's `surface` (`#F6F7FD`)
+is now `canvas`, and v1's `canvas` (the old `#E9EBF7` editor backdrop) is
+gone. `accent-strong` is `#9E6400`, darker than the handoff's `#A86B00`,
+which is 4.4:1 on white and fails AA for small text.
+
+The v1 names stay, with their v1 values, until every screen has moved (the
+redesign's last kit step drops them). Don't use them in new code:
+
+| v1 name         | Light / Dark          | Use instead                               |
+| --------------- | --------------------- | ----------------------------------------- |
+| `bg`            | `#FFFFFF` / `#0D0E26` | `surface` (light) or `canvas` (dark)      |
+| `card`          | `#FFFFFF` / `#181A42` | `surface`                                 |
+| `border`        | `#DDE0F3` / `#2C2E63` | `line`                                    |
+| `field-border`  | `#7B7DA3` / `#6A6CA8` | `line-strong`                             |
+| `brand-2`       | `#33358F`             | `primary-hover`                           |
+| `success-bg`    | `#E3F5EA` / `#0F3320` | `success-soft` (same values)              |
+| `danger-border` | `#F3D3D3` / `#5A2626` | `danger-soft`                             |
+| `shadow`        | `0 20px 50px …`       | the redesign's shadows (a later kit step) |
 
 Kit also maps these to shadcn names (`--background`, `--primary`, …) so
 shadcn components follow the theme.

@@ -66,6 +66,13 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   drops one and rewrites the file: add entries as text.
 - Tokens newer than the canvas blob (v1.2's `--lv-focus`) are undefined on
   boards; write `var(--lv-focus, var(--lv-primary))`, same colours.
+- v2.0 (the app redesign) gave `--lv-surface` and `--lv-canvas` new
+  meanings: v1's `surface` (`#F6F7FD`) is now `canvas`, and `surface` is
+  white in light. Boards still load the v1 blob, so they look as before.
+  Before the canvas re-exports with v2.0, change each board's
+  `var(--lv-surface)` to `var(--lv-canvas)` and its `var(--lv-canvas)`
+  backdrop to a hex swatch, or those boards change colour. Tokens new in
+  v2.0 are undefined on boards until then; give them a fallback.
 - Selling boards (design#38): StartSellingFlow, SellingPublishFlow,
   PackLockFlow (dashboard), SaleCardFlow, BuyerPreviewFlow (editor),
   BuyerJourneyFlow (creator site). Fee and price figures on them are
