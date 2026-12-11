@@ -78,7 +78,9 @@ needs no change.
 
 - Runtime secrets go on the Worker: `npx wrangler secret put NAME` (add
   `--env dev` for the dev Worker). Never in `wrangler.jsonc` or the repo.
-- App secrets: `BUILDBASE_CLIENT_SECRET`, `STAFF_USER_IDS`, `STAFF_EMAIL_DOMAINS` (verified emails at these exact domains are the team, app#613). Website:
+- App secrets: `BUILDBASE_CLIENT_SECRET`, `BUILDBASE_API_TOKEN` (the
+  environment's one Buildbase key, also on the sites and website Workers),
+  `STAFF_USER_IDS`, `STAFF_EMAIL_DOMAINS` (verified emails at these exact domains are the team, app#613). Website:
   `BUILDBASE_CLIENT_SECRET`, `BUILDBASE_API_TOKEN`,
   `BUILDBASE_CONTACT_FORM_ID`, optional `BUILDBASE_WEBHOOK_SECRET`.
 - A Worker that doesn't exist yet can't hold secrets: the first deploy

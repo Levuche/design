@@ -76,8 +76,19 @@ for the same.
 | Environment key                | GitHub variable `BUILDBASE_ENVIRONMENT` (dev only)              | No      |
 | Client id                      | GitHub variables (dev, and a production one per repo)           | No      |
 | Client secret                  | Worker secret `BUILDBASE_CLIENT_SECRET` (`wrangler secret put`) | Yes     |
-| API token (`<orgId>:<secret>`) | Worker secret `BUILDBASE_API_TOKEN` (website content)           | Yes     |
+| API token (`<orgId>:<secret>`) | `BUILDBASE_API_TOKEN`: one key per environment, see below       | Yes     |
 | Webhook / form ids             | Worker secret or var, see each repo's `docs/`                   | Varies  |
+
+**One API key per environment.** Every Levuche Worker and workflow that
+calls Buildbase with an org key uses the same key for its environment,
+always named `BUILDBASE_API_TOKEN`: the dev key (made in the development
+environment) on every `-dev` Worker and in GitHub environment
+`development`, production's on every production Worker and in GitHub
+environment `production` (website's Docs check: a repository secret). No
+separate keys for content, selling, docs or showcases; don't add one. Its
+role (admin, or the list in Levuche/app `docs/DEPLOY.md`, "The Buildbase
+API key") must cover what every repo asks, so a new call that needs a new
+permission adds it to that role in both environments.
 
 Never put a secret in `wrangler.jsonc`, `.env.example`, a commit, an issue
 or a chat. The repos are public.
@@ -167,8 +178,8 @@ menu path:
 - **Member emails need `users` read too**: with only `workspaces` read, the
   workspace's member list comes back without the users' emails, with no
   error. The levuche.page form emails then went to nobody, silently, until
-  `users` read was added to production's `sites-mailer` role (7 Dec 2026,
-  app#512). Give any key that emails members both.
+  `users` read was added to the production key's role (7 Dec 2026,
+  app#512). The key's role needs both.
 - **The connector's approval for a role change** may never show to the
   owner (the call just stops). Hand them the console path instead:
   Settings > API roles, the role, tick the box, **Save permissions**.
