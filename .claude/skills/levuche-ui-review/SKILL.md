@@ -98,7 +98,10 @@ different page from the one people see.
 
 ### Controls
 
-- 44 px tap targets with room between them; one main action a screen.
+- 44 px tap targets on touch with room between them; one main action a
+  screen. On the compact app (redesign) a mouse gets 32 px controls (28 in
+  tables, 24 for icon buttons in rows), and the `h-app-control*` tokens grow
+  them to 44 on touch: check that at 390 px with a touch device.
 - Focus ring visible on every control with the keyboard; hover, pressed and
   disabled states look different.
 
@@ -108,6 +111,25 @@ different page from the one people see.
   including borders and pictures with transparent edges.
 - Text at least WCAG AA contrast (axe checks this in e2e); amber only as
   `levuche-brand` allows.
+
+### Compact app screens (redesign)
+
+For a screen moved to the compact app (`levuche-design-system`, "The
+compact app"):
+
+- Inter for text, Sora only on the page title and dialog or panel titles;
+  nothing under 12 px; one `text-app-display` title a screen.
+- Content stays within 1200 px and forms within 560 px; the side menu, rail
+  and phone tab bar match the shell at 1440, 1024 and 390 px.
+- Status shows as a chip with a word, never colour alone.
+- Hover only where `hover: hover`; selecting an item doesn't change its
+  weight or size, so nothing around it moves.
+- Nothing a creator can theme changed: no `@levuche/ui` block, `--site-*`
+  value or creator preview in the diff. A creator's page shown inside an
+  app screen keeps its own size and look.
+- Wording, rules and numbers are the same as before; a changed word is its
+  own issue.
+- Post before and after pictures of the same screen and state.
 
 ### Words
 
