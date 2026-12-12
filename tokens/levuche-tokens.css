@@ -1,4 +1,4 @@
-/* Levuche design tokens v2.0, 2026-12-11 (v2.0 adds the app redesign's colours: canvas and surface take the redesign's meanings, plus surface-3, line, line-strong, the hover, soft and tooltip states; danger and on-accent change in light; the older names stay as they were until every screen has moved. v1.2 added --lv-focus and --lv-field-border). Product UI uses only --lv-*; creator sites use only --site-*. */
+/* Levuche design tokens v2.1, 2026-12-12 (v2.1 adds the app's compact scale: type, controls, corners, layout, shadows, motion and layers, value for value with kit's app.css. v2.0 adds the app redesign's colours: canvas and surface take the redesign's meanings, plus surface-3, line, line-strong, the hover, soft and tooltip states; danger and on-accent change in light; the older names stay as they were until every screen has moved. v1.2 added --lv-focus and --lv-field-border). Product UI uses only --lv-*; creator sites use only --site-*. */
 [data-lv="light"]{
   --lv-canvas:#F6F7FD; --lv-surface:#FFFFFF; --lv-surface-2:#EEF0FB; --lv-surface-3:#E3E5F8;
   --lv-line:#E3E5F3; --lv-line-strong:#7B7DA3;
@@ -33,6 +33,29 @@
   --lv-shadow:0 20px 50px rgba(0,0,0,0.45);
   color-scheme:dark;
 }
+/* v2.1: the app's compact scale, the same values as kit's app.css (its Tailwind names in brackets). Inter for everything people read or click, Sora for page and dialog titles. */
+:root{
+  --lv-font-app:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --lv-font-app-display:"Sora","Helvetica Neue",Arial,sans-serif;
+  /* Type, size/line-height weight [text-app-*]: display 28/34 700 -0.02em, title 18/26 600 -0.01em (both Sora); heading 15/22 600, metric 24/30 600 -0.01em, body 14/20 (15 on touch), body-strong 14/20 600, label 13/18 500, small 12/16 */
+  --lv-app-display:1.75rem; --lv-app-display-lh:2.125rem; --lv-app-title:1.125rem; --lv-app-title-lh:1.625rem;
+  --lv-app-heading:0.9375rem; --lv-app-heading-lh:1.375rem; --lv-app-metric:1.5rem; --lv-app-metric-lh:1.875rem;
+  --lv-app-body:0.875rem; --lv-app-body-lh:1.25rem; --lv-app-label:0.8125rem; --lv-app-label-lh:1.125rem; --lv-app-small:0.75rem; --lv-app-small-lh:1rem;
+  /* Controls [h-app-control-*]: 24 icon buttons in rows, 28 tables and filters, 32 default, 40 main action; 44 for all on touch */
+  --lv-app-control-xs:1.5rem; --lv-app-control-sm:1.75rem; --lv-app-control:2rem; --lv-app-control-lg:2.5rem;
+  /* Corners [rounded-app-*]: 4 checkboxes, 6 small items and nav, 8 controls, 12 cards and popovers, 16 dialogs and sheets */
+  --lv-app-radius-xs:4px; --lv-app-radius-sm:6px; --lv-app-radius-md:8px; --lv-app-radius-lg:12px; --lv-app-radius-xl:16px;
+  /* Layout: side menu, rail, top bar, settings panel, content and form widths; spacing is a 4px grid */
+  --lv-app-sidebar:232px; --lv-app-rail:56px; --lv-app-topbar:52px; --lv-app-panel:320px; --lv-app-content:1200px; --lv-app-form:560px;
+  /* Motion [ease-app-*, duration-(--lv-duration-*)]: nothing uses ease-in */
+  --lv-duration-fast:120ms; --lv-duration-base:180ms; --lv-duration-slow:240ms;
+  --lv-ease-out:cubic-bezier(0.23,1,0.32,1); --lv-ease-in-out:cubic-bezier(0.77,0,0.175,1); --lv-ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  /* Layers */
+  --lv-z-sticky:10; --lv-z-dropdown:30; --lv-z-sheet:40; --lv-z-dialog:50; --lv-z-toast:60; --lv-z-tooltip:70;
+}
+@media (pointer:coarse){:root{--lv-app-control-xs:2.75rem; --lv-app-control-sm:2.75rem; --lv-app-control:2.75rem; --lv-app-control-lg:2.75rem; --lv-app-body:0.9375rem;}}
+/* Shadows only on things that float [shadow-app-*] */
+[data-lv="light"]{--lv-shadow-xs:0 1px 2px rgba(20,21,74,0.06); --lv-shadow-md:0 8px 24px rgba(20,21,74,0.12),0 2px 4px rgba(20,21,74,0.06); --lv-shadow-lg:0 24px 64px rgba(20,21,74,0.2);}
+[data-lv="dark"]{--lv-shadow-xs:0 1px 2px rgba(0,0,0,0.4); --lv-shadow-md:0 8px 24px rgba(0,0,0,0.5); --lv-shadow-lg:0 24px 64px rgba(0,0,0,0.6);}
 /* Sample creator brand ("Desi Origins"). Every creator sets these from their own brand in the editor's Theme panel. */
 [data-site="light"]{
   --site-bg:#FFFFFF; --site-surface:#FFF4EC; --site-surface-2:#FFE6D4; --site-border:#F1DFD2;
