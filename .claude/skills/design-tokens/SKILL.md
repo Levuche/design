@@ -66,6 +66,20 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
   drops one and rewrites the file: add entries as text.
 - Tokens newer than the canvas blob (v1.2's `--lv-focus`) are undefined on
   boards; write `var(--lv-focus, var(--lv-primary))`, same colours.
+- v2.0 (the app redesign) gave `--lv-surface` and `--lv-canvas` new
+  meanings: v1's `surface` (`#F6F7FD`) is now `canvas`, and `surface` is
+  white in light. Boards still load the v1 blob, so they look as before.
+  Before the canvas re-exports with v2.0, change each board's
+  `var(--lv-surface)` to `var(--lv-canvas)` and its `var(--lv-canvas)`
+  backdrop to a hex swatch, or those boards change colour. Tokens new in
+  v2.0 are undefined on boards until then; give them a fallback.
+- v2.1 adds the app's compact scale (type, controls, corners, layout,
+  shadows, motion and layers) as `--lv-app-*`, `--lv-shadow-*`,
+  `--lv-duration-*`, `--lv-ease-*` and `--lv-z-*`, the same values as
+  kit's `app.css`. App boards use these sizes: Inter 14/20 for running
+  text, Sora for page (28) and dialog or section titles (18), 32 px
+  controls (44 on touch). Creator boards keep `--site-*` and their own
+  sizes.
 - Selling boards (design#38): StartSellingFlow, SellingPublishFlow,
   PackLockFlow (dashboard), SaleCardFlow, BuyerPreviewFlow (editor),
   BuyerJourneyFlow (creator site). Fee and price figures on them are

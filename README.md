@@ -13,7 +13,7 @@ canvas/            Every artboard from the Levuche design canvas, plus its index
   canvas.json      Board positions, titles, pages and notes
   *.dc.html        One artboard each, in light and dark
 tokens/
-  levuche-tokens.css   Design tokens v1.2 (--lv-* for product UI, --site-* for creator sites)
+  levuche-tokens.css   Design tokens v2.0 (--lv-* for product UI, --site-* for creator sites)
 brand/             Brand kit: logo, favicon set, social images, brand guide,
                    Sora font files, email words and the levuche.com rollout checklist
 ```

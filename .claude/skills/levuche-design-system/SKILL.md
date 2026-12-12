@@ -12,7 +12,7 @@ description: Levuche's design tokens and components - the two token families (--
 
 | What                              | Where                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------- |
-| Token source (v1.2)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
+| Token source (v2.0)               | `design/tokens/levuche-tokens.css` (version in line 1)                     |
 | Type, spacing, radius, components | `design/canvas/Brand.dc.html`, `Atoms.dc.html` (boards)                    |
 | Content length limits             | `design/canvas/Templates.dc.html`                                          |
 | Product theme for apps (`--lv-*`) | `kit/src/theme.css` → `@levuche/kit/theme.css`                             |
@@ -20,6 +20,50 @@ description: Levuche's design tokens and components - the two token families (--
 | App sizing presets                | `app/src/app/globals.css` `@theme`                                         |
 | Website components (shadcn)       | `website/src/components/ui/`, gallery at `/ui`                             |
 | App buttons, icon buttons, icons  | `app/src/lib/button.ts`, `src/components/icon-button.tsx`, `app-icons.tsx` |
+
+## The compact app (redesign, from Dec 2026)
+
+The app redesign (Levuche/app#837, design#82) moves Levuche's own app
+screens to a compact scale. Screens move step by step on `feature/redesign`;
+until one has moved, the older look below still describes it. Creator pages,
+`@levuche/ui` blocks, themes, looks, presets and `--site-*` never change with
+app work: where an app screen shows a creator's page, only the frame around
+it changes.
+
+- **Type:** Inter (`font-app`) for everything people read or click, Sora
+  (`font-app-display`) only for page titles (`text-app-display` 28/34 700)
+  and dialog or panel titles (`text-app-title` 18/26 600). Then
+  `text-app-heading` 15/22 600, `text-app-body` 14/20 (15 on touch),
+  `text-app-body-strong`, `text-app-label` 13/18 500, `text-app-small`
+  12/16, `text-app-metric` 24/30 600. Nothing under 12 px.
+- **Size:** controls `h-app-control` 32, `-sm` 28 (tables, filters), `-xs`
+  24 (icon buttons in rows), `-lg` 40 (main action in dialogs and empty
+  states); every one is 44 on touch. Corners `rounded-app-xs/sm/md/lg/xl`
+  4, 6, 8, 12, 16. Lines are 1 px (`border-lv-line`, fields
+  `border-lv-line-strong`). Shadows only on things that float
+  (`shadow-app-xs/md/lg`).
+- **Shell:** a 232 px side menu (`w-app-sidebar`, a 56 px rail from 768 to
+  1023), a 52 px top bar, content up to 1200 px (`max-w-app-content`) with
+  24 px padding (`p-4 md:p-6`), forms up to 560 px (`max-w-app-form`), the
+  editor's settings panel 320 px (`w-app-panel`). Below 768 px a five item
+  tab bar (Home, Edit, Stats, Answers, More).
+- **Components:** use the app's own set in `src/components/app-ui` (Button,
+  TextField, Checkbox, Radio, Switch, SegmentedControl, Tabs, Card, Metric,
+  ListRow, StatusChip, FilterChip, CountBadge, Banner, EmptyState, Skeleton,
+  Spinner, Progress, IconButton, Tooltip, Menu, Dialog, toasts, ScreenState,
+  SaveStatus, OfflineBanner) and the shared data table. Status chips always
+  carry a word; only Live has a dot.
+- **Motion:** 120, 180 and 240 ms on `ease-app-out`; sheets on
+  `ease-app-drawer`; hover only inside `@media (hover: hover)`; selected
+  items change background, never weight; no layout shift.
+- **Buildbase draws** sign in, the account menu's screens, the page list
+  dropdown, payment and receipts, members and invitations, affiliates and
+  connected agents, and the seller screens. Levuche draws only the row or
+  button that opens them.
+- **Words and rules stay.** Redesign work keeps the app's existing wording,
+  rules and numbers (fees, commission, limits). Where a board differs, keep
+  dev's version; changes to words or rules are their own, later issues
+  (owner's rule, 11 Dec 2026).
 
 ## Two token families, never mixed
 
@@ -31,27 +75,56 @@ description: Levuche's design tokens and components - the two token families (--
   the colours.
 - The one allowed nesting: the editor (`--lv-*`) shows a `data-site`
   preview. `BlockFrame` (editor chrome inside the preview) uses `--lv-*`.
-- In code use the Tailwind names (`bg-lv-card`, `text-lv-text-2`,
-  `border-lv-border`, `bg-site-surface`), never hex.
+- In code use the Tailwind names (`bg-lv-surface`, `text-lv-text-2`,
+  `border-lv-line`, `bg-site-surface`), never hex.
 
 ## `--lv-*` colours (light / dark)
 
-| Token                            | Light                             | Dark                              | Use                                        |
-| -------------------------------- | --------------------------------- | --------------------------------- | ------------------------------------------ |
-| `bg`                             | `#FFFFFF`                         | `#0D0E26`                         | page                                       |
-| `surface` / `surface-2`          | `#F6F7FD` / `#EEF0FB`             | `#14153A` / `#1C1E4A`             | bands, skeletons                           |
-| `card`                           | `#FFFFFF`                         | `#181A42`                         | cards                                      |
-| `border`                         | `#DDE0F3`                         | `#2C2E63`                         | lines, 2px card and input borders          |
-| `text` / `text-2` / `text-3`     | `#14154A` / `#3A3B5C` / `#5B5D7E` | `#F1F2FC` / `#C9CBF2` / `#A3A6D6` | text levels                                |
-| `link`                           | `#24257A`                         | `#FFCB66`                         | links                                      |
-| `brand` / `brand-2`              | `#24257A` / `#33358F`             | same                              | logo, brand bands (**not** dark-mode text) |
-| `accent` / `on-accent`           | `#FFB627` / `#24257A`             | `#FFB627` / `#14154A`             | highlights                                 |
-| `accent-soft` / `on-accent-soft` | `#FFF4DC` / `#6B4A00`             | `#3A2C08` / `#FFD27A`             | draft badge, notes                         |
-| `primary` / `on-primary`         | `#24257A` / `#FFFFFF`             | `#FFB627` / `#14154A`             | main action                                |
-| `success-bg` / `success`         | `#E3F5EA` / `#1C6B3A`             | `#0F3320` / `#8FE0B0`             | live badge                                 |
-| `danger` / `danger-border`       | `#9B1C1C` / `#F3D3D3`             | `#FF9B9B` / `#5A2626`             | errors, delete                             |
-| `canvas`                         | `#E9EBF7`                         | `#090A1C`                         | editor backdrop                            |
-| `shadow`                         | `0 20px 50px rgba(20,21,74,.16)`  | `rgba(0,0,0,.45)`                 | raised panels                              |
+Tokens v2.0 (the app redesign, Dec 2026). New screens use these names; the
+redesign's boards call them without the `--lv-` prefix (`--canvas`,
+`--surface`, `--line`).
+
+| Token                                    | Light                             | Dark                              | Use                                          |
+| ---------------------------------------- | --------------------------------- | --------------------------------- | -------------------------------------------- |
+| `canvas`                                 | `#F6F7FD`                         | `#0D0E26`                         | page background behind cards                 |
+| `surface` / `surface-2` / `surface-3`    | `#FFFFFF` / `#EEF0FB` / `#E3E5F8` | `#14153A` / `#1C1E4A` / `#25275A` | cards and panels, hover, pressed or selected |
+| `line` / `line-strong`                   | `#E3E5F3` / `#7B7DA3`             | `#2C2E63` / `#7072AE`             | dividers and card edges / field edges (3:1)  |
+| `text` / `text-2` / `text-3`             | `#14154A` / `#3A3B5C` / `#5B5D7E` | `#F1F2FC` / `#C9CBF2` / `#A3A6D6` | text levels                                  |
+| `link`                                   | `#24257A`                         | `#FFCB66`                         | links                                        |
+| `brand` / `on-brand`                     | `#24257A` / `#FFFFFF`             | same                              | logo, brand bands (**not** dark-mode text)   |
+| `brand-soft` / `on-brand-soft`           | `#E8E9FA` / `#24257A`             | `#24265C` / `#D6D8FA`             | selected menu item, info notes               |
+| `primary` / `-hover` / `-active`         | `#24257A` / `#33358F` / `#1B1C61` | `#FFB627` / `#FFC24D` / `#E8A21A` | main action                                  |
+| `on-primary`                             | `#FFFFFF`                         | `#14154A`                         | text on the main action                      |
+| `accent` / `on-accent`                   | `#FFB627` / `#14154A`             | same                              | highlights, the unpublished-changes dot      |
+| `accent-strong`                          | `#9E6400`                         | `#FFB627`                         | amber text on surface or canvas              |
+| `accent-soft` / `on-accent-soft`         | `#FFF4DC` / `#6B4A00`             | `#3A2C08` / `#FFD27A`             | draft badge, notes                           |
+| `success` / `success-soft` / `on-…-soft` | `#1C6B3A` / `#E3F5EA` / `#14532D` | `#8FE0B0` / `#0F3320` / `#A7EBC2` | live badge                                   |
+| `danger` / `danger-hover` / `on-danger`  | `#B42318` / `#912018` / `#FFFFFF` | `#FF9B9B` / `#FFB4B4` / `#14154A` | errors, delete                               |
+| `danger-soft` / `on-danger-soft`         | `#FDECEC` / `#8A1C14`             | `#3A1717` / `#FFC2C2`             | error banners                                |
+| `focus`                                  | `#24257A`                         | `#FFB627`                         | the focus ring                               |
+| `overlay`                                | `rgba(13,14,38,.48)`              | `rgba(0,0,0,.6)`                  | behind dialogs and sheets                    |
+| `skeleton` / `skeleton-shine`            | `#E9EBF7` / `#F4F5FC`             | `#1F2150` / `#2A2C62`             | loading placeholders                         |
+| `tooltip` / `on-tooltip`                 | `#14154A` / `#FFFFFF`             | `#F1F2FC` / `#14154A`             | tooltips and toasts                          |
+| `tooltip-ok` / `tooltip-err`             | `#8FE0B0` / `#FF9B9B`             | `#1C6B3A` / `#B42318`             | toast icons                                  |
+
+`canvas` and `surface` changed meaning in v2.0: v1's `surface` (`#F6F7FD`)
+is now `canvas`, and v1's `canvas` (the old `#E9EBF7` editor backdrop) is
+gone. `accent-strong` is `#9E6400`, darker than the handoff's `#A86B00`,
+which is 4.4:1 on white and fails AA for small text.
+
+The v1 names stay, with their v1 values, until every screen has moved (the
+redesign's last kit step drops them). Don't use them in new code:
+
+| v1 name         | Light / Dark          | Use instead                               |
+| --------------- | --------------------- | ----------------------------------------- |
+| `bg`            | `#FFFFFF` / `#0D0E26` | `surface` (light) or `canvas` (dark)      |
+| `card`          | `#FFFFFF` / `#181A42` | `surface`                                 |
+| `border`        | `#DDE0F3` / `#2C2E63` | `line`                                    |
+| `field-border`  | `#7B7DA3` / `#6A6CA8` | `line-strong`                             |
+| `brand-2`       | `#33358F`             | `primary-hover`                           |
+| `success-bg`    | `#E3F5EA` / `#0F3320` | `success-soft` (same values)              |
+| `danger-border` | `#F3D3D3` / `#5A2626` | `danger-soft`                             |
+| `shadow`        | `0 20px 50px …`       | the redesign's shadows (a later kit step) |
 
 Kit also maps these to shadcn names (`--background`, `--primary`, …) so
 shadcn components follow the theme.
