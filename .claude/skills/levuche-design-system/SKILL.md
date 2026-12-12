@@ -21,6 +21,50 @@ description: Levuche's design tokens and components - the two token families (--
 | Website components (shadcn)       | `website/src/components/ui/`, gallery at `/ui`                             |
 | App buttons, icon buttons, icons  | `app/src/lib/button.ts`, `src/components/icon-button.tsx`, `app-icons.tsx` |
 
+## The compact app (redesign, from Dec 2026)
+
+The app redesign (Levuche/app#837, design#82) moves Levuche's own app
+screens to a compact scale. Screens move step by step on `feature/redesign`;
+until one has moved, the older look below still describes it. Creator pages,
+`@levuche/ui` blocks, themes, looks, presets and `--site-*` never change with
+app work: where an app screen shows a creator's page, only the frame around
+it changes.
+
+- **Type:** Inter (`font-app`) for everything people read or click, Sora
+  (`font-app-display`) only for page titles (`text-app-display` 28/34 700)
+  and dialog or panel titles (`text-app-title` 18/26 600). Then
+  `text-app-heading` 15/22 600, `text-app-body` 14/20 (15 on touch),
+  `text-app-body-strong`, `text-app-label` 13/18 500, `text-app-small`
+  12/16, `text-app-metric` 24/30 600. Nothing under 12 px.
+- **Size:** controls `h-app-control` 32, `-sm` 28 (tables, filters), `-xs`
+  24 (icon buttons in rows), `-lg` 40 (main action in dialogs and empty
+  states); every one is 44 on touch. Corners `rounded-app-xs/sm/md/lg/xl`
+  4, 6, 8, 12, 16. Lines are 1 px (`border-lv-line`, fields
+  `border-lv-line-strong`). Shadows only on things that float
+  (`shadow-app-xs/md/lg`).
+- **Shell:** a 232 px side menu (`w-app-sidebar`, a 56 px rail from 768 to
+  1023), a 52 px top bar, content up to 1200 px (`max-w-app-content`) with
+  24 px padding (`p-4 md:p-6`), forms up to 560 px (`max-w-app-form`), the
+  editor's settings panel 320 px (`w-app-panel`). Below 768 px a five item
+  tab bar (Home, Edit, Stats, Answers, More).
+- **Components:** use the app's own set in `src/components/app-ui` (Button,
+  TextField, Checkbox, Radio, Switch, SegmentedControl, Tabs, Card, Metric,
+  ListRow, StatusChip, FilterChip, CountBadge, Banner, EmptyState, Skeleton,
+  Spinner, Progress, IconButton, Tooltip, Menu, Dialog, toasts, ScreenState,
+  SaveStatus, OfflineBanner) and the shared data table. Status chips always
+  carry a word; only Live has a dot.
+- **Motion:** 120, 180 and 240 ms on `ease-app-out`; sheets on
+  `ease-app-drawer`; hover only inside `@media (hover: hover)`; selected
+  items change background, never weight; no layout shift.
+- **Buildbase draws** sign in, the account menu's screens, the page list
+  dropdown, payment and receipts, members and invitations, affiliates and
+  connected agents, and the seller screens. Levuche draws only the row or
+  button that opens them.
+- **Words and rules stay.** Redesign work keeps the app's existing wording,
+  rules and numbers (fees, commission, limits). Where a board differs, keep
+  dev's version; changes to words or rules are their own, later issues
+  (owner's rule, 11 Dec 2026).
+
 ## Two token families, never mixed
 
 - `--lv-*` is Levuche's own product: levuche.com, the app, the editor
