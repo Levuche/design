@@ -1,6 +1,6 @@
 ---
 name: stripe-checkout
-description: Stripe behind Buildbase for the $9 Levuche add-on - how checkout is started, the Managed Payments trap that broke live checkout, reading Stripe's request logs, the seller name buyers see, tax, test purchases and refunds. Use when a checkout fails, before touching billing settings, or before a test purchase.
+description: Stripe behind Buildbase for the $9 Levuche add-on and for creators' sales - how checkout is started, who the seller is in each, the Managed Payments trap that broke live checkout, reading Stripe's request logs, the seller name buyers see, tax, test purchases and refunds. Use when a checkout fails, before touching billing settings, or before a test purchase.
 ---
 
 # Stripe checkout
@@ -65,6 +65,25 @@ Lessons:
   the page.
 - A refund does **not** take a site down by itself yet (needs billing
   webhooks; see the app's `docs/SITES.md`).
+
+## Creator sales (Stripe Connect)
+
+Creators selling from their pages is a different flow from the $9 add-on
+(rules in `levuche-selling`):
+
+- **Who sells**: the creator is the seller of record (refunds, disputes,
+  Stripe's fee and tax are theirs), through their own connected Stripe
+  account. For the add-on, Levuche is the seller.
+- **Which fee**: one Buildbase fee rule, read at runtime
+  (`feeRuleFor`, `feeSplit` in kit). Never write a percentage or a price
+  in code, copy or a skill. Stripe's card fee comes off the creator's
+  share and is shown as "about", from the deploy setting
+  `STRIPE_FEE_ESTIMATE`; with it unset, no nets show.
+- **Test cards** (dev sandbox only, ending): 4242 pays, 0002 is declined,
+  3155 asks for 3-D Secure, 0259 opens a dispute. The full run is the dev
+  sandbox runbook in `levuche-selling`.
+- Onboarding, Agree, Put on sale and refunds are a person's steps, never an
+  agent's.
 
 ## Pitfalls
 

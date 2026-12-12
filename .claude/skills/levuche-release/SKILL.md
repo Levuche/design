@@ -133,6 +133,24 @@ releases that to production. app `dev` later pinned ui to a `dev` commit
 sha (5507bcc, from ui#110) to get a fix early: that is the same trap, so
 the next ui bump moves it back to a tag before any app release.
 
+### A release that carries selling
+
+Selling changes go out in this order (design#39), each step done before
+the next:
+
+1. ui: tag the release with the selling sections.
+2. app: bump ui to that tag on `dev`, then release.
+3. website: the legal pages (Seller terms, buying from a creator, fees)
+   published, and the app's `SELLER_TERMS_VERSIONS` row matching the
+   published version and hash, or every selling page stays held
+   (`terms-stale`).
+4. Turn selling off with the kill switch on `/staff` before the deploy.
+5. Run the dev sandbox runbook in `levuche-selling` and the selling
+   checks in `levuche-live-check`.
+6. Turn selling on for one page in the pilot, check it, then widen.
+
+Turning selling on or off in production is the owner's call.
+
 ## Who approves
 
 README and CONTRIBUTING say someone other than the author approves. In
