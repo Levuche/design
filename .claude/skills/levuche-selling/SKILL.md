@@ -95,20 +95,20 @@ yourself. When the owner changes one, change it here in the same PR.
 
 ## Publish gates (`sellingGates` codes)
 
-| Code                     | Blocks when                                                                                                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `page-not-paid`          | The page add-on (feature `site`) isn't bought                                                                                                  |
-| `selling-off`            | `sellingOpen(site)` is false                                                                                                                   |
-| `seller-not-ready`       | `abilities.canSell` is false (`canGetPaid` false or a `payoutsDisabledReason` only warns)                                                      |
-| `holder-missing`         | No account holder recorded or they left                                                                                                        |
-| `terms-stale`            | Current Seller-terms or fee version not accepted for this page (versions from `SELLER_TERMS_VERSIONS`, empty until the website publishes them) |
-| `section-unconfirmed`    | A selling section has no current sale card                                                                                                     |
-| `price-changed`          | Live price or currency differs from the confirmed one                                                                                          |
-| `product-gone`           | Item removed, unpublished or not this seller's                                                                                                 |
-| `policies-missing`       | Terms, Refund or Privacy policy missing on a selling page                                                                                      |
-| `seller-contact-missing` | No contact email buyers can write to on a selling page                                                                                         |
-| `sell-kind`              | A `sell` ref that isn't `ItemSell` of this seller                                                                                              |
-| `pack-missing`           | A section from a pack the page doesn't own                                                                                                     |
+| Code                     | Blocks when                                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `page-not-paid`          | The page add-on (feature `site`) isn't bought                                                                                                                                              |
+| `selling-off`            | `sellingOpen(site)` is false                                                                                                                                                               |
+| `seller-not-ready`       | `abilities.canSell` is false (`canGetPaid` false or a `payoutsDisabledReason` only warns)                                                                                                  |
+| `holder-missing`         | No account holder recorded or they left                                                                                                                                                    |
+| `terms-stale`            | Current Seller-terms or fee version not accepted for this page (versions from `SELLER_TERMS_VERSIONS` in the app's `decisions.ts`; add a row whenever the website publishes a new version) |
+| `section-unconfirmed`    | A selling section has no current sale card                                                                                                                                                 |
+| `price-changed`          | Live price or currency differs from the confirmed one                                                                                                                                      |
+| `product-gone`           | Item removed, unpublished or not this seller's                                                                                                                                             |
+| `policies-missing`       | Terms, Refund or Privacy policy missing on a selling page                                                                                                                                  |
+| `seller-contact-missing` | No contact email buyers can write to on a selling page                                                                                                                                     |
+| `sell-kind`              | A `sell` ref that isn't `ItemSell` of this seller                                                                                                                                          |
+| `pack-missing`           | A section from a pack the page doesn't own                                                                                                                                                 |
 
 Adding a gate needs three things in the same PR: the code in `sellingGates`,
 its Needs a fix words in `selling-copy.ts`, and a row in the contract test
