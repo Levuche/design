@@ -51,8 +51,11 @@ it changes.
   TextField, Checkbox, Radio, Switch, SegmentedControl, Tabs, Card, Metric,
   ListRow, StatusChip, FilterChip, CountBadge, Banner, EmptyState, Skeleton,
   Spinner, Progress, IconButton, Tooltip, Menu, Dialog, toasts, ScreenState,
-  SaveStatus, OfflineBanner) and the shared data table. Status chips always
-  carry a word; only Live has a dot.
+  SaveStatus, OfflineBanner, and for dates Calendar, DateField,
+  DateRangeField, TimeField, DateTimeField) and the shared data table.
+  Status chips always carry a word; only Live has a dot. Dates read
+  "7 Dec 2026", weeks start on Monday, times are 24 hour, and a day and
+  time always names its time zone (app#993).
 - **Motion:** 120, 180 and 240 ms on `ease-app-out`; sheets on
   `ease-app-drawer`; hover only inside `@media (hover: hover)`; selected
   items change background, never weight; no layout shift.
