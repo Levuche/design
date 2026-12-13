@@ -210,7 +210,7 @@ outline, destructive, ghost, link`, `loading` prop.
   width never changes. Don't make a slot appear or vanish when the answer
   comes; if a state shows nothing, decide before paint (home reads whether
   a session cookie came, as a layout hint only).
-- Card in the app: `bg-lv-card border-lv-border rounded-box p-box border-2`.
+- Card in the app: `bg-lv-surface border-lv-line rounded-box p-box border-2`.
 
 ## Focus, motion, accessibility
 
@@ -218,8 +218,8 @@ outline, destructive, ghost, link`, `loading` prop.
   light, amber on dark; kit sets it on `:focus-visible`). It shows at once,
   never animates, and is never removed without a replacement. Not
   `--lv-accent`: amber on white is 1.75:1 and fails.
-- Field edges use `--lv-field-border` (shadcn `--input`), 3:1 or better on
-  every surface; `--lv-border` is for card edges and dividers only.
+- Field edges use `--lv-line-strong` (shadcn `--input`), 3:1 or better on
+  every surface; `--lv-line` is for card edges and dividers only.
 - Motion: fade up 240 ms ease-out; animate `opacity` and `transform` only,
   never `transition: all` or width and height. Nothing moves under
   `prefers-reduced-motion`. Hover lift is `shadow-lift`.
@@ -342,10 +342,10 @@ Drawn on `canvas/StatsFlow.dc.html` from the app's Stats tab and Home card
 - **Markers** in `--lv-text` (8 px dots under a bar, "a version went live")
   get their own key line under the chart.
 - **Ranked lists**: name, count and share on one line, a 6 px bar under it
-  in `--lv-primary` on a `--lv-border` track, sized to the top row. Ten
+  in `--lv-primary` on a `--lv-line` track, sized to the top row. Ten
   rows, the rest behind "Show all N".
 - **Hover and keyboard**: each bar shows a tooltip in `--lv-text` on
-  `--lv-bg` (day, numbers); every chart has "Show as a table" under it with
+  `--lv-surface` (day, numbers); every chart has "Show as a table" under it with
   the same numbers, which is what keyboards and screen readers use. The
   plot itself is `role="img"` with a one-line label.
 - **Contrast** (checked 7 Dec 2026): bar on card 12.96:1 light and 9.46:1
