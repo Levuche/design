@@ -1,6 +1,6 @@
 ---
 name: levuche-new-section
-description: Everything a new or changed creator page section (a ui block, component or setting) needs before it is done, across all five repos - ui code, words in six languages, registry, story, tests, README and CHANGELOG; the ui release; the app's editor list, names, drawing, no-script check, agents and help guide; levuche.com's gallery, guide entry, component doc, share picture and search; the live check; and the steps for a new or changed example page on levuche.com/examples. Use before adding or changing any section, component or setting in ui, before adding or changing an example page, before offering one in the app or on levuche.com, and again before saying the work is done.
+description: Everything a new or changed creator page section (a ui block, component or setting) needs before it is done, across all five repos - the issue to link or open and keep current, the scenarios every component is tested in (data, words, sizes, screens, buttons, loading and states, motion, themes, languages, no script, accessibility, editing, bad input, old pages), ui code, words in six languages, registry, story, tests, README and CHANGELOG; the ui release; the app's editor list, names, drawing, no-script check, agents and help guide; levuche.com's gallery, guide entry, component doc, share picture and search; the live check; and the steps for a new or changed example page on levuche.com/examples. Use before adding or changing any section, component or setting in ui, before adding or changing an example page, before offering one in the app or on levuche.com, and again before saying the work is done.
 ---
 
 # A new section, start to finish
@@ -27,6 +27,17 @@ only the steps that truly don't apply, and say so.
   `pending: selling` (or the module's own `pending:` label) and leave it.
 - Live pages run no script. Decide what the section shows with no script
   first; a section that only works with one can't be offered.
+- One issue per piece of work, in the repo where its code goes. Search
+  first (open and closed, every Levuche repo, the `pending:` labels) and
+  link the one that fits; only make a new one when none does. Keep it
+  current as you go: scope, settings and variants, what has no script,
+  the scenario table below with what passed, the pull requests in every
+  repo, and what's left. A teammate or agent picking it up reads the issue,
+  not your session.
+- Look at two or three sections like it first (same group in the registry)
+  and copy their shape: prop names, look props, labels group, story and
+  spec layout. A new piece must take any creator's theme, words, language
+  and page direction the way the others do, so never invent a new way.
 
 ## 1. In `Levuche/ui` (one pull request into `dev`)
 
@@ -47,6 +58,36 @@ only the steps that truly don't apply, and say so.
 | Skill                  | `ui-blocks`: anything the next session would trip on                                  | nothing: it is on you                          |
 
 Then the ui release (`levuche-release`): version PR, release PR, tag.
+
+## Test every scenario (every repo, before you say it works)
+
+The owner asked (13 Dec 2026) that every new or changed component is
+tested in every scenario below, every time. A row that truly can't apply
+says why in the pull request. Write the table into the pull request and
+the issue with what you checked and how: a test name, a story or a
+screenshot. "Looks fine" isn't a result.
+
+| Scenario                    | What to check                                                                                                                                           | In ui                                                     | In app and levuche.com                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
+| Data: empty, one, many      | Every optional field blank takes no space; one item; the most items allowed; a list over a screen                                                       | `empty-fields.spec`, story with `[]` and the longest list | the editor with a new section and a full one |
+| Words: short, long, longest | One word, a normal line, the longest real wording, a 40-letter word with no break, an email or address; nothing cut, nothing past its box               | a story with long words on `SCREENS.small`                | `levuche-ui-review` content stress           |
+| Sizes                       | The look's `size` sm, md and lg, and the page's own sizing; text never under the token's size                                                           | `Sizing` story, `data-block-size` in a spec               | the design panel's sizes                     |
+| Screens                     | 320 and 390 phone, 820 tablet upright and 1180 sideways, 1440 desktop; on the grid as a full row and as the smallest tile it allows; no sideways scroll | `SCREENS` in a story, `Pages/Grid page`                   | `e2e/layout.spec.ts` at 320 to 1440 px       |
+| Buttons and links           | 44 px tap size on touch, label inside the button at 320 px, focus ring, hover, pressed, disabled; every press a plain link or form button               | `expectTapSize`, `blocks.spec`                            | the same on the drawn page                   |
+| Loading and states          | Loading (skeleton), sending, sent, error, sold out or closed, past and upcoming, live data missing; status lines in the DOM from the start              | a story per state                                         | preview, live page and the agent's view      |
+| Motion                      | Entrance, hover and its own animation; all still under reduced motion; anything endless has a pause                                                     | `emulateMedia({ reducedMotion })` in a spec               | preview with motion off                      |
+| Themes                      | Light, dark, auto, a creator's own colours, every look in `SITE_LOOKS`, page-wide section defaults; contrast AA in each                                 | `THEMES`, `looks.spec`, `contrast.spec`, `scheme.spec`    | preview in light and dark                    |
+| Languages and direction     | The six languages (longest is usually de), numbers and dates in the page's locale, right-to-left with logical start and end                             | `LANGUAGES`, `words.spec`, `Direction` story              | the page's language setting                  |
+| No script                   | Rendered with no hydration, as a live page draws it: still useful, every press works                                                                    | `no-script.spec`, static-render test                      | `no-script-sections.test.ts`, the live check |
+| Accessibility               | Keyboard only, screen reader names (no run-together labels, nothing hidden read out), headings in order, axe clean                                      | `a11y.ts`, `blocks.spec` (axe)                            | axe in e2e                                   |
+| Editing                     | Every creator-set part marked, edit in place, the settings panel, an agent's schema and a pasted component link                                         | `edit.spec`, `json-schema.spec`                           | editor e2e, `get_section_schema`             |
+| Bad input                   | Unsafe links, broken dates and time zones, NaN, broken emoji, unknown values                                                                            | `every-setting.spec`                                      | agent tests with wrong values                |
+| Old pages                   | A page saved before the change draws the same, byte for byte where the skill says so                                                                    | a spec on the old settings                                | a saved draft from before                    |
+
+Screenshots: at 320, 390, 1024 and 1440 px in light and dark, shown in
+the pull request (`levuche-ui-review`). If a session can't run a browser,
+say so in the pull request and the issue, and let CI's story and e2e runs
+stand in; never say it was looked at when it wasn't.
 
 ## 2. In `Levuche/app` (after the ui tag; `app-editor-dashboard`, `app-sites`, `app-agents`)
 
@@ -139,7 +180,8 @@ this order:
 
 ## In the pull request
 
-Each repo's template has a line for this list. Tick it only when every
+Each repo's template has a line for this list and one for the scenario
+table above. Tick it only when every
 step for that repo is done; otherwise list what's left with its issue
 number. Link the pull requests in the other repos.
 
