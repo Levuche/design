@@ -170,6 +170,11 @@ faults.
   CSP must allow it in `script-src` and `cloudflareinsights.com` in
   `connect-src` (app#64).
 - `.page` is HSTS-preloaded: http:// always opens as https.
+- Don't trust a browser to show that http redirects: an HSTS header makes
+  a browser that has been there before upgrade on its own. Crawlers don't,
+  and levuche.com answered 200 on http to Googlebot (website#585). Check
+  with `curl -sI http://…` or Search Console's live test, and send http to
+  https in the Worker rather than relying on Always Use HTTPS.
 - Compatibility flags in use: `nodejs_compat` (and
   `global_fetch_strictly_public` in the app). Keep `compatibility_date`
   the same across a repo's Workers.
