@@ -105,7 +105,7 @@ gate. Brand rules: `levuche-brand`. Token values and the consumer flow:
 
 Keep SVG metadata; never recolour or retype the logo (`TRADEMARKS.md`).
 New favicon or social sizes go next to the existing ones with the same
-naming. Assets may not be reused outside Jagodana's products (`LICENSE`).
+naming. Assets are under PolyForm Noncommercial 1.0.0 (`LICENSE.md`): any commercial reuse outside Jagodana's products needs a commercial licence.
 
 ## Shared skills
 
