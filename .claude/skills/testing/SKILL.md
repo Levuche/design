@@ -172,6 +172,62 @@ Hallmark's static `sloplint` on the changed folder and fix every FAIL. For
 how pages render at 320 to 1920 px, run website's **Design audit** workflow
 (GitHub Actions has Chrome; cloud sessions don't) and read the job summary.
 
+## Tests every change needs
+
+Every pull request that changes code adds or changes a test for it, in the
+same pull request. "Tests later" is not done.
+
+- **Where the test goes:**
+  - Logic: a unit test beside the code (`*.test.ts` in app, Vitest in kit).
+  - A screen or a flow: an e2e spec on desktop and phone, with axe and the
+    layout check.
+  - A ui block: a story and its story test.
+  - Anything that must still work once deployed: a read-only spec in app's
+    `e2e/deployed/`. It runs after each deploy, every night and in PR CI.
+    It never signs in, saves, publishes or pays.
+- **A fix starts with a failing test.** Write the test that shows the bug,
+  watch it fail, then fix. Say in the PR which test failed before.
+- **Critical paths get the hard cases too.** Money, sign-in, roles,
+  deletes, publishing and anything an AI agent can call are tested for:
+  - success;
+  - bad input;
+  - a role or token that isn't allowed;
+  - a dependency down or slow (Buildbase, Stripe, D1);
+  - the same request twice;
+  - two at once, where that can happen.
+- **Never skip, loosen or delete a test to get green.** No `test.skip`, wider
+  timeouts or softer assertions to hide a failure. If a test is wrong, say
+  why in the PR and fix it to check the right thing.
+- **Report each check honestly** in the PR's "Tests" part: PASS, FAIL or
+  NOT RUN, with the reason for NOT RUN (for example "browsers can't be
+  downloaded here; CI runs it"). Never call something tested that didn't
+  run.
+- **CI enforces it in app.** `pr-tests.yml` ("Tests with the change") fails
+  a pull request that changes code under `src/`, `sites/` or `migrations/`
+  and changes no test, unless "No test needed:" is ticked with a reason. Use
+  that only for changes no test can read, such as wording, comments or
+  config, and say which.
+- **Name what isn't tested yet.** When a gap is too big for this PR, open an
+  issue for it and link it from the PR.
+
+## After each deploy and every night (app)
+
+- `deploy.yml` reads the sites Worker's `/_health` (selling settings, yes or
+  no only). It then runs the `deployed` and `deployed-phone` Playwright
+  projects against the hosts just deployed (app-dev and sites-dev, or
+  app.levuche.com and levuche.page).
+- `nightly.yml` runs the same against dev and production at 02:30 UTC and
+  opens or updates a `nightly check` issue on failure.
+- `e2e/deployed/target.ts` picks the hosts:
+  - from `E2E_BASE_URL`, `E2E_SITES_URL` and `E2E_TARGET` when deployed;
+  - from the local build otherwise;
+  - the live test page from the repo variables `E2E_LIVE_PAGE_DEV` and
+    `E2E_LIVE_PAGE_PRODUCTION`.
+- `watchForBreakage(page)` fails on a page error, a CSP refusal or a
+  same-host 5xx.
+- A failed run keeps its html report, screenshots, video and trace as an
+  artifact (`e2e-report`, `after-deploy-*` or `nightly-*`).
+
 ## Writing good tests (lessons)
 
 - Prefer roles and labels with exact names:
@@ -210,10 +266,12 @@ how pages render at 320 to 1920 px, run website's **Design audit** workflow
 
 Open the job log: the app's Preview workflow runs the e2e in the job
 "Preview link", step "Run the end-to-end tests on the preview"; axe's
-failures are printed there as JSON (rule and nodes). The app's workflows
-upload no artifacts, so the traces Playwright keeps on failure are lost
-with the runner; to see one, reproduce locally (`npx playwright
-show-trace`) with the same project (`--project=phone`). A re-run job's
+failures are printed there as JSON (rule and nodes). Since app#1173 a
+failed e2e run uploads the html report, screenshots, video and traces
+(artifact `e2e-report` in CI, `after-deploy-*` after a deploy, `nightly-*`
+at night): download it and open the trace with `npx playwright
+show-trace`. Before that, reproduce locally with the same project
+(`--project=phone`). A re-run job's
 first attempt is at `actions/runs/<id>/attempts/1/jobs`.
 
 A job that stops in `npm ci` with `ERR_SSL_CIPHER_OPERATION_FAILED` hit a

@@ -167,6 +167,73 @@ follows `sellingVisible(site)`, like the editor.
   made-up rule in tests, marked as made up.
 - Never name other companies in copy, issues or PRs.
 
+## Rules for every piece of selling work
+
+Go through this list each time you add or change anything a buyer, a
+seller or money touches, and above all when you add a new kind of thing to
+sell (tips, free downloads, memberships and the rest). The PR says which
+items apply and links an issue for each one left. "Ready" means each line
+is done or named as not needed.
+
+1. **Plan first.** Write which parent issue under `Levuche/app#183` it is.
+   List the roles rows (who may set it up, put it on sale, see its sales,
+   refund) in `docs/ROLES.md` and the PR. Say which Planned decision
+   (D1 to D12) it relies on.
+2. **Buildbase first (owner).** A new kind of item needs its item type in
+   the Buildbase console. That is the owner's to create; agents never call
+   the console write tools. Check the item type's fields match what the
+   app reads.
+3. **Terms and copy.**
+   - Seller terms: a section on levuche.com for the new kind, and its key
+     in `SELLER_TERMS_SECTIONS`.
+   - Every word on screen comes from `selling-copy.ts`, in creators' words.
+   - No fee % or real price in a public repo: use placeholders.
+4. **Every place it shows.**
+   - `SECTION_ITEM_TYPES`, the section block in `@levuche/ui` (story and
+     test), the sale card and the editor's product picker.
+   - Every `/buy` state: open, not on sale, sold out, not taking orders,
+     busy and price changed. Each must also work with JavaScript off.
+   - The order page, the download or delivery, the receipt and invoice,
+     and the creator's sales list and refund.
+5. **Gates.** Every new way it can't sell is a `sellingGates` code with its
+   line in the gates table above, the contract test and the Start selling
+   step. The three switches (`SELLING`, `ops_flags.selling`, the page's
+   pilot place) stop it, and `/buy` refuses within 60 s.
+6. **AI agents.**
+   - The agent product tools (list, save, pick, prepare) cover the new kind,
+     drafts only.
+   - What agents may never do (above) still holds: no on sale, publish,
+     terms, payments or refunds.
+   - An agent-token test POSTs to each server action.
+7. **Tests, as in `testing` "Tests every change needs".** They cover:
+   - unit tests for money math (`feeSplit` to the cent) and every
+     decision;
+   - an e2e for each `/buy` state and the order page on desktop and phone,
+     with axe;
+   - one with JavaScript off;
+   - one with Buildbase failing (500, 502, 401 retried once, 404);
+   - each switch off;
+   - publishing again keeps every sale the page had;
+   - a refund;
+   - the stand-in's answers checked against Buildbase's contract in
+     `stand-in.test.ts`.
+8. **After deploy.**
+   - Any new setting it needs is reported (yes or no only) by the sites
+     Worker's `/_health`, so a deploy with selling on and that setting
+     missing fails.
+   - Anything a buyer opens gets a read-only check in `e2e/deployed/` that
+     never pays.
+9. **Walk it on dev.** Follow the dev runbook below on app-dev with
+   Buildbase test keys, and write what you saw at each step in the PR.
+10. **Help and docs.** A help guide in app's `docs/help/` and the steps in
+   `levuche-new-section` for any new section. Also update `docs/SITES.md`
+   and `docs/DEPLOY.md` if setup changed.
+11. **Close the loop.** Tick or close the sub-issues it finished, update the
+   parent issue's list, and update this skill in the same PR.
+12. **What stays the creator's.** Prices, Seller terms, payments setup,
+   putting a product on sale, publishing and refunds are done by the
+   creator in Levuche. Test purchases in production are made by the owner.
+
 ## Before you call selling work done
 
 1. Ran every check in the repo's `CLAUDE.md` "Before you push" (app adds
