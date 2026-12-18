@@ -215,6 +215,8 @@ is done or named as not needed.
    - each switch off;
    - publishing again keeps every sale the page had;
    - a refund;
+   - a webhook test for each new selling event: signature, replay, and no
+     buyer data kept;
    - the stand-in's answers checked against Buildbase's contract in
      `stand-in.test.ts`.
 8. **After deploy.**
@@ -233,6 +235,32 @@ is done or named as not needed.
 12. **What stays the creator's.** Prices, Seller terms, payments setup,
     putting a product on sale, publishing and refunds are done by the
     creator in Levuche. Test purchases in production are made by the owner.
+
+## Selling events (app#351)
+
+- Buildbase's selling events come to the one signed webhook
+  `/api/webhooks/buildbase`: `order.paid`, `order.refunded`,
+  `order.disputed` (at open with outcome null, and at close won or lost),
+  `order.fulfilled`, `payout.failed`, `payout.paid` and
+  `seller.status_changed`. They are checked like the billing events and kept
+  once in `selling_events` (app `src/lib/selling-events.ts`,
+  `docs/SELLING.md`). The owner subscribes them in the Buildbase console,
+  development first.
+- Never read `order.buyer` in a webhook: a guest buyer's Buildbase id is
+  their email. Keep ids and one word of state; no amounts, names or Stripe
+  messages.
+- An order or payout finds its page by `seller.subject` (workspace), then
+  `sites.seller_ref`, then `sale_confirmations.item_id`.
+  `seller.status_changed` names only `sellerId`, so it needs `seller_ref`.
+- Home's selling notices ("A buyer disputed an order", "Stripe couldn't pay
+  you out") are money notices: owner and admins only (`seeSales`). The
+  dispute notice clears on its close, the payout notice on a later paid
+  payout.
+- The sites Worker keeps no seller cache, only a 60-second in-isolate item
+  read, so a seller change needs nothing cleared; Buildbase refuses checkout
+  for a paused seller (`SELLER_CANNOT_SELL`).
+- Sales counts are derived from `selling_events` (`sellingCounts`, distinct
+  orders); no counts table yet.
 
 ## Before you call selling work done
 
