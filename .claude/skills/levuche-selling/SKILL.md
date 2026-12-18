@@ -226,13 +226,13 @@ is done or named as not needed.
 9. **Walk it on dev.** Follow the dev runbook below on app-dev with
    Buildbase test keys, and write what you saw at each step in the PR.
 10. **Help and docs.** A help guide in app's `docs/help/` and the steps in
-   `levuche-new-section` for any new section. Also update `docs/SITES.md`
-   and `docs/DEPLOY.md` if setup changed.
+    `levuche-new-section` for any new section. Also update `docs/SITES.md`
+    and `docs/DEPLOY.md` if setup changed.
 11. **Close the loop.** Tick or close the sub-issues it finished, update the
-   parent issue's list, and update this skill in the same PR.
+    parent issue's list, and update this skill in the same PR.
 12. **What stays the creator's.** Prices, Seller terms, payments setup,
-   putting a product on sale, publishing and refunds are done by the
-   creator in Levuche. Test purchases in production are made by the owner.
+    putting a product on sale, publishing and refunds are done by the
+    creator in Levuche. Test purchases in production are made by the owner.
 
 ## Before you call selling work done
 
