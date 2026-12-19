@@ -7,5 +7,6 @@
 - `social/`: share image 1200x630, square 1080, avatar 400, and the share image template (`template/make.py`, examples in dark and light)
 - `fonts/`: Sora (Open Font License)
 - `email/`: the emails Buildbase sends for Levuche, one Markdown file per template
+- `page-directions/`: five tested creator page directions, each with its page data and a phone screenshot (see the `levuche-design-sense` skill)
 
 Built from the approved Levuche design canvas (tokens v1.0, 25 November 2026). Levuche is a product managed by Jagodana LLC.

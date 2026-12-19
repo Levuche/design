@@ -1,0 +1,151 @@
+{
+  "name": "drop-night",
+  "frame": "column",
+  "design": {
+    "scheme": "dark",
+    "colors": {
+      "bg": "#0a0a0c",
+      "surface": "#16161b",
+      "surface2": "#22222a",
+      "border": "#34343f",
+      "text": "#f6f4ff",
+      "text2": "#b9b5cc",
+      "link": "#c6ff3d",
+      "accent": "#c6ff3d",
+      "onAccent": "#0a0a0c",
+      "band": "#c6ff3d",
+      "onBand": "#0a0a0c"
+    },
+    "font": "Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif",
+    "displayFont": "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif",
+    "cards": "outline",
+    "corners": "square",
+    "buttonShape": "square",
+    "hover": "glow",
+    "entrance": "rise",
+    "background": {
+      "type": "layers",
+      "layers": [
+        {
+          "type": "glow",
+          "place": "top",
+          "color": "accent",
+          "strength": 30,
+          "drift": "down",
+          "driftSpeed": "slower"
+        },
+        {
+          "type": "pattern",
+          "pattern": "grain",
+          "color": "text",
+          "opacity": 7
+        }
+      ]
+    },
+    "headingFont": "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif"
+  },
+  "blocks": [
+    {
+      "type": "creator-header",
+      "props": {
+        "name": "Night Ferry",
+        "tagline": "New single “Low Tide” — out Friday at midnight.",
+        "highlight": "Low Tide",
+        "avatar": "https://levuche.com/examples/music-1.jpg",
+        "avatarShape": "square",
+        "nameSize": "xl",
+        "nameWeight": "black",
+        "nameCase": "upper",
+        "layout": "stack",
+        "tone": "plain",
+        "wordRing": "LOW TIDE · OUT FRIDAY",
+        "avatarSize": 136
+      }
+    },
+    {
+      "type": "countdown",
+      "props": {
+        "to": "2027-01-15T00:00:00Z",
+        "title": "Low Tide is out on",
+        "doneLabel": "Out now",
+        "tone": "accent"
+      }
+    },
+    {
+      "type": "text-strip",
+      "props": {
+        "items": [
+          "Low Tide",
+          "Out Friday",
+          "Pre-save now",
+          "Live in Berlin 2 Feb"
+        ],
+        "separator": "✦",
+        "speed": 50,
+        "tone": "band"
+      }
+    },
+    {
+      "type": "featured-link",
+      "props": {
+        "href": "https://example.com/presave",
+        "title": "Pre-save Low Tide",
+        "highlight": "Pre-save",
+        "detail": "Every platform, one tap. It lands in your library at midnight.",
+        "image": "https://levuche.com/examples/music-2.jpg",
+        "imageAlt": "Cover art for Low Tide",
+        "ratio": "square",
+        "effect": "float",
+        "attention": {
+          "effect": "shine",
+          "plays": 2
+        }
+      }
+    },
+    {
+      "type": "spotify-embed",
+      "props": {
+        "url": "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC",
+        "title": "Hear the last single"
+      }
+    },
+    {
+      "type": "membership-card",
+      "props": {
+        "title": "Ferry Club",
+        "price": "$4",
+        "period": "a month",
+        "perks": [
+          "Demos before anyone",
+          "Ticket pre-sale",
+          "A postcard from every tour"
+        ],
+        "href": "https://example.com/club",
+        "buttonLabel": "Get on board",
+        "featured": true,
+        "featuredLabel": "Members first"
+      }
+    },
+    {
+      "type": "social-icons",
+      "props": {
+        "links": [
+          {
+            "href": "https://www.instagram.com/example",
+            "label": "Instagram"
+          },
+          {
+            "href": "https://www.tiktok.com/example",
+            "label": "Tiktok"
+          },
+          {
+            "href": "https://www.youtube.com/example",
+            "label": "Youtube"
+          }
+        ],
+        "iconStyle": "outline",
+        "tone": "plain"
+      }
+    }
+  ]
+}

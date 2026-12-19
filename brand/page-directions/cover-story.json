@@ -1,0 +1,167 @@
+{
+  "name": "cover-story",
+  "frame": "column",
+  "design": {
+    "scheme": "light",
+    "colors": {
+      "bg": "#f4efe6",
+      "surface": "#fbf8f2",
+      "surface2": "#e9e1d3",
+      "border": "#1b1a17",
+      "text": "#1b1a17",
+      "text2": "#4a463e",
+      "link": "#b3261e",
+      "accent": "#b3261e",
+      "onAccent": "#ffffff",
+      "band": "#1b1a17",
+      "onBand": "#f4efe6"
+    },
+    "font": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif",
+    "displayFont": "Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif",
+    "cards": "flat",
+    "corners": "square",
+    "buttonShape": "square",
+    "hover": "tint",
+    "background": {
+      "type": "pattern",
+      "pattern": "grain",
+      "color": "text",
+      "opacity": 6
+    },
+    "headingFont": "Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif"
+  },
+  "blocks": [
+    {
+      "type": "creator-header",
+      "props": {
+        "name": "Marta Ilse",
+        "tagline": "Illustrations for books, posters and the odd wall. Commissions open in spring.",
+        "highlight": "books, posters",
+        "avatar": "https://levuche.com/examples/art-avatar.jpg",
+        "avatarShape": "square",
+        "nameSize": "xl",
+        "nameWeight": "black",
+        "nameCase": "upper",
+        "layout": "stack",
+        "tone": "plain",
+        "align": "start",
+        "avatarSize": 136
+      }
+    },
+    {
+      "type": "text-strip",
+      "props": {
+        "items": [
+          "Book covers",
+          "Editorial",
+          "Posters",
+          "Murals",
+          "Picture books"
+        ],
+        "separator": "/",
+        "speed": 40,
+        "tone": "band"
+      }
+    },
+    {
+      "type": "site-image",
+      "props": {
+        "src": "https://levuche.com/examples/art-1.jpg",
+        "alt": "An illustration of a frame and a brush",
+        "ratio": "portrait",
+        "caption": "Issue 12 — the spring cover",
+        "captionStyle": "bar",
+        "radius": "none",
+        "motion": "rise"
+      }
+    },
+    {
+      "type": "section-heading",
+      "props": {
+        "title": "Selected work",
+        "titleCase": "upper",
+        "titleWeight": "black",
+        "detail": "Five years of covers, from small presses to big ones.",
+        "align": "start"
+      }
+    },
+    {
+      "type": "image-grid",
+      "props": {
+        "images": [
+          {
+            "src": "https://levuche.com/examples/art-2.jpg",
+            "alt": "An illustration of a frame and a brush"
+          },
+          {
+            "src": "https://levuche.com/examples/art-3.jpg",
+            "alt": "An illustration of a frame and a brush"
+          },
+          {
+            "src": "https://levuche.com/examples/art-4.jpg",
+            "alt": "An illustration of a frame and a brush"
+          },
+          {
+            "src": "https://levuche.com/examples/art-1.jpg",
+            "alt": "An illustration of a frame and a brush"
+          }
+        ],
+        "itemLayout": "masonry",
+        "perPhone": 2,
+        "perTablet": 3,
+        "perComputer": 3,
+        "ratio": "auto",
+        "motion": "fade",
+        "itemEntrance": "one-by-one"
+      }
+    },
+    {
+      "type": "quote-block",
+      "props": {
+        "quote": "She draws the feeling of a book before you have read a page of it.",
+        "name": "A cover editor",
+        "detail": "Small press, Lisbon",
+        "tone": "band"
+      }
+    },
+    {
+      "type": "link-list",
+      "props": {
+        "links": [
+          {
+            "label": "Commission a cover",
+            "href": "https://example.com/commission",
+            "detail": "From six weeks"
+          },
+          {
+            "label": "Prints shop",
+            "href": "https://example.com/prints"
+          },
+          {
+            "label": "Studio newsletter",
+            "href": "https://example.com/letter",
+            "detail": "Once a month"
+          }
+        ],
+        "tone": "plain"
+      }
+    },
+    {
+      "type": "social-icons",
+      "props": {
+        "links": [
+          {
+            "href": "https://www.instagram.com/example",
+            "label": "Instagram"
+          },
+          {
+            "href": "https://www.pinterest.com/example",
+            "label": "Pinterest"
+          }
+        ],
+        "iconStyle": "outline",
+        "tone": "plain"
+      }
+    }
+  ]
+}

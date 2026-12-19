@@ -1,0 +1,164 @@
+{
+  "name": "shopfront",
+  "frame": "beside",
+  "design": {
+    "scheme": "light",
+    "colors": {
+      "bg": "#fff6f1",
+      "surface": "#ffffff",
+      "surface2": "#fde4d8",
+      "border": "#f2c4ae",
+      "text": "#2b1610",
+      "text2": "#6a4a3f",
+      "link": "#a2331b",
+      "accent": "#b8401f",
+      "onAccent": "#ffffff",
+      "band": "#2b1610",
+      "onBand": "#fff6f1"
+    },
+    "font": "Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif",
+    "displayFont": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif",
+    "cards": "raised",
+    "corners": "round",
+    "buttonShape": "pill",
+    "hover": "lift",
+    "background": {
+      "type": "gradient",
+      "stops": ["bg", "surface2"],
+      "angle": 160
+    },
+    "headingFont": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif"
+  },
+  "blocks": [
+    {
+      "type": "creator-header",
+      "props": {
+        "name": "Studio Rosa",
+        "tagline": "Cuts, colour and quiet chairs on Market Street. Walk-ins before noon.",
+        "highlight": "quiet chairs",
+        "avatar": "https://levuche.com/examples/beauty-avatar.jpg",
+        "avatarShape": "rounded",
+        "nameSize": "xl",
+        "nameWeight": "bold",
+        "layout": "stack",
+        "presence": {
+          "source": "hours",
+          "state": "open",
+          "label": "Open now",
+          "hours": [
+            {
+              "from": "09:00",
+              "to": "18:00",
+              "days": ["tue", "wed", "thu", "fri", "sat"]
+            }
+          ],
+          "offState": "closed",
+          "offLabel": "Closed now",
+          "style": "pill"
+        },
+        "avatarSize": 136
+      }
+    },
+    {
+      "type": "image-grid",
+      "props": {
+        "images": [
+          {
+            "src": "https://levuche.com/examples/beauty-1.jpg",
+            "alt": "A salon illustration"
+          },
+          {
+            "src": "https://levuche.com/examples/beauty-2.jpg",
+            "alt": "A salon illustration"
+          },
+          {
+            "src": "https://levuche.com/examples/beauty-3.jpg",
+            "alt": "A salon illustration"
+          },
+          {
+            "src": "https://levuche.com/examples/beauty-4.jpg",
+            "alt": "A salon illustration"
+          }
+        ],
+        "itemLayout": "carousel",
+        "perPhone": 1,
+        "perTablet": 2,
+        "perComputer": 2,
+        "peek": true,
+        "ratio": "portrait"
+      }
+    },
+    {
+      "type": "booking-card",
+      "props": {
+        "title": "Cut and finish",
+        "highlight": "Cut",
+        "detail": "Wash, cut and a finish that lasts the week.",
+        "duration": "45 min",
+        "price": "$48",
+        "href": "https://example.com/book-cut",
+        "buttonLabel": "Book a chair",
+        "buttonArrow": true,
+        "tone": "accent"
+      }
+    },
+    {
+      "type": "booking-card",
+      "props": {
+        "title": "Colour refresh",
+        "detail": "Roots, gloss and a toner.",
+        "duration": "90 min",
+        "price": "$95",
+        "href": "https://example.com/book-colour",
+        "buttonLabel": "Book",
+        "buttonVariant": "outline"
+      }
+    },
+    {
+      "type": "map-card",
+      "props": {
+        "place": "Studio Rosa",
+        "address": "12 Market Street\nLisbon",
+        "lat": 38.7139,
+        "lng": -9.1394,
+        "hours": [
+          {
+            "days": "Tue to Sat",
+            "time": "9 am to 6 pm"
+          },
+          {
+            "days": "Sun and Mon",
+            "time": "Closed"
+          }
+        ],
+        "directionsHref": "https://maps.example.com/rosa"
+      }
+    },
+    {
+      "type": "faq-list",
+      "props": {
+        "items": [
+          {
+            "question": "Do you take walk-ins?",
+            "answer": "Yes, before noon, when a chair is free.",
+            "open": true
+          },
+          {
+            "question": "Can I cancel?",
+            "answer": "Up to a day before, free."
+          }
+        ],
+        "exclusive": true
+      }
+    },
+    {
+      "type": "message-card",
+      "props": {
+        "channel": "whatsapp",
+        "to": "+15551234567",
+        "name": "Studio Rosa",
+        "title": "Ask before you book"
+      }
+    }
+  ]
+}
