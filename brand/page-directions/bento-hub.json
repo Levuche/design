@@ -1,0 +1,257 @@
+{
+  "name": "bento-hub",
+  "frame": "beside",
+  "design": {
+    "scheme": "dark",
+    "colors": {
+      "bg": "#0b1020",
+      "surface": "#141b31",
+      "surface2": "#1d2643",
+      "border": "#2c3760",
+      "text": "#eef1ff",
+      "text2": "#aab3d9",
+      "link": "#8fb4ff",
+      "accent": "#ffb547",
+      "onAccent": "#1a1203",
+      "band": "#ffb547",
+      "onBand": "#1a1203"
+    },
+    "font": "Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif",
+    "displayFont": "'Arial Black', 'Helvetica Neue', Impact, sans-serif",
+    "cards": "glass",
+    "corners": "round",
+    "buttonShape": "rounded",
+    "hover": "lift",
+    "rows": "even",
+    "background": {
+      "type": "layers",
+      "layers": [
+        {
+          "type": "glow",
+          "place": "top-start",
+          "color": "accent",
+          "strength": 40,
+          "drift": "end",
+          "driftSpeed": "slowest"
+        },
+        {
+          "type": "glow",
+          "place": "bottom-end",
+          "color": "link",
+          "strength": 35
+        },
+        {
+          "type": "pattern",
+          "pattern": "dots",
+          "color": "text2",
+          "opacity": 8
+        }
+      ]
+    },
+    "headingFont": "'Arial Black', 'Helvetica Neue', Impact, sans-serif"
+  },
+  "blocks": [
+    {
+      "type": "creator-header",
+      "props": {
+        "name": "Two Bags Only",
+        "tagline": "Slow trains, cheap rooms and the long way round.",
+        "highlight": "the long way round",
+        "avatar": "https://levuche.com/examples/travel-avatar.jpg",
+        "avatarRing": true,
+        "nameSize": "xl",
+        "nameWeight": "black",
+        "layout": "stack",
+        "tone": "surface",
+        "avatarSize": 136
+      }
+    },
+    {
+      "type": "logo-tile",
+      "props": {
+        "href": "https://example.com/route-map",
+        "title": "This year’s route",
+        "shape": "tall",
+        "look": "preview",
+        "image": "https://levuche.com/examples/travel-1.jpg",
+        "imageAlt": "A travel illustration",
+        "tileStyle": "plain"
+      }
+    },
+    {
+      "type": "logo-tile",
+      "props": {
+        "href": "https://example.com/packing",
+        "title": "The 7 kg packing list",
+        "shape": "square",
+        "look": "text",
+        "tileStyle": "filled"
+      }
+    },
+    {
+      "type": "social-card",
+      "props": {
+        "platform": "youtube",
+        "handle": "example",
+        "tile": "2x1"
+      }
+    },
+    {
+      "type": "logo-tile",
+      "props": {
+        "href": "https://example.com/rail-guide",
+        "title": "Rail pass guide",
+        "shape": "square",
+        "look": "preview",
+        "image": "https://levuche.com/examples/travel-2.jpg",
+        "imageAlt": "A travel illustration",
+        "tileStyle": "outline"
+      }
+    },
+    {
+      "type": "now-playing",
+      "props": {
+        "kind": "reading",
+        "title": "Notes from the night train",
+        "by": "A slow-travel diary",
+        "href": "https://example.com/reading"
+      }
+    },
+    {
+      "type": "logo-tile",
+      "props": {
+        "href": "https://example.com/budget",
+        "title": "What a month costs",
+        "shape": "square",
+        "look": "text",
+        "tileStyle": "filled"
+      }
+    },
+    {
+      "type": "social-card",
+      "props": {
+        "platform": "instagram",
+        "handle": "example",
+        "tile": "2x1"
+      }
+    }
+  ],
+  "layouts": {
+    "desktop": [
+      {
+        "i": "b0",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      },
+      {
+        "i": "b1",
+        "x": 4,
+        "y": 0,
+        "w": 3,
+        "h": 6
+      },
+      {
+        "i": "b2",
+        "x": 7,
+        "y": 0,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "i": "b3",
+        "x": 7,
+        "y": 3,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "i": "b4",
+        "x": 0,
+        "y": 6,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "i": "b5",
+        "x": 3,
+        "y": 6,
+        "w": 4,
+        "h": 3
+      },
+      {
+        "i": "b6",
+        "x": 7,
+        "y": 6,
+        "w": 3,
+        "h": 3
+      },
+      {
+        "i": "b7",
+        "x": 0,
+        "y": 9,
+        "w": 10,
+        "h": 2
+      }
+    ],
+    "phone": [
+      {
+        "i": "b0",
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 4
+      },
+      {
+        "i": "b1",
+        "x": 0,
+        "y": 4,
+        "w": 5,
+        "h": 6
+      },
+      {
+        "i": "b2",
+        "x": 5,
+        "y": 4,
+        "w": 5,
+        "h": 3
+      },
+      {
+        "i": "b4",
+        "x": 5,
+        "y": 7,
+        "w": 5,
+        "h": 3
+      },
+      {
+        "i": "b3",
+        "x": 0,
+        "y": 10,
+        "w": 10,
+        "h": 2
+      },
+      {
+        "i": "b5",
+        "x": 0,
+        "y": 12,
+        "w": 10,
+        "h": 3
+      },
+      {
+        "i": "b6",
+        "x": 0,
+        "y": 15,
+        "w": 10,
+        "h": 2
+      },
+      {
+        "i": "b7",
+        "x": 0,
+        "y": 18,
+        "w": 10,
+        "h": 2
+      }
+    ]
+  }
+}

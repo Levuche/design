@@ -1,0 +1,123 @@
+{
+  "name": "build-log",
+  "frame": "column",
+  "design": {
+    "look": "terminal",
+    "scheme": "dark",
+    "font": "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace",
+    "displayFont": "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace",
+    "headingFont": "ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace"
+  },
+  "blocks": [
+    {
+      "type": "creator-header",
+      "props": {
+        "name": "ada.example",
+        "tagline": "I build small, fast tools for people who hate waiting. Shipping a typeface tool this month.",
+        "highlight": "small, fast tools",
+        "nameSize": "lg",
+        "nameWeight": "bold",
+        "layout": "row",
+        "tone": "plain",
+        "badge": "open to work"
+      }
+    },
+    {
+      "type": "stats-row",
+      "props": {
+        "title": "This year",
+        "stats": [
+          {
+            "value": 41,
+            "label": "releases"
+          },
+          {
+            "value": 12,
+            "suffix": "k",
+            "label": "downloads"
+          },
+          {
+            "value": 3,
+            "label": "talks"
+          },
+          {
+            "value": 9,
+            "label": "years shipping"
+          }
+        ],
+        "columns": 2,
+        "animate": true
+      }
+    },
+    {
+      "type": "link-card",
+      "props": {
+        "href": "https://github.com/ada-example",
+        "title": "Code on GitHub",
+        "detail": "41 small tools, all open source"
+      }
+    },
+    {
+      "type": "tech-stack",
+      "props": {
+        "title": "What I reach for",
+        "items": [
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "Rust"
+          },
+          {
+            "name": "SQLite"
+          },
+          {
+            "name": "Cloudflare Workers"
+          }
+        ],
+        "itemLayout": "wrap"
+      }
+    },
+    {
+      "type": "text-block",
+      "props": {
+        "text": "**Now:** a tool that subsets fonts in the browser, so a page loads 30 KB instead of 300.\n\n**Next:** a talk on shipping without a build step.",
+        "tone": "inset"
+      }
+    },
+    {
+      "type": "link-list",
+      "props": {
+        "links": [
+          {
+            "label": "Hire me for a sprint",
+            "href": "https://example.com/hire",
+            "detail": "Two weeks, fixed price"
+          },
+          {
+            "label": "Read the build log",
+            "href": "https://example.com/log"
+          }
+        ],
+        "tone": "plain"
+      }
+    },
+    {
+      "type": "social-icons",
+      "props": {
+        "links": [
+          {
+            "href": "https://www.github.com/example",
+            "label": "Github"
+          },
+          {
+            "href": "https://www.youtube.com/example",
+            "label": "Youtube"
+          }
+        ],
+        "iconStyle": "outline",
+        "tone": "plain"
+      }
+    }
+  ]
+}
