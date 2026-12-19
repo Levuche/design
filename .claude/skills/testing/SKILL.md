@@ -62,13 +62,21 @@ plugin.
   loads it through `src/test/load-ui.ts` with `ui-hooks.mjs`, which compile
   ui with the TypeScript already installed. No extra test dependency
   (added in app PR #87, paste a link).
-- D1 tests apply all migrations to a throwaway local database
-  (`wrangler d1 migrations apply DB --local --persist-to <tmp>`, then
-  `getPlatformProxy`).
+- D1 tests copy a throwaway local database that already has every
+  migration: `migratedD1(dir)` from `src/test/d1.ts`, then
+  `getPlatformProxy`. `npm test` applies the migrations once into a
+  template named by a hash of `migrations/` (app PR #1232). Never run
+  `wrangler d1 migrations apply` in a test file: 48 files each doing it
+  made `npm test` take 9 to 14 minutes in CI.
 - Playwright projects: `desktop` (Desktop Chrome), `phone` (Pixel 7) run
   every spec; `tablet` (iPad gen 7 upright, 810 px, `isMobile`, in
   Chromium through `defaultBrowserType`) runs only `sites`, `editor` and
-  `publish` (`testMatch`) to stay inside CI's 20 minutes (#25). 810 px is
+  `publish` (`testMatch`) to keep CI short (#25). CI runs the whole suite in
+  six parts side by side (`--shard=n/6`, app PR #1232), split by test count
+  in project order, so the last part gets the tablet, the buying tests in
+  Firefox and WebKit and the deployed checks, and only it installs Firefox
+  and WebKit. A new project that needs Firefox or WebKit goes after
+  `tablet` in `playwright.config.ts`, or the CI parts need changing. 810 px is
   below `lg`, so the editor shows its bottom bar as on a phone; code that
   branches on `isMobile` treats a tablet as a phone.
 - e2e: **`npm run e2e:build`** (not `build`; CONTRIBUTING is wrong) loads

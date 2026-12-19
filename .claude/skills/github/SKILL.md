@@ -82,6 +82,20 @@ CI a second time beside its pull request).
 - A release PR (`dev` into `main`) is tested as a pull request, then again on
   `main` after the merge, before production deploys.
 - Dependabot PRs are tested by their pull request only.
+- In the app (since app PR #1232), a push to `dev` or `main` whose git tree
+  is exactly what its pull request's CI run passed on (the base didn't move
+  before the merge) isn't tested again: its first job, **Already tested**,
+  finds the artifact `ci-passed-<tree>` that the pull request run left
+  ("Remember the tested code", same-repo pull requests only), the other
+  jobs are skipped, the run passes in about a minute and the deploy starts
+  at once. Any other merged commit runs the whole suite.
+- App CI runs side by side (app PR #1232): Lint and types, Unit and
+  database tests and Build, gated by a job still named **Check and build**;
+  six end-to-end parts (`End-to-end tests (part n of 6)`, Playwright
+  `--shard`), gated by a job still named **End-to-end tests**, which also
+  merges the parts' blob reports into `e2e-report` when a test failed and
+  the parts' pictures into `help-pictures`. Keep the gate names when
+  changing jobs: the rulesets require them.
 - Required checks are matched by job name, so renaming a job (Branch rules,
   Check and build, Check and test, End-to-end tests, Storybook tests) breaks
   the ruleset until it is updated.
