@@ -19,20 +19,23 @@ The team settled these; the owner confirms them in that issue's "Owner
 decisions needed". Until then, build to them and do not reopen them
 yourself. When the owner changes one, change it here in the same PR.
 
-| #   | Rule                                                                                                                                                                          |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | **Storefront.** The creator is the seller of record: refunds, disputes, Stripe's fee and tax are theirs. Every buyer screen says "Sold by [creator]".                         |
-| D2  | One Buildbase fee rule, read at runtime. No percentage or price is ever written in code or copy. Fee numbers are the owner's and live only in Buildbase.                      |
-| D3  | The seller is the page's workspace. The person who agreed and did Stripe's form is the **account holder**; they can't be removed or demoted while selling is on.              |
-| D4  | One Seller-terms clickwrap per page per version (Levuche Terms and "18 or over" folded in). One recorded **Put on sale** press per selling section.                           |
-| D5  | Fees: kit `feeSplit` shown by ui `<SaleSplit>` (Buyer pays / Levuche fee / Stripe's card fee, about / You get about).                                                         |
-| D6  | Section packs (`growth`, `media`, `feeds`, `developer`): try in the draft, buy before live, per page. Selling sections are always `core` and free.                            |
-| D7  | A buyer's press is a plain link to `/buy/<blockId>` on the sites Worker. Creator pages never get script.                                                                      |
-| D8  | See what buyers see: section, `/buy`, grey Stripe frame, order page.                                                                                                          |
-| D9  | `sellingGates` is the one list of publish checks (Publish sheet, `publishSite`, agent `publish_site`).                                                                        |
-| D10 | Agents draft; creators commit (see below).                                                                                                                                    |
-| D11 | `sellingOpen(site)` = `SELLING` env AND `ops_flags.selling` AND `sites.selling_allowed`. Pages outside the pilot list show no selling sections. No Buildbase manual approval. |
-| D12 | Done = the dev runbook passed, not just CI.                                                                                                                                   |
+| #   | Rule                                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | **Storefront.** The creator is the seller of record: refunds, disputes, Stripe's fee and tax are theirs. Every buyer screen says "Sold by [creator]".                                                                                                                                                                                                                                       |
+| D2  | One Buildbase fee rule, read at runtime. No percentage or price is ever written in code or copy. Fee numbers are the owner's and live only in Buildbase.                                                                                                                                                                                                                                    |
+| D3  | The seller is the page's workspace. The person who agreed and did Stripe's form is the **account holder**; they can't be removed or demoted while selling is on.                                                                                                                                                                                                                            |
+| D4  | One Seller-terms clickwrap per page per version (Levuche Terms and "18 or over" folded in). One recorded **Put on sale** press per selling section.                                                                                                                                                                                                                                         |
+| D5  | Fees: kit `feeSplit` shown by ui `<SaleSplit>` (Buyer pays / Levuche fee / Stripe's card fee, about / You get about).                                                                                                                                                                                                                                                                       |
+| D6  | Section packs (`growth`, `media`, `feeds`, `developer`): try in the draft, buy before live, per page. Selling sections are always `core` and free.                                                                                                                                                                                                                                          |
+| D7  | A buyer's press is a plain link to `/buy/<blockId>` on the sites Worker. Creator pages never get script.                                                                                                                                                                                                                                                                                    |
+| D8  | See what buyers see: section, `/buy`, grey Stripe frame, order page.                                                                                                                                                                                                                                                                                                                        |
+| D9  | `sellingGates` is the one list of publish checks (Publish sheet, `publishSite`, agent `publish_site`).                                                                                                                                                                                                                                                                                      |
+| D10 | Agents draft; creators commit (see below).                                                                                                                                                                                                                                                                                                                                                  |
+| D11 | `sellingOpen(site)` = `SELLING` env AND `ops_flags.selling` AND `sites.selling_allowed`. Pages outside the pilot list show no selling sections. No Buildbase manual approval.                                                                                                                                                                                                               |
+| D12 | Done = the dev runbook passed, not just CI.                                                                                                                                                                                                                                                                                                                                                 |
+| D13 | **Tips** (app#342, owner, Dec 18). A fan may leave a private message (at most 300 characters) with a tip, kept by Levuche by order id with no name or email, shown only to owners and admins beside paid orders, hidden on refund, deleted with the page, never on the live page or to agents. Tips use the same fee rule as downloads.                                                     |
+| D14 | **Pay what you want minimum** (app#342 2.c). Stays above 0 until a dev check shows a Buildbase checkout at amount 0 completes as a free claim; free is the separate `free` price.                                                                                                                                                                                                           |
+| D15 | **Free downloads** (app#343, owner, Dec 20). After a claim the visitor sees "Check your email" and gets the file only by the receipt link (`FREE_CLAIM_DELIVERY = 'email'`). A free claim needs a seller who finished Stripe setup, as Buildbase requires; a Levuche-only free download waits for the inbox (app#29). Asking Buildbase to raise its guest limit for Levuche is the owner's. |
 
 ## Rules that must never break
 
@@ -109,6 +112,8 @@ yourself. When the owner changes one, change it here in the same PR.
 | `seller-contact-missing` | No contact email buyers can write to on a selling page                                                                                                                                     |
 | `sell-kind`              | A `sell` ref that isn't `ItemSell` of this seller                                                                                                                                          |
 | `pack-missing`           | A section from a pack the page doesn't own                                                                                                                                                 |
+| `tip-amounts`            | A Tip jar's preset amounts don't all fit its pay what you want price's least and most (app#361)                                                                                            |
+| `free-countries`         | A Free download's free item is limited to some countries, which Buildbase refuses to claim (app#365)                                                                                       |
 
 Adding a gate needs three things in the same PR: the code in `sellingGates`,
 its Needs a fix words in `selling-copy.ts`, and a row in the contract test
@@ -261,6 +266,30 @@ is done or named as not needed.
   for a paused seller (`SELLER_CANNOT_SELL`).
 - Sales counts are derived from `selling_events` (`sellingCounts`, distinct
   orders); no counts table yet.
+
+## Tips and free downloads (app#361, app#365)
+
+- A Tip jar sells only an item of type `tip` with a pay what you want
+  price. Its preset amounts must fit the price's least and most (gate
+  `tip-amounts`).
+- A Free download sells only a `free` price; paid sections never take one
+  (`SECTION_PRICE_MODES`). A free press is stored in `sale_confirmations`
+  as `fixed` with amount 0, and `modeOf` reads it back as free. No paid
+  price can be 0.
+- On `/buy`, `?amount=` only fills the box. A press reads the cached item
+  for its checks, and reads Buildbase afresh only after the form and the
+  rate limits pass, so empty presses cost no Buildbase read.
+- A claim checks, in order: Origin, the hidden field (filled means "done",
+  nothing counted or sent), the per-address limit, the per-email limit
+  (`CLAIM_LIMITER`, keyed by page, section and the email's sha256, never
+  the email), the fresh read, then Buildbase's guest checkout with no
+  amount. If Buildbase answers a claim with a payment page, the visitor
+  sees "not on sale" and is never sent to pay.
+- `tip_messages` is the one piece of buyer text Levuche keeps. A buyer's
+  erasure request is a manual delete by order id until Buildbase says which
+  orders a guest erasure removed.
+- The second-claim refusal code is mapped from a guess
+  (`CLAIMED_AGAIN_PROBLEMS`) until the dev check in app#366.
 
 ## Before you call selling work done
 
