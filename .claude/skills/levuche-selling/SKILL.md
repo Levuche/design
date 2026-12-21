@@ -294,8 +294,16 @@ is done or named as not needed.
 - `tip_messages` is the one piece of buyer text Levuche keeps. A buyer's
   erasure request is a manual delete by order id until Buildbase says which
   orders a guest erasure removed.
+- A free download carries a per-buyer limit of 1 on its variant
+  (`stock.perBuyerLimit: 1`). Buildbase's item form leaves it empty, so
+  the app sets it on both paths: the agent's product body and a save in
+  Selling > Products (app#1279). Without it, one email claimed the same
+  free download twice on dev (Dec 21). Free downloads made before the fix
+  get the limit on their next save.
 - The second-claim refusal code is mapped from a guess
-  (`CLAIMED_AGAIN_PROBLEMS`) until the dev check in app#366.
+  (`CLAIMED_AGAIN_PROBLEMS`) until the dev check in app#366: on a claim, a
+  limit-style code or an unexplained 409 reads as "already claimed", and
+  a claim never goes to a payment page.
 
 ## Before you call selling work done
 
