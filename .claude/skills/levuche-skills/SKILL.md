@@ -59,20 +59,31 @@ right one from the index below.
 
 ### Reading them
 
-Skills load through `CLAUDE.md`, not on their own: a session that starts
-above the repos (cloud sessions with several repos start in their parent
-folder) gets each `CLAUDE.md` but none of the skills in its Skill tool
-(seen 2026-11-29), and a session in one repo never sees design's. So read
-the files: this one, `levuche-map`, then the ones the tables below name for
-the job. Sessions that did this found what they needed in 5 to 200 seconds.
+In `app`, `ui`, `website` and `kit`, `.claude/shared-skills.mjs` copies
+every shared skill into that repo's `.claude/skills/` (git-ignored) as a
+SessionStart hook, so a session started in the repo lists them in its
+Skill tool beside the repo's own (design#100). Before that, a session in
+one repo never saw design's (seen 2026-11-29), and work skipped the design
+rules. The script reads `../design` when it is beside the repo (pulled
+first only when it's on `main` with nothing changed) or keeps a shallow
+clone in `.claude/.design-cache`; `npm run skills` runs it by hand. The
+same script is in all four repos: keep them alike.
 
-- **Design cloned beside the repo** (cloud sessions with all five, or your
-  own folder of clones): `../design/.claude/skills/<name>/SKILL.md`. Run
-  `git -C ../design pull` first if it may be old.
-- **Design not cloned**: clone it beside the repo
-  (`git clone https://github.com/Levuche/design ../design`; it is public),
-  or read one file from GitHub:
+A session that starts above the repos (cloud sessions with several repos
+start in their parent folder) runs no repo's hook and gets each
+`CLAUDE.md` but none of the skills in its Skill tool. There, read the
+files: this one, `levuche-map`, then the ones the tables below name for
+the job. Sessions that did this found what they needed in 5 to 200
+seconds.
+
+- **Design cloned beside the repo**: `../design/.claude/skills/<name>/SKILL.md`,
+  or run `npm run skills` in the repo and read its `.claude/skills/`.
+- **Design not cloned**: `npm run skills` in the repo, or read one file
+  from GitHub:
   `gh api repos/Levuche/design/contents/.claude/skills/<name>/SKILL.md -H "Accept: application/vnd.github.raw"`.
+
+The copies are replaced on every run. Never edit one: change the skill
+here.
 
 ### Changing a shared skill
 
