@@ -29,6 +29,10 @@ number in it must also be in the post.
                                              (checklists, what a page needs)
   versus     two cards: "left": {"name": "...", "points": ["..."], "good": false},
              "right": {...}, optional "badge": "or"   (one thing or another)
+             Each card may set "mark": "check", "cross" or "dot". A cross
+             says a point is a downside, so use it only for one the post
+             itself calls a downside; another product's plain facts (its
+             price, "free", what it includes) take "dot".
   grid       many small squares against one: "count": 36, "columns": 6,
              "caption": "36 monthly payments", "badge": "$9", "badge_line": "once"
                                              (subscriptions against paying once)
@@ -263,7 +267,11 @@ def art_versus(img, a, t):
             ny += 30
         y = ny + 22
         for p in c.get("points", [])[:4]:
-            (check if good else cross)(d, bx0 + 36, y + 13, 13, (36, 160, 110) if good else (200, 90, 90))
+            mark = c.get("mark", "check" if good else "cross")
+            if mark == "dot":  # a plain fact, neither a plus nor a minus
+                d.ellipse(s(bx0 + 30, y + 7, bx0 + 42, y + 19), fill=t["second"] if not good else (120, 122, 170))
+            else:
+                (check if mark == "check" else cross)(d, bx0 + 36, y + 13, 13, (36, 160, 110) if mark == "check" else (200, 90, 90))
             pl = wrap(d, p, font(400, 18), cw - 80)[:2]
             for l in pl:
                 d.text(s(bx0 + 58, y + 1), l, font=font(400, 18), fill=ink)
@@ -281,7 +289,10 @@ def art_grid(img, a, t):
     n = int(a.get("count", 36))
     cols = int(a.get("columns", 6))
     rows = -(-n // cols)
-    cell, gap = 40, 12
+    gap = 12
+    badge_room = 110 if a.get("badge") else 0
+    # shrink the squares so a wide grid and its badge stay inside the box
+    cell = min(40, (x1 - x0 - 20 - badge_room - (cols - 1) * gap) / cols)
     gw = cols * cell + (cols - 1) * gap
     gx0 = x0 + 10
     gy0 = y0 + (y1 - y0 - (rows * (cell + gap))) / 2 - 10

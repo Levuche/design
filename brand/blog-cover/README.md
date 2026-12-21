@@ -19,6 +19,10 @@ remake them). It needs Pillow and uses `brand/fonts` and `brand/logo/png`.
 - **Theme**: six (navy, forest, slate, plum, cream, mist). Leave it out and
   the script picks one from the slug, so neighbouring posts differ.
 - **Every word and number** in the picture must also be in the post.
+- **Fair to the other side**: in `versus`, a red cross means "downside".
+  Use it only for a point the post itself calls a downside; another
+  product's plain facts (its price, "free", what it includes) take
+  `"mark": "dot"`. A grid wider than six columns shrinks its squares to fit.
 - **Look at it** before uploading: title fits, nothing cut off or
   overlapping, the picture plainly matches the topic.
 - **The marker**: `cover.py` writes a `levuche-cover` text field (kind and
