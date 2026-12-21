@@ -82,9 +82,11 @@ plugin.
 - e2e: **`npm run e2e:build`** (not `build`; CONTRIBUTING is wrong) loads
   `e2e/e2e.env` (made-up values) so sign-in goes to the stand-in Buildbase
   `e2e/mock-buildbase.mjs` (:3101); app on :3100.
-- Sign in by setting the cookie: `signInAs(page, 'e2e-<uuid>')` (each spec
-  defines its own copy; there is no shared helper file); any
-  `e2e-` session is a new creator with no sites; `e2e-staff` is staff.
+- Sign in by setting the cookie: `signInAs(page, 'e2e-<uuid>')` (the
+  shared one is in `e2e/live-page.ts`; some older specs still keep their
+  own copy); any `e2e-` session is a new creator with no sites;
+  `e2e-staff` is staff. It clears cookies, not `localStorage`: see the
+  sign-in return lesson below.
   Helpers on the mock: `POST /e2e/members`, `POST /e2e/paid`.
 - Against a preview: `E2E_BASE_URL=<preview> npm run e2e`; mock-only specs
   start with `test.skip(Boolean(process.env.E2E_BASE_URL), …)`.
@@ -266,6 +268,19 @@ same pull request. "Tests later" is not done.
   one that has just turned on is mid-fade. The app's sign-in button is off
   ("Signing in…") until Buildbase's session check answers, which on a
   preview comes over the network: wait for `toBeEnabled()` first (app#46).
+- A test that starts `signIn(...)` and then signs in another way (cookie
+  via `signInAs`) must clear the SDK's saved sign-in return. `signIn(path)`
+  keeps `path` in `localStorage` (key starting `saas-auth-intent`, 10
+  minutes); coming back from the hosted page uses it up, but if the test
+  skips that, the SDK goes to `path` as soon as it sees the new session,
+  a second time, mid-test. The guest move test landed on
+  `/?moved=missing` that way, only on slower runs (app#1218). Read and
+  clear it from a same-origin page with no SDK (`/robots.txt`), as
+  `e2e/guest.spec.ts` does.
+- To hold the browser at the stand-in's hosted page, answer it with
+  `route.fulfill` and `waitForURL` it, not `route.abort()`: an aborted
+  navigation turns into Chrome's error page a moment later and cuts off
+  the test's next `page.goto` (app#1218).
 - A check that passes "on the second try" is a bug, not a flake: CI retries
   twice and prints `(retry #1)`, so grep the job log for `retry #` to find
   the ones that retries hid.
