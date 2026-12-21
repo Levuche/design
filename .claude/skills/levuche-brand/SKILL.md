@@ -153,6 +153,12 @@ or key in a board, seed file, test or screenshot; the repos are public.
   image board and `brand/social/template/make.py`, which makes one from a
   title. Dark (navy) is the default; light puts the label on an amber pill,
   never amber text on white. Change the two scripts' layout together.
+- Blog post covers are not share images: each one shows the post's topic
+  (a page with prices, a DM thread, a checklist, two options, bills, fees,
+  steps, a checkout lock), made with `brand/blog-cover/cover.py` from the
+  post's own words and numbers, and checked with `cover_check.py`. Never the
+  plain title-only template, a stock photo or an AI picture for a post cover
+  (owner, 21 Dec 2026: related to the topic, beautiful, not AI-looking).
 - Canonicals point at `https://levuche.com/...`; creator pages at their own
   `levuche.page` address. Nothing points at dev, previews or Buildbase.
 - Public addresses are `@levuche.com` role addresses; never a person's.
