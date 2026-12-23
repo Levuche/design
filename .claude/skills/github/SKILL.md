@@ -17,13 +17,13 @@ The release flow itself is in `levuche-release`; this skill is the tool.
 All five are **public** under the `Levuche` org: anything in a commit, PR,
 issue or comment is public. No secrets, ids, personal data or customer data.
 
-| Repo      | Default | Flow                               | Workflows                               |
-| --------- | ------- | ---------------------------------- | --------------------------------------- |
-| `app`     | `dev`   | work branch → dev → main           | ci, deploy, preview, dependency-review  |
-| `website` | `dev`   | work branch → dev → main           | ci, deploy, preview, dependency-review  |
-| `ui`      | `dev`   | work branch → dev → main, then tag | ci, storybook, dependency-review        |
-| `kit`     | `dev`   | work branch → dev → main, then tag | ci, release (on tag), dependency-review |
-| `design`  | `main`  | work branch → main (no CI)         | none                                    |
+| Repo      | Default | Flow                               | Workflows                                              |
+| --------- | ------- | ---------------------------------- | ------------------------------------------------------ |
+| `app`     | `dev`   | work branch → dev → main           | ci, deploy, preview, stop-old-runs, dependency-review  |
+| `website` | `dev`   | work branch → dev → main           | ci, deploy, preview, stop-old-runs, dependency-review  |
+| `ui`      | `dev`   | work branch → dev → main, then tag | ci, storybook, stop-old-runs, dependency-review        |
+| `kit`     | `dev`   | work branch → dev → main, then tag | ci, release (on tag), stop-old-runs, dependency-review |
+| `design`  | `main`  | work branch → main (no CI)         | none                                                   |
 
 ## Branch names (the Branch rules check)
 
@@ -68,17 +68,35 @@ CI a second time beside its pull request).
 - A pull request into `dev` or `main` runs the whole `ci.yml`, end-to-end
   tests included. This run gives the required checks. A new push to the pull
   request cancels its older run.
-- A push runs `ci.yml` only on `dev` and `main`, so each merged commit runs
-  the whole suite once more. These runs are never cancelled: each commit has
-  its own concurrency group. In the app, a push to a `docs/` branch also runs
-  the end-to-end tests (not Check and build) to make the guide pictures.
+- A merge into `dev` or `main` runs the whole suite once more, on the merged
+  code. One run per branch: a newer merge cancels the older one's tests
+  (concurrency group `ci-<ref>`), since the newest commit holds everything
+  before it. So a cancelled run on `dev` is normal after merges close
+  together, and a failure there can come from any of them. In the app, a push
+  to a `docs/` branch also runs the end-to-end tests (not Check and build) to
+  make the guide pictures.
 - A push to any other branch runs nothing until it has a pull request. To
   test a branch without one, use Actions > CI > Run workflow.
-- Deploys wait for CI: `deploy.yml` (app, website) and the Storybook deploy
-  (ui) start with a **Wait for CI** job that waits for the push run of
-  `ci.yml` on the same commit and stops the deploy if it failed or was
-  cancelled. Nothing broken reaches dev or production. After a failed CI run
-  that passes on rerun, rerun the deploy's failed jobs.
+- Deploys need CI: on a push, `deploy.yml` (app, website) and `storybook.yml`
+  (ui, dev only) call `ci.yml` as their first job, **CI**, and deploy when it
+  passes. So a merge shows as one run, **Deploy to Cloudflare** (or
+  Storybook), with the tests inside it as "CI / End-to-end tests" and so on;
+  `ci.yml` has no run of its own for that push. Look there, not under CI, for
+  whether `dev` is green. After a failure, "Re-run failed jobs" on that run
+  tests again, then deploys. Before December 2026 a **Wait for CI** job held
+  a machine for up to 70 minutes per merge and dev stopped updating.
+- A deploy that has begun is never cancelled (it may be applying
+  migrations). The next one waits, and only the newest waits. Never put a
+  deploy job in a group with `cancel-in-progress: true`, and never move the
+  deploy to `workflow_run`: that runs as `dev`, and the `production`
+  environment only takes `main`.
+- `stop-old-runs.yml` (app, website, ui, kit, the same file in each)
+  cancels a branch's waiting and running runs when the branch is deleted, and
+  a pull request's when it is merged or closed. GitHub reads it from the
+  default branch, `dev`. A run started by hand that has begun is left to
+  finish, unless it is CI.
+- When any job further up was skipped, a plain `needs` skips the job too.
+  Give it `if: !cancelled() && needs.<job>.result == 'success'`.
 - A release PR (`dev` into `main`) is tested as a pull request, then again on
   `main` after the merge, before production deploys.
 - Dependabot PRs are tested by their pull request only.
