@@ -95,6 +95,8 @@ CI a second time beside its pull request).
   a pull request's when it is merged or closed. GitHub reads it from the
   default branch, `dev`. A run started by hand that has begun is left to
   finish, unless it is CI.
+- Never use `pull_request_target`: GitHub blocks it in public repositories
+  since December 2026, and the run ends as "startup failure" with no log.
 - When any job further up was skipped, a plain `needs` skips the job too.
   Give it `if: !cancelled() && needs.<job>.result == 'success'`.
 - A release PR (`dev` into `main`) is tested as a pull request, then again on
