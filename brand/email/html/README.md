@@ -6,15 +6,20 @@ template editor (Messaging > Templates) and sends exactly the HTML here.
 
 | Path                 | What                                                                |
 | -------------------- | ------------------------------------------------------------------- |
-| `content/<id>.md`    | the words: a header (`id`, `category`, `hero`, `subject`), Markdown |
+| `content/<id>.md`    | the words: a header (`id`, `category`, `hero`, `subject`, and if needed `preview`, `footer`, `typed`), Markdown |
 | `build.py`           | turns `content/` into `out/` (the rules are at its top)             |
+| `test_build.py`      | tests, and every form of the emails about sales with made-up values |
 | `out/<id>.html`      | the HTML Buildbase sends (built, not committed)                     |
+| `out/<id>.txt`       | the plain-text part, from the same words                            |
 | `out/<id>.design.json` | the same email as Unlayer blocks (`html.design`)                  |
 | `out/index.html`     | every email side by side, to look at in a browser                   |
 | `assets.local.json`  | the picture URLs (not committed; shape in `assets.example.json`)    |
 | `heroes/`            | the eight wordless hero pictures: `make.py` (SVG), `render.js` (JPG) |
 
-One file per Buildbase template id (84: every seeded system template).
+One file per Buildbase template id: every seeded system template (84), and six
+about sales that Buildbase doesn't have yet: `order-refunded`,
+`order-partly-refunded`, `buying-refund-failed`, `selling-sale`,
+`selling-refund-failed`, `selling-dispute-opened`.
 `<id>` is the Buildbase `templateId`, the same in production and dev.
 
 ## The look
@@ -30,6 +35,36 @@ Help, Privacy, Terms and the ownership line. Codes sit in an amber-soft box,
 Light only (`color-scheme: light`), table layout, inline styles, 600 px
 wide with a phone breakpoint at 620 px, no web fonts (Sora falls back to
 Helvetica Neue and Arial), no tracking pixels, no words in pictures.
+
+## Words that aren't always there
+
+An empty field prints nothing, so a sentence built on one leaves a gap. Put
+the whole sentence, row or button in a block:
+
+```
+[if canReply]Questions? Reply to this email.[end]
+- Order: {{orderNumber}}
+[if taxPart]- Of that, tax: {{taxPart}}[end]
+```
+
+`build.py` writes it as Buildbase reads it, `{{#if taxPart}}...{{/if}}`, in the
+HTML, the text and the Unlayer design. The block is there when the field is set
+and not empty. A block around whole lines takes the paragraph, row or button
+with it; inside a sentence it takes only its words. One block may stand in
+another, no deeper, and there is no else: for two forms the sender sets one of
+two fields (`taken` or `inquiry` in `selling-dispute-opened`). The build stops
+at a block that isn't closed or stands too deep.
+
+Three optional lines in the header:
+
+- `preview`: what an inbox shows after the subject. Without it, the first
+  paragraph.
+- `footer`: `buyer` (who sold it, for an email about an order), `seller`, or
+  `seller-choice` for one a person can turn off. Without it, the site's links.
+- `typed`: the fields that hold words a person typed, such as names, which get
+  a `<bdi>` of their own.
+
+What each form needs from its sender stands in `test_build.py` (`EXAMPLES`).
 
 ## Pictures
 
@@ -48,7 +83,9 @@ through the Buildbase MCP), and put its file name in `assets.local.json`.
 
 1. Edit `content/<id>.md` (or `build.py` for the shared layout).
 2. `python3 brand/email/html/build.py`, then open `out/index.html`.
-   The build fails if a merge tag in the content is missing from the HTML.
+   The build fails if a merge tag in the content is missing from the HTML or
+   the text. Then `python3 brand/email/html/test_build.py`, and add a new
+   template with blocks to its `EXAMPLES`.
 3. Put it in Buildbase **dev** first: `PATCH /api/emails/templates/<_id>/convert-type`
    with `{ "type": "html", "html": { "html": <out/<id>.html>, "design": <out/<id>.design.json> } }`
    (or `PATCH .../html` once the template is HTML). Sign-in templates
