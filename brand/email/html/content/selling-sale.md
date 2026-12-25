@@ -13,7 +13,7 @@ preview: {{buyerName}} bought it on {{siteName}}.
 
 - Order: {{orderNumber}}
 [if showMoney]- Buyer paid: {{total}}
-- Levuche’s fee: −{{levucheFee}}
+- Levuche’s fee: −{{appFee}}
 [if fanShare]- Fan’s share, {{fanName}}: −{{fanShare}}[end]
 - You get, before Stripe’s card fee: {{net}}[end]
 

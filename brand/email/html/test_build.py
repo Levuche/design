@@ -103,12 +103,12 @@ FLAG = "yes"
 EXAMPLES = {
     "order-refunded": {
         "fields": REFUND,
-        "one": [["bySeller", "byLate", "byLateSilence", "byMissedCall", "byUnpaidRest", "byLevuche"]],
+        "one": [["bySeller", "byLate", "byLateSilence", "byMissedCall", "byUnpaidRest", "byApp"]],
         "may": ["yesToRequest", "afterReturn", "reason", "labelCost", "shippingKept", "isDownload",
                 "notSent", "alreadySent", "taxPart", "sellerLegalName", "sellerAddress"]},
     "order-partly-refunded": {
         "fields": REFUND,
-        "one": [["bySeller", "byLate", "byLateSilence", "byMissedCall", "byLevuche"]],
+        "one": [["bySeller", "byLate", "byLateSilence", "byMissedCall", "byApp"]],
         "may": ["yesToRequest", "afterReturn", "reason", "labelCost", "shippingKept", "keepsAll",
                 "isCall", "taxPart", "sellerLegalName", "sellerAddress"]},
     "buying-refund-failed": {
@@ -116,7 +116,7 @@ EXAMPLES = {
         "one": [["canReply", "cantReply", None]],
         "may": ["filesBack", "callStaysCanceled", "sellerLegalName", "sellerAddress"]},
     "selling-sale": {
-        "fields": {**SELLER, "net": "$15.00", "levucheFee": "$1.00", "fanShare": "$4.00",
+        "fields": {**SELLER, "net": "$15.00", "appFee": "$1.00", "fanShare": "$4.00",
                    "fanName": "Noor", "period": "month"},
         "one": [["isDownload", "isTip", None]],
         "may": ["showMoney", "fanShare", "tipMessage", "isMembership", "canChoose"]},

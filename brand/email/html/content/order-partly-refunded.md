@@ -15,7 +15,7 @@ preview: {{refundAmount}} of {{total}} is on its way back to how you paid.
 [if byMissedCall]{{sellerName}} missed your call on {{bookingTime}}, so you get {{refundAmount}} back to how you paid. Banks usually show it within 5 to 10 business days.[end]
 [if byLate]You canceled what wasn’t sent in time in your order: {{itemTitle}}. You get {{refundAmount}} back to how you paid. Banks usually show it within 5 to 10 business days.[end]
 [if byLateSilence]{{sellerName}} needed more time to send {{itemTitle}}, and we didn’t hear from you by {{answerBy}}. So that part of your order is canceled, and you get {{refundAmount}} back to how you paid. Banks usually show it within 5 to 10 business days.[end]
-[if byLevuche]Levuche refunded {{refundAmount}} of the {{total}} you paid for {{itemTitle}}, sold by {{sellerName}}. It goes back to how you paid. Banks usually show it within 5 to 10 business days.[end]
+[if byApp]Levuche refunded {{refundAmount}} of the {{total}} you paid for {{itemTitle}}, sold by {{sellerName}}. It goes back to how you paid. Banks usually show it within 5 to 10 business days.[end]
 [if reason]{{sellerName}} wrote:
 > {{reason}}[end]
 [if labelCost]The return label, {{labelCost}}, came off your refund.[end]
