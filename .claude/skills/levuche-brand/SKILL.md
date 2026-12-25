@@ -181,6 +181,12 @@ or key in a board, seed file, test or screenshot; the repos are public.
   never hand-edit `out/`. Apply to dev first, test, then promote to
   production (Settings > Changes) so both stay the same. Details and API
   calls: `brand/email/html/README.md`.
+- A sentence, row or button that isn't always there goes in `[if x]...[end]`
+  in the content file, never built on a field that may be empty: `build.py`
+  makes it `{{#if x}}...{{/if}}`. The header may name a `preview` line, a
+  `footer` (buyer, seller) and the `typed` fields. The build also writes the
+  plain text (`out/<id>.txt`); save it with the HTML, so both say the same.
+  Run `python3 brand/email/html/test_build.py` after a change.
 - Email pictures (logo, eight hero pictures) are public Buildbase assets in
   the production org; plain storage URLs, so the same HTML works in dev.
   levuche.com itself is not reachable from cloud sessions, so it can't be
