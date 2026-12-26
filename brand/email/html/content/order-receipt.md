@@ -6,7 +6,7 @@ subject: Your receipt for {{itemTitle}}
 ---
 ## Thank you, {{buyerName}}
 
-You bought **{{itemTitle}}** from {{sellerName}} for {{orderTotal}}. {{bookingNote}}
+Your order: **{{itemTitle}}** from {{sellerName}}, {{orderTotal}}. {{bookingNote}}
 
 [See your order and what you got]({{orderLink}})
 
