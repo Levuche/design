@@ -227,7 +227,10 @@ same pull request. "Tests later" is not done.
   projects against the hosts just deployed (app-dev and sites-dev, or
   app.levuche.com and levuche.page).
 - `nightly.yml` runs the same against dev and production at 02:30 UTC and
-  opens or updates a `nightly check` issue on failure.
+  opens or updates a `nightly check` issue on failure. Its dev run also
+  checks our DNS records and the domains' end dates
+  (`scripts/dns-check.mjs`, tests in `src/lib/dns-check.test.ts` with fetch
+  stood in; issue "Nightly DNS check failed" or "A domain name ends soon").
 - `e2e/deployed/target.ts` picks the hosts:
   - from `E2E_BASE_URL`, `E2E_SITES_URL` and `E2E_TARGET` when deployed;
   - from the local build otherwise;

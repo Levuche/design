@@ -56,6 +56,13 @@ twice.
   subdomains, which is all handles need.
 - Adding DNS records and editing tokens are the owner's (dashboard), or an
   agent's on the owner's ask through the Cloudflare connector.
+- A nightly job in app (`nightly.yml`, `scripts/dns-check.mjs`) reads our
+  DNS over DNS-over-HTTPS and compares it with `DNS_RECORDS` in app
+  `src/lib/dns-check.ts`, and reads when levuche.com and levuche.page end
+  over RDAP (red at 30 days, an issue at 60). It uses no token. When a
+  record is added, removed or unproxied, change that list in an app pull
+  request too, or the night goes red; never put a verification token in it
+  (app docs/DEPLOY.md, "The nightly DNS and domain check").
 
 ## The deploy API token
 
