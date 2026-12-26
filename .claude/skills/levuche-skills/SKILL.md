@@ -102,6 +102,7 @@ Shared (only in `Levuche/design`):
 | `levuche-skills`          | This page: the learning rule and the index                                  |
 | `levuche-map`             | Which repo, domain, Worker and service does what, and how they connect      |
 | `levuche-brand`           | Name, logo, voice, copy rules, what the owner expects from writing          |
+| `levuche-words`           | Everyday words for all text people read, the hard-word list, the CI check   |
 | `levuche-design-system`   | Tokens, type sizes, spacing, components, states, icon buttons, layouts      |
 | `levuche-release`         | Branches, PRs into dev, releasing dev to main, tags, who merges             |
 | `levuche-new-section`     | Every step a new section or setting needs, in all five repos, before done   |

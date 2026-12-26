@@ -27,7 +27,7 @@ is made here once, in a PR into `main`.
 | `design-tokens` | Changing tokens, boards, logos and brand files, and the shared skills |
 
 Shared skills (used by every Levuche repo): `levuche-skills`, `levuche-map`,
-`levuche-brand`, `levuche-design-system`, `levuche-release`,
+`levuche-brand`, `levuche-words`, `levuche-design-system`, `levuche-release`,
 `levuche-new-section`,
 `levuche-live-check`, `levuche-ui-review`, `levuche-design-sense`,
 `levuche-sign-in-billing`,
@@ -38,5 +38,5 @@ Shared skills (used by every Levuche repo): `levuche-skills`, `levuche-map`,
 ## Before you push
 
 Branch `type/short-name` from `main` (feature, fix, hotfix, chore, docs,
-ci), run no CI; follow the PR checklist, open a PR into `main` with the template filled. The
+ci). CI only checks the words of the emails and the words check itself (`levuche-words`); follow the PR checklist, open a PR into `main` with the template filled. The
 owner merges.

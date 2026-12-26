@@ -1,0 +1,47 @@
+name: Everyday words
+
+# The words check that app and website run on their pull requests lives here
+# (.claude/skills/levuche-words). This tests it, and checks the words of the
+# emails in brand/email the same way: new or changed text with a hard word
+# fails until the word is changed. No secrets.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: words-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  words:
+    name: Everyday words
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The one package the check needs to read .ts and .tsx files. This repo
+      # has no package.json, and nothing is kept.
+      - name: Get TypeScript
+        run: npm install --no-save --no-package-lock --ignore-scripts typescript@6.0.3
+
+      - name: Test the check
+        run: node --test .claude/skills/levuche-words/check.test.mjs
+
+      - name: Check the emails
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -1)
+          git fetch --quiet --no-tags --depth=1 origin "$base"
+          node .claude/skills/levuche-words/check.mjs --base "$base"
