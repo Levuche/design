@@ -214,6 +214,16 @@ outline, destructive, ghost, link`, `loading` prop.
   comes; if a state shows nothing, decide before paint (home reads whether
   a session cookie came, as a layout hint only).
 - Card in the app: `bg-lv-surface border-lv-line rounded-box p-box border-2`.
+- Choices that grow with the content (categories, topics, kinds of
+  section, a page's forms) are never a row of buttons or chips (owner,
+  26 Dec 2026, design#115). Search on top; the choices as a list with counts
+  down the side, the first eight and Show all, with a box to find one; the
+  open one's own choices under it; the content in pages. On a phone one
+  button opens the list as a full screen. Website: `SideList`
+  (`src/components/side-list.tsx`). App: `FilterList` (the shared table),
+  or a menu beside a search where there's no room for a column. A short
+  fixed set beside a search (a goal, light or dark) is a menu. Chips stay
+  for a few choices that never grow, such as an order's status or tabs.
 
 ## Focus, motion, accessibility
 
