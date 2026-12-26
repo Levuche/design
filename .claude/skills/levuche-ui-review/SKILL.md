@@ -133,6 +133,7 @@ compact app"):
 
 ### Words
 
+- `levuche-words`: no hard words; one name for one thing.
 - `levuche-brand`: sentence case, plain and short, curly apostrophes, no
   jargon, errors say what happened and the fix.
 - Nothing left from a stand-in: no "[Answer from …]", lorem ipsum or

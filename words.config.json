@@ -1,0 +1,11 @@
+{
+  "about": "Where the words check looks for hard words in this repo: the words of the emails. The list is in .claude/skills/levuche-words.",
+  "old": "list",
+  "read": [
+    "brand/email/html/content",
+    "brand/email/launch.md",
+    "brand/email/receipt.md",
+    "brand/email/sign-in-code.md",
+    "brand/email/welcome.md"
+  ]
+}

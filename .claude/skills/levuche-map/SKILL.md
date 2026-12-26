@@ -79,6 +79,7 @@ later inbox, short links and custom domains.
 | Job                                                  | Skill                                                                   |
 | ---------------------------------------------------- | ----------------------------------------------------------------------- |
 | Anything people see (copy, logo, look)               | `levuche-brand`, `levuche-design-system`                                |
+| Any words people read, or a failed words check       | `levuche-words`                                                         |
 | Dashboard / editor screens                           | app `app-editor-dashboard`                                              |
 | Creator pages on levuche.page                        | app `app-sites`, ui `ui-blocks`                                         |
 | A new section, component or setting, anywhere        | `levuche-new-section`, then ui `ui-blocks`                              |

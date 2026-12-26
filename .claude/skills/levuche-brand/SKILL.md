@@ -89,7 +89,8 @@ Figures in tables and prices use `tabular-nums`.
 - Curly apostrophes and quotes (’ “ ”) in UI strings; tests match them.
   British spelling in docs and code comments (colour, licence, centre).
   Contractions are fine.
-- No jargon in UI: "Sign in", "Get started", "Dashboard", "Publish".
+- No jargon in UI: "Sign in", "Get started", "Dashboard", "Publish". The hard
+  words, what to write instead and the CI check are in `levuche-words`.
 - Technical detail goes to logs, not to the creator.
 - Levuche is live, not in beta (owner, 2026-11-30). No "beta", "early
   access", waitlist or "we approve creators" copy, forms, screens or terms

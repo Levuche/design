@@ -1,0 +1,344 @@
+{
+  "about": "Hard words, and what to write instead. SKILL.md says how to add one. level: fail stops the pull request; note only lists it, for a name on screen that has to change everywhere at once.",
+  "words": [
+    {
+      "word": "Selling (as the name of a place)",
+      "level": "note",
+      "label": ["Selling", "Selling pages"],
+      "find": ["in Selling", "under Selling", "Open Selling"],
+      "say": "Store",
+      "why": "People look for a place with a name. Store and Shop are what other tools call it, and Shop is already a kind of page here.",
+      "before": "Publish it in Selling, under Products.",
+      "after": "Publish it in your Store, under Products."
+    },
+    {
+      "word": "CSV",
+      "level": "fail",
+      "find": ["CSV"],
+      "say": "spreadsheet",
+      "why": "Most people have never met the file type, and everyone knows a spreadsheet.",
+      "before": "Download CSV",
+      "after": "Download as a spreadsheet"
+    },
+    {
+      "word": "DNS",
+      "level": "fail",
+      "find": ["DNS"],
+      "say": "your domain’s settings",
+      "why": "It’s a system behind the web. Say where to go: the company they bought the domain from.",
+      "before": "Add both where your domain’s DNS is managed.",
+      "after": "Add both in your domain’s settings, at the company you bought it from."
+    },
+    {
+      "word": "registrar",
+      "level": "fail",
+      "find": ["registrar"],
+      "say": "the company you bought your domain from",
+      "why": "It’s the trade’s own word for a shop that sells web addresses.",
+      "before": "You need a domain from any registrar.",
+      "after": "You need a domain of your own. You can buy one from a company such as GoDaddy or Namecheap."
+    },
+    {
+      "word": "CNAME, TXT, TTL",
+      "level": "fail",
+      "find": ["CNAME", "TXT", "TTL"],
+      "say": "the first setting, the second setting",
+      "why": "Only show the code itself where people must match it on another company’s screen, and mark that line words-ok.",
+      "before": "We can’t see the TXT record yet.",
+      "after": "We can’t see the first setting yet."
+    },
+    {
+      "word": "bare domain, subdomain",
+      "level": "fail",
+      "find": ["bare domain", "subdomain", "apex domain", "root domain"],
+      "say": "an address with www, or without www",
+      "why": "An example shows it faster than the name does.",
+      "before": "A subdomain such as www.yourname.com works with every registrar.",
+      "after": "An address that starts with www, such as www.yourname.com, always works."
+    },
+    {
+      "word": "HTTPS, SSL",
+      "level": "fail",
+      "find": ["HTTPS", "SSL", "TLS"],
+      "say": "secure, or the padlock",
+      "why": "People know the padlock in the browser, not the letters.",
+      "before": "We couldn’t set up HTTPS for this domain.",
+      "after": "We couldn’t make this address secure yet."
+    },
+    {
+      "word": "MCP",
+      "level": "fail",
+      "find": ["MCP", "Model Context Protocol"],
+      "say": "connect your AI app",
+      "why": "It’s a standard for programmers. People only need to know that ChatGPT or Claude can work on their page.",
+      "before": "Add the address as an HTTP MCP server.",
+      "after": "Paste this address into your AI app’s settings, where it adds connections."
+    },
+    {
+      "word": "API, webhook, endpoint",
+      "level": "fail",
+      "find": ["API", "webhook", "endpoint"],
+      "say": "another app",
+      "why": "Say what happens for the person: their answers also go to another app.",
+      "before": "Only admins can send answers to a webhook.",
+      "after": "Only admins can send answers on to another app."
+    },
+    {
+      "word": "utm tags, tracking tags",
+      "level": "fail",
+      "find": [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "UTM",
+        "tracking tag"
+      ],
+      "say": "labels that show where visitors came from",
+      "why": "Say what the person gets out of it.",
+      "before": "Tracking tags, if you want them",
+      "after": "See where visitors came from (optional)"
+    },
+    {
+      "word": "Source, Medium, Campaign (as names of boxes)",
+      "level": "fail",
+      "label": ["Source", "Medium", "Campaign", "Campaigns"],
+      "say": "Where you share it, What kind of place, What it’s for",
+      "why": "They’re an advertiser’s words, and Medium also reads as a size.",
+      "before": "Medium",
+      "after": "What kind of place"
+    },
+    {
+      "word": "CSS, HTML, JSON, markdown",
+      "level": "fail",
+      "find": ["CSS", "HTML", "JSON", "Markdown"],
+      "say": "your own code (advanced)",
+      "why": "Someone who can use it knows it as code. Everyone else should see at once that they can skip it.",
+      "before": "Your own CSS",
+      "after": "Your own code (advanced)"
+    },
+    {
+      "word": "RSS, Atom, feed",
+      "level": "fail",
+      "find": [
+        "RSS",
+        "Atom",
+        "feed link",
+        "feed’s link",
+        "podcast feed",
+        "public feed"
+      ],
+      "say": "your podcast’s link, or your blog’s link",
+      "why": "Ask for the link by what it belongs to, and say where to find it.",
+      "before": "Paste your podcast’s RSS feed link.",
+      "after": "Paste your podcast’s link. You’ll find it where you upload your episodes."
+    },
+    {
+      "word": "WOFF2, TTF, variable font",
+      "level": "fail",
+      "find": ["WOFF2", "WOFF", "TTF", "OTF", "variable font"],
+      "say": "a font file",
+      "why": "The upload box can check the file. The person only needs to know that it’s the font they downloaded.",
+      "before": "Use a WOFF2, WOFF, TTF or OTF file.",
+      "after": "That isn’t a font file we can use. Try the file you downloaded with your font."
+    },
+    {
+      "word": "handle (as a page’s name)",
+      "level": "fail",
+      "label": ["Handle"],
+      "find": [
+        "pick a handle",
+        "your handle",
+        "claim a handle",
+        "claim your handle",
+        "choose a handle"
+      ],
+      "say": "name, or your page’s name",
+      "why": "A handle is their @name on Instagram. Here it’s the name in the page’s address.",
+      "before": "Pick a handle and get yourname.levuche.page.",
+      "after": "Pick a name and get yourname.levuche.page."
+    },
+    {
+      "word": "roll back",
+      "level": "fail",
+      "find": ["roll back", "rollback", "rolled back"],
+      "say": "go back to an earlier version",
+      "why": "It’s what programmers say about a release.",
+      "before": "Publish when ready, roll back in one click.",
+      "after": "Publish when ready, and go back to an earlier version in one click."
+    },
+    {
+      "word": "commission",
+      "level": "fail",
+      "find": [
+        "your commission",
+        "each commission",
+        "earn a commission",
+        "earned a commission",
+        "earn commissions",
+        "watch commissions"
+      ],
+      "say": "your share, or what you earn",
+      "why": "It also means custom work an artist is paid for, which our own example pages use.",
+      "before": "Each commission is held 30 days in case of a refund.",
+      "after": "What you earn is held for 30 days, in case of a refund."
+    },
+    {
+      "word": "chargeback",
+      "level": "fail",
+      "find": ["chargeback"],
+      "say": "the buyer asked their bank for the money back",
+      "why": "It’s a banking word. Saying what happened also tells people why the money moved.",
+      "before": "Dispute (chargeback)",
+      "after": "When a buyer asks their bank for the money back"
+    },
+    {
+      "word": "platform fee, merchant of record",
+      "level": "fail",
+      "find": ["platform fee", "merchant of record", "application fee"],
+      "say": "Levuche’s fee",
+      "why": "Say whose fee it is. The brand rules already ban both.",
+      "before": "Platform fee: 5%",
+      "after": "Levuche’s fee: 5%"
+    },
+    {
+      "word": "workspace, tenant",
+      "level": "fail",
+      "find": ["workspace", "tenant"],
+      "say": "page",
+      "why": "It’s our own word inside the code. People have a page.",
+      "before": "Your role in this workspace changed.",
+      "after": "What you can do on this page changed."
+    },
+    {
+      "word": "quota, overage",
+      "level": "fail",
+      "find": ["quota", "overage", "rate limit"],
+      "say": "the most you can use",
+      "why": "Give the number, and what to do next.",
+      "before": "Additional usage may incur overage charges.",
+      "after": "If you use more, you may pay extra."
+    },
+    {
+      "word": "metadata, slug, meta title",
+      "level": "fail",
+      "find": ["metadata", "slug", "meta title", "meta description"],
+      "say": "title in Google, or the end of the page’s address",
+      "why": "Name the thing by where people see it.",
+      "before": "Meta description",
+      "after": "The line under your title in Google"
+    },
+    {
+      "word": "OAuth, token, authenticate",
+      "level": "fail",
+      "find": [
+        "OAuth",
+        "access token",
+        "API key",
+        "authenticate",
+        "authentication"
+      ],
+      "say": "sign in",
+      "why": "Signing in is all the person does.",
+      "before": "Authenticate to continue.",
+      "after": "Sign in to continue."
+    },
+    {
+      "word": "repository, deploy, npm",
+      "level": "fail",
+      "find": ["repository", "repositories", "deploy", "npm"],
+      "say": "project",
+      "why": "Only the sections made for programmers may use them, and those are marked words-ok.",
+      "before": "The repository from GitHub",
+      "after": "The project from GitHub"
+    },
+    {
+      "word": "tech stack",
+      "level": "fail",
+      "find": ["tech stack"],
+      "say": "Tools I use",
+      "why": "A baker, a teacher and a photographer have tools too. None of them has a tech stack.",
+      "before": "Tech stack",
+      "after": "Tools I use"
+    },
+    {
+      "word": "UTC",
+      "level": "fail",
+      "find": ["in UTC", "(UTC)", "UTC time", "… UTC"],
+      "say": "the time zone by a place’s name, or your own time",
+      "why": "People know their own time, not the world’s standard clock.",
+      "before": "Days are in UTC.",
+      "after": "Days here follow London’s winter time, so yours may start a few hours earlier or later."
+    },
+    {
+      "word": "subprocessor",
+      "level": "fail",
+      "find": ["subprocessor"],
+      "say": "companies we use",
+      "why": "It’s a privacy lawyer’s word. The legal page can keep it once, with this beside it.",
+      "before": "Subprocessors",
+      "after": "Companies we use"
+    },
+    {
+      "word": "style preset",
+      "level": "note",
+      "find": [
+        "style preset",
+        "the preset",
+        "that preset",
+        "another preset",
+        "save preset",
+        "save as a new preset"
+      ],
+      "say": "saved look",
+      "why": "It says what it is: a look you saved to use again.",
+      "before": "Save as a new preset",
+      "after": "Save this look to use again"
+    },
+    {
+      "word": "Payouts, Disputed",
+      "level": "note",
+      "label": ["Payouts", "Disputed"],
+      "say": "Payouts can stay with a line that explains it. For Disputed, say Buyer asked their bank",
+      "why": "Most other tools say Payouts and so does Stripe, so people will meet it anyway.",
+      "before": "Disputed",
+      "after": "Buyer asked their bank"
+    },
+    {
+      "word": "AI agent",
+      "level": "note",
+      "find": ["AI agent", "an agent", "your agent", "the agent", "agents"],
+      "say": "AI assistant",
+      "why": "An agent is a person who books you. We say both words today, and one is enough.",
+      "before": "What agents may do",
+      "after": "What your AI assistant may do"
+    },
+    {
+      "word": "add-on, extra",
+      "level": "note",
+      "find": ["add-on"],
+      "say": "extra",
+      "why": "The app says extra. One thing should have one name.",
+      "before": "Every add-on Levuche sells",
+      "after": "Every extra Levuche sells"
+    },
+    {
+      "word": "utilize, leverage, seamless and other stiff words",
+      "level": "fail",
+      "find": [
+        "utilize",
+        "utilise",
+        "leverage",
+        "seamless",
+        "monetize",
+        "monetise",
+        "onboarding",
+        "incur",
+        "terminate"
+      ],
+      "say": "use, easy, earn money, getting started, cost, end",
+      "why": "The short word says the same.",
+      "before": "Monetize your audience",
+      "after": "Earn money from the people who follow you"
+    }
+  ]
+}
