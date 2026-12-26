@@ -94,7 +94,15 @@ yourself. When the owner changes one, change it here in the same PR.
 17. **Buyers see who sells and how to reach them.** The seller's name and
     the contact email (and address, if given) the creator sets in Settings >
     Selling show at checkout and on the order page, with a Write to link. A
-    selling page can't publish without the email.
+    selling page can't publish without the email. Who sells by law (app#1554:
+    legal or business name, person or business, the same address) is asked
+    once, in Start selling before payments, while Buildbase asks sellers for
+    it (`selling.needsSellerDetails`), and goes along as `sellerDetails` so
+    Buildbase's form doesn't ask it again. Each order keeps the seller as
+    they were the day it was paid (`sellerAtSale`); the order page shows it,
+    and an earlier order the shown name alone. It's personal data buyers
+    read on their receipt: say so where it's asked, and never log it. Never
+    hold back a sale or a publish for it.
 
 ## Publish gates (`sellingGates` codes)
 
