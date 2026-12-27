@@ -12,4 +12,4 @@ Hi {{name}},
 
 The next time you sign in, you will be asked to set up a new passkey.
 
-If you did not expect this, contact your IT team.
+If you did not expect this, write to us at [levuche.com/contact](https://levuche.com/contact).

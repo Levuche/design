@@ -4,7 +4,7 @@ category: notification
 hero: billing
 subject: {{addOnName}} now costs less
 ---
-## Your add-on costs less
+## Your extra costs less
 
 **{{addOnName}}** for **{{workspaceName}}** moved to its new, lower price on {{effectiveDate}}, and what it gives you stays the same.
 

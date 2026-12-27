@@ -4,6 +4,6 @@ category: notification
 hero: earnings
 subject: You earned {{commissionAmount}}
 ---
-## You earned a commission
+## You earned {{commissionAmount}}
 
-A sale you referred earned you **{{commissionAmount}}**. It is paid out once its hold ends, unless the sale is refunded first.
+Someone bought through your link, so you earned **{{commissionAmount}}**. We hold it for a while in case the sale is refunded, then it is ready to be paid to you.

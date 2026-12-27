@@ -4,7 +4,7 @@ category: notification
 hero: billing
 subject: {{addOnName}} got better
 ---
-## Your add-on got better
+## Your extra got better
 
 **{{addOnName}}** for **{{workspaceName}}** moved to a new version on {{effectiveDate}}.
 

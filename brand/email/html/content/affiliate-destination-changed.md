@@ -6,6 +6,6 @@ subject: Where you are paid for {{programName}} changed
 ---
 ## Where you are paid changed
 
-Your payouts for **{{programName}}** are set to go to {{destination}}. {{holdNote}}
+The money you earn from **{{programName}}** now goes to {{destination}}. {{holdNote}}
 
 If you did not make this change, sign in, change it back and change your password.

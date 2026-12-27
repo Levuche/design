@@ -6,4 +6,4 @@ subject: Your payout of {{payoutAmount}} is on its way
 ---
 ## Your payout is on its way
 
-**{{payoutAmount}}** of your commissions was paid out.
+**{{payoutAmount}}** that you earned was paid out.

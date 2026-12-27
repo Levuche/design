@@ -2,8 +2,8 @@
 id: subscription-suspended
 category: notification
 hero: billing
-subject: Access suspended for {{workspaceName}}
+subject: {{workspaceName}} is paused until your payment goes through
 ---
-## Access is suspended
+## We couldn’t take your payment
 
-Access to **{{workspaceName}}** has been suspended due to repeated payment failures. Update your payment method to get access back.
+We tried a few times and couldn’t take your payment, so **{{workspaceName}}** is paused. Update how you pay and it comes back.

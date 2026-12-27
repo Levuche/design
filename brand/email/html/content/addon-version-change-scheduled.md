@@ -4,9 +4,9 @@ category: notification
 hero: billing
 subject: {{addOnName}} changes on {{effectiveDate}}
 ---
-## Your add-on changes on {{effectiveDate}}
+## Your extra changes on {{effectiveDate}}
 
-**{{addOnName}}** for **{{workspaceName}}** moves to a new version on **{{effectiveDate}}**, at your renewal. Until then nothing changes.
+**{{addOnName}}** for **{{workspaceName}}** moves to a new version on **{{effectiveDate}}**, when it renews. Until then nothing changes.
 
 {{lossNote}}
 
@@ -16,6 +16,6 @@ subject: {{addOnName}} changes on {{effectiveDate}}
 
 {{quantityNote}}
 
-To remove the add-on instead, go to your billing settings before {{effectiveDate}}.
+To remove it instead, go to your billing settings before {{effectiveDate}}.
 
 [Manage billing]({{manageBillingUrl}})

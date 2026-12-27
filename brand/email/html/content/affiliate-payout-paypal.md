@@ -6,6 +6,6 @@ subject: Your payout of {{payoutAmount}} is on its way by PayPal
 ---
 ## Your payout is on its way
 
-**{{payoutAmount}}** of your commissions was sent by PayPal to {{paypalEmail}}.
+**{{payoutAmount}}** that you earned was sent by PayPal to {{paypalEmail}}.
 
-If that email has no PayPal account yet, PayPal holds the money for 30 days for you to claim it there; after that it comes back and is paid again once you update your payout details.
+If that email has no PayPal account yet, PayPal holds the money for 30 days for you to claim it there; after that it comes back and is paid again once you change where we send your money.

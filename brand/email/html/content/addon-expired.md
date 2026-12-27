@@ -4,6 +4,6 @@ category: notification
 hero: billing
 subject: {{offerName}} has ended for {{workspaceName}}
 ---
-## Your add-on has ended
+## Your extra has ended
 
-**{{offerName}}** for **{{workspaceName}}** has reached the end of its term.
+**{{offerName}}** for **{{workspaceName}}** has ended.
