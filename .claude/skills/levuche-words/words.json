@@ -3,7 +3,7 @@
   "words": [
     {
       "word": "Selling (as the name of a place)",
-      "level": "note",
+      "level": "fail",
       "label": ["Selling", "Selling pages"],
       "find": ["in Selling", "under Selling", "Open Selling"],
       "say": "Store",

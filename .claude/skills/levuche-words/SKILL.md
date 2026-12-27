@@ -39,6 +39,7 @@ request:
 
 | Hard word                                         | Say                                                   | Before                                                           | After                                                                                       |
 | ------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Selling (as the name of a place)                  | Store                                                 | Publish it in Selling, under Products.                           | Publish it in your Store, under Products.                                                   |
 | CSV                                               | spreadsheet                                           | Download CSV                                                     | Download as a spreadsheet                                                                   |
 | DNS                                               | your domain’s settings                                | Add both where your domain’s DNS is managed.                     | Add both in your domain’s settings, at the company you bought it from.                      |
 | registrar                                         | the company you bought your domain from               | You need a domain from any registrar.                            | You need a domain of your own. You can buy one from a company such as GoDaddy or Namecheap. |
@@ -72,7 +73,6 @@ change on all of them at once. When it has, set its `level` to `fail`:
 
 | Hard word                        | Say                                                                                     | Before                                 | After                                     |
 | -------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------- |
-| Selling (as the name of a place) | Store                                                                                   | Publish it in Selling, under Products. | Publish it in your Store, under Products. |
 | style preset                     | saved look                                                                              | Save as a new preset                   | Save this look to use again               |
 | Payouts, Disputed                | Payouts can stay with a line that explains it. For Disputed, say Buyer asked their bank | Disputed                               | Buyer asked their bank                    |
 | AI agent                         | AI assistant                                                                            | What agents may do                     | What your AI assistant may do             |
