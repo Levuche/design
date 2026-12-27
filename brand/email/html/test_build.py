@@ -101,6 +101,12 @@ REFUND = {**BUYER, "refundDate": "8 December 2026", "refundedTotal": "$15.00", "
 SELLER = {**SALE, "orderUrl": "https://app.levuche.com/sites/example/selling/orders"}
 FLAG = "yes"
 EXAMPLES = {
+    # Its sellerName has the legal name in it: "Desi Origins (Asha Rao Studio)".
+    "order-receipt": {
+        "fields": {**BUYER, "sellerName": "Desi Origins (Asha Rao Studio)", "orderTotal": "$20.00",
+                   "bookingNote": "It’s booked for Thursday 7 January 2027, 3:00 pm."},
+        "one": [],
+        "may": ["bookingNote", "sellerAddress"]},
     "order-refunded": {
         "fields": REFUND,
         "one": [["bySeller", "byLate", "byLateSilence", "byMissedCall", "byUnpaidRest", "byApp"]],
@@ -182,6 +188,10 @@ class Emails(unittest.TestCase):
                     flat = re.sub(r"\s+", " ", text_out)
                     for row in re.findall(r"<(?:p|h1)\b[^>]*>(.*?)</(?:p|h1)>", card, re.S):
                         said = unescape(re.sub(r"<[^>]+>", "", row)).strip()
+                        # The site's links stand in one row here, and one to a line in
+                        # the text: the loop below looks for each address.
+                        if "footer" not in meta and said.split("\xa0")[0].strip() == build.FOOTER_LINKS[0][0]:
+                            continue
                         self.assertIn(said, flat.replace("https://levuche.com/buying", "levuche.com/buying"))
                     self.assertTrue(words)
                     for link in re.findall(r'href="(http[^"]+)"', card):
