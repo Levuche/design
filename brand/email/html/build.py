@@ -76,7 +76,7 @@ FOOTERS = {
     # An email nobody can turn off, and one a person can.
     "seller": [_SELLER],
     "seller-choice": [_SELLER + "[if canChoose] Choose which emails you get: "
-                      "Selling, under Emails you get.[end]"],
+                      "Store, under Emails you get.[end]"],
 }
 
 PX = 40  # side padding of the white card

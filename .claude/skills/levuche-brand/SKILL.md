@@ -110,6 +110,7 @@ The selling rules themselves are in `levuche-selling`.
 
 | Say                      | For                                                            | Not                                                     |
 | ------------------------ | -------------------------------------------------------------- | ------------------------------------------------------- |
+| Store                    | the place in a page's menu for products, orders and payouts     | "Selling" as a place; the code and its addresses keep it |
 | product                  | what a creator sells on their page (a download first)          | "pack" or "item" in creator or buyer text               |
 | section pack             | what Levuche sells: Growth, Media, Feeds, Developer, per page  | "pack" for a creator's product                          |
 | Sold by [creator]        | every buyer screen (`/buy`, order page, receipt)               | anything that reads as Levuche selling it               |
