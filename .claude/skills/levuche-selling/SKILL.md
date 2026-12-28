@@ -313,6 +313,32 @@ is done or named as not needed.
   limit-style code or an unexplained 409 reads as "already claimed", and
   a claim never goes to a payment page.
 
+## Discount codes (app#263)
+
+- A code is a Buildbase coupon of the page's own seller, made and changed
+  with the creator's own session. The rules are in app
+  `src/lib/selling/codes.ts`, and `docs/SELLING.md` "Discount codes" says how
+  the parts fit.
+- Buildbase takes a code once in the whole app, so each is kept with hidden
+  letters from its page in front. Send `fullCode(siteId, code)`, show
+  `shownCode(code)`, and never show or log the full one.
+- **Never free.** A percent stops at 99, and an amount asks for an order that
+  leaves the least a card can be charged. Giving something away is a free
+  download.
+- Codes work on something with one price paid at once. They don't work on
+  tips, free downloads, pay what you want, or a deposit. A new kind of
+  product says in `/buy`'s `codeLine` what a code comes off, or that it takes
+  none, and the creator's form offers only what takes one. Ask
+  `saleTakesCode` of a sale, never its `priceMode` alone: a free claim's
+  press is kept as a fixed price of 0.
+- What the buy page shows with a code is what the payment page charges,
+  shipping included: Buildbase works out free shipping after the discount.
+- A checkout holds a use for 30 minutes and then gives it back. So a code
+  that's used up isn't over, and the buyer holding its last use must still be
+  able to go back and pay.
+- Agents have no tool that makes, changes or lists codes.
+- `DISCOUNT_CODES` switches them on, in the app and the sites Worker.
+
 ## Before you call selling work done
 
 1. Ran every check in the repo's `CLAUDE.md` "Before you push" (app adds
