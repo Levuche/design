@@ -6,6 +6,6 @@ subject: You are invited to join {{programName}}
 ---
 ## You are invited to an affiliate program
 
-You are invited to join **{{programName}}** as an affiliate and earn a commission on the sales you refer.
+You are invited to join **{{programName}}** and earn a share of each sale that comes from your link.
 
 Open the app to accept or decline. Nothing changes until you accept.

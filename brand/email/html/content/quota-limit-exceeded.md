@@ -2,8 +2,8 @@
 id: quota-limit-exceeded
 category: notification
 hero: billing
-subject: Quota limit reached for {{workspaceName}}
+subject: You’ve used everything in your plan for {{workspaceName}}
 ---
-## You reached a usage limit
+## You’ve used everything in your plan
 
-Usage for **{{workspaceName}}** has exceeded the included quota for **{{quotaName}}**: **{{consumed}}** used of {{included}} included. Additional usage may incur overage charges.
+**{{workspaceName}}** has used **{{consumed}}** of {{quotaName}}, and your plan includes {{included}}. If you use more, you may pay extra.
