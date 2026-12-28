@@ -20,6 +20,9 @@ One file per Buildbase template id: every seeded system template (84), and six
 about sales that Buildbase doesn't have yet: `order-refunded`,
 `order-partly-refunded`, `buying-refund-failed`, `selling-sale`,
 `selling-refund-failed`, `selling-dispute-opened`.
+Eight more are the app's own notices to a page's team (`custom-notification-page_*`,
+one for each name under Notifications > Custom): the app sends the words as
+`title`, `message` and `url`, so all eight are the same email.
 `<id>` is the Buildbase `templateId`, the same in production and dev.
 
 ## The look
@@ -59,8 +62,10 @@ Three optional lines in the header:
 
 - `preview`: what an inbox shows after the subject. Without it, the first
   paragraph.
-- `footer`: `buyer` (who sold it, for an email about an order), `seller`, or
-  `seller-choice` for one a person can turn off. Without it, the site's links.
+- `footer`: `buyer` (who sold it, for an email about an order), `seller`,
+  `seller-choice` for one a person can turn off, or `team-choice` for a notice
+  to a page's whole team, which each person can turn off. Without it, the
+  site's links.
 - `typed`: the fields that hold words a person typed, such as names, which get
   a `<bdi>` of their own.
 
@@ -88,7 +93,10 @@ through the Buildbase MCP), and put its file name in `assets.local.json`.
    template with blocks to its `EXAMPLES`.
 3. Put it in Buildbase **dev** first: `PATCH /api/emails/templates/<_id>/convert-type`
    with `{ "type": "html", "html": { "html": <out/<id>.html>, "design": <out/<id>.design.json> } }`
-   (or `PATCH .../html` once the template is HTML). Sign-in templates
+   (or `PATCH .../html` with `{ "subject", "html": { "html", "design" } }` once
+   the template is HTML: `convert-type` refuses a template that already is,
+   and one made with a custom notification is). Save `out/<id>.txt` with
+   `PATCH .../text`, which wants `title`, `description` and `subject` too. Sign-in templates
    (category `auth`) need the "Sign-in emails" switch for AI agents, or go
    in as a proposal (`PUT .../proposal`) that a person applies.
 4. Send a test in dev and read it in Messaging > Inbox.

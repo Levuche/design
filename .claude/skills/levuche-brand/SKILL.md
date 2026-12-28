@@ -186,7 +186,7 @@ or key in a board, seed file, test or screenshot; the repos are public.
 - A sentence, row or button that isn't always there goes in `[if x]...[end]`
   in the content file, never built on a field that may be empty: `build.py`
   makes it `{{#if x}}...{{/if}}`. The header may name a `preview` line, a
-  `footer` (buyer, seller) and the `typed` fields. The build also writes the
+  `footer` (buyer, seller, seller-choice, team-choice) and the `typed` fields. The build also writes the
   plain text (`out/<id>.txt`); save it with the HTML, so both say the same.
   Run `python3 brand/email/html/test_build.py` after a change.
 - `order-receipt` gets the seller's legal name inside `sellerName` ("Shop

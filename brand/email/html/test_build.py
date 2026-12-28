@@ -141,6 +141,18 @@ EXAMPLES = {
         "may": ["disputeFee", "manySites", "toSend", "requestOnHold", "hasFacts"]},
 }
 
+# What a teammate did to the page (app `src/lib/team-notices.ts`): the app
+# sends the words, so all eight are one email. `workspaceName` is Buildbase's.
+TEAM_NOTICES = ("page_published", "page_version_live", "page_offline", "page_online",
+                "page_address_changed", "page_domain_ready", "page_deleted", "page_restored")
+EXAMPLES |= {
+    f"custom-notification-{name}": {
+        "fields": {"title": "Asha took Desi Origins offline",
+                   "message": "Visitors see that it’s <b>offline</b> until the owner or an admin puts it back.",
+                   "url": "https://app.levuche.com/sites/example", "workspaceName": "Desi Origins"},
+        "one": [], "may": []}
+    for name in TEAM_NOTICES}
+
 
 def variants(example):
     """(name, fields): each form with everything, with nothing, and with each
