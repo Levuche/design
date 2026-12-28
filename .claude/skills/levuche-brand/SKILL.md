@@ -189,6 +189,9 @@ or key in a board, seed file, test or screenshot; the repos are public.
   `footer` (buyer, seller) and the `typed` fields. The build also writes the
   plain text (`out/<id>.txt`); save it with the HTML, so both say the same.
   Run `python3 brand/email/html/test_build.py` after a change.
+- `order-receipt` gets the seller's legal name inside `sellerName` ("Shop
+  (Legal name)"), never as `sellerLegalName`; the refund emails get the two
+  apart. `sellerAddress` is empty for an order that kept none.
 - Email pictures (logo, eight hero pictures) are public Buildbase assets in
   the production org; plain storage URLs, so the same HTML works in dev.
   levuche.com itself is not reachable from cloud sessions, so it can't be
