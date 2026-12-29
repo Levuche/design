@@ -1,7 +1,7 @@
 ---
 id: custom-notification-domain_ending
 category: notification
-hero: billing
+hero: team
 footer: team-choice
 typed: title, message, workspaceName
 lines: message

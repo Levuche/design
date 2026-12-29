@@ -1,7 +1,7 @@
 ---
 id: custom-notification-payout_sent
 category: notification
-hero: earnings
+hero: team
 footer: team-choice
 typed: title, message, workspaceName
 lines: message

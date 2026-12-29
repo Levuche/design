@@ -1,7 +1,7 @@
 ---
 id: custom-notification-payout_failed
 category: notification
-hero: earnings
+hero: team
 footer: team-owners
 typed: title, message, workspaceName
 lines: message

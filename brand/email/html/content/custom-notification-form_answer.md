@@ -1,7 +1,7 @@
 ---
 id: custom-notification-form_answer
 category: notification
-hero: messages
+hero: team
 footer: team-choice
 typed: title, message, workspaceName
 lines: message

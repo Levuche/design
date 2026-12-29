@@ -1,7 +1,7 @@
 ---
 id: custom-notification-seller_needs_info
 category: notification
-hero: earnings
+hero: team
 footer: team-owners
 typed: title, message, workspaceName
 lines: message
