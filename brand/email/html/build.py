@@ -77,6 +77,11 @@ FOOTERS = {
     "seller": [_SELLER],
     "seller-choice": [_SELLER + "[if canChoose] Choose which emails you get: "
                       "Store, under Emails you get.[end]"],
+    # What a teammate did to the page: everyone on its team may get it, and
+    # each person chooses for themselves.
+    "team-choice": ["You get this because you're on the team of {{workspaceName}} on Levuche. "
+                    "To choose which emails you get, open Account from the menu under your "
+                    "name, then Notifications."],
 }
 
 PX = 40  # side padding of the white card

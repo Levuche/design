@@ -212,6 +212,21 @@ menu path:
   and `buyerIp` from `CF-Connecting-IP`, plus `buyerIpCountry`
   (`Levuche/app#350`). A role without it answers 401 or 403.
 
+- **A custom notification's email can't start off and be turned on by each
+  person** (Notifications > Custom): the event's own Email switch off means
+  nobody gets it, whatever they choose; on, with User Control, everyone gets
+  it until they turn it off under Account > Notifications. Any member of a
+  workspace can send one with their own session, to one member or to all,
+  300 an hour for each workspace. Creating the event in the console makes
+  its email, `custom-notification-<slug>`, as an HTML template: save its body
+  with `PATCH /api/emails/templates/<id>/html` (`convert-type` refuses a
+  template that is HTML already). The save warns that `{{title}}`,
+  `{{message}}` and `{{url}}` are "not available": they are what the app
+  sends, so they fill in at send time. `{{url}}` is kept only when it's on
+  the app's own address, and Buildbase adds `{{workspaceName}}`, `{{name}}`
+  and `{{email}}` itself. Levuche's eight for a page's team:
+  `brand/email/html/README.md`.
+
 ## When you learn something
 
 Add it under Pitfalls (symptom, cause, fix) in this file, in your PR.
