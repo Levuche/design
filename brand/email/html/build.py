@@ -82,6 +82,9 @@ FOOTERS = {
     "team-choice": ["You get this because you're on the team of {{workspaceName}} on Levuche. "
                     "To choose which emails you get, open Account from the menu under your "
                     "name, then Notifications."],
+    # One about the page's money or its selling account, which nobody can turn
+    # off: it goes to the owner and the admins.
+    "team-owners": ["You get this because you own or help run {{workspaceName}} on Levuche."],
 }
 
 PX = 40  # side padding of the white card
@@ -263,8 +266,11 @@ def snip_title(title):
             f'font-weight:700;letter-spacing:-0.02em;color:{C["text"]};">{inline(title)}</h1>')
 
 
-def snip_p(text):
-    return f'<p style="{p_style()}">{inline(text)}</p>'
+def snip_p(text, lines=False):
+    """`lines`: the sender's own line breaks stay, for a field that holds a
+    short list (a day's changes, a week's numbers), one to a line."""
+    keep = "white-space:pre-line;" if lines else ""
+    return f'<p style="{p_style()}{keep}">{inline(text)}</p>'
 
 
 def snip_note(text):
@@ -357,6 +363,12 @@ def typed_apart(snippet, meta):
     return snippet
 
 
+def keeps_lines(meta, text) -> bool:
+    """A paragraph that prints a field named in the header's `lines`."""
+    return any("{{%s}}" % field in text
+               for field in filter(None, re.split(r",\s*", meta.get("lines", ""))))
+
+
 def footer_lines(meta):
     """[(line, ifs)] of the email's own footer, or None for the site's links."""
     if "footer" not in meta:
@@ -395,6 +407,8 @@ def body_items(meta, titles, blocks):
             items.append(("html", SNIP[kind](data), f"4px {PX}px 24px", ifs))
         elif kind in ("list", "steps"):
             items.append(("html", SNIP[kind](data), f"0px {PX}px 10px", ifs))
+        elif kind == "p" and keeps_lines(meta, data):
+            items.append(("text", snip_p(data, lines=True), f"0px {PX}px 18px", ifs))
         else:
             items.append(("text", SNIP[kind](data), f"0px {PX}px 18px", ifs))
     items.append(("spacer", "", f"0px {PX}px 20px", ()))

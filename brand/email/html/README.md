@@ -20,9 +20,18 @@ One file per Buildbase template id: every seeded system template (84), and six
 about sales that Buildbase doesn't have yet: `order-refunded`,
 `order-partly-refunded`, `buying-refund-failed`, `selling-sale`,
 `selling-refund-failed`, `selling-dispute-opened`.
-Eight more are the app's own notices to a page's team (`custom-notification-page_*`,
-one for each name under Notifications > Custom): the app sends the words as
-`title`, `message` and `url`, so all eight are the same email.
+Eighteen more are the app's own notices to a page's team
+(`custom-notification-<slug>`, one for each name under Notifications > Custom):
+the app sends the words as `title`, `message` and `url`, so each is the same
+email with its own button. Eight are what a teammate did to the page
+(`page_published` and the like). Ten are sent by the app's server to the people
+it chooses: `page_edited`, `form_answer`, `payout_sent`, `payout_failed`,
+`seller_ready`, `seller_needs_info`, `domain_ending`, `weekly_report`,
+`monthly_report` and `milestone`. A day's changes, an hour's form answers, a
+week or a month come as one email whose `message` holds its lines, one to a
+line (header `lines`, below). The server decides which lines a person gets:
+money lines go only in the copy for the owner and the admins, never by a block
+in the template.
 `<id>` is the Buildbase `templateId`, the same in production and dev.
 
 ## The look
@@ -63,9 +72,13 @@ Three optional lines in the header:
 - `preview`: what an inbox shows after the subject. Without it, the first
   paragraph.
 - `footer`: `buyer` (who sold it, for an email about an order), `seller`,
-  `seller-choice` for one a person can turn off, or `team-choice` for a notice
-  to a page's whole team, which each person can turn off. Without it, the
-  site's links.
+  `seller-choice` for one a person can turn off, `team-choice` for a notice
+  to a page's team, which each person can turn off, or `team-owners` for one
+  to the owner and the admins that nobody can turn off (a payout that failed,
+  a selling account that needs something). Without it, the site's links.
+- `lines`: the fields whose own line breaks stay in the HTML, such as
+  `message` when the sender puts a short list in it, one to a line. Outlook
+  on Windows runs them together; the text part always has them.
 - `typed`: the fields that hold words a person typed, such as names, which get
   a `<bdi>` of their own.
 

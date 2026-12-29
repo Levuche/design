@@ -154,6 +154,21 @@ EXAMPLES |= {
     for name in TEAM_NOTICES}
 
 
+# The notices of part two (money, the selling account, form answers, the day's
+# changes, the week and the month): the app's server sends the words, to the
+# people it chooses, so each is the same email with its own button. A summary
+# or a report sends its lines in `message`, one to a line.
+MORE_NOTICES = ("page_edited", "form_answer", "payout_sent", "payout_failed", "seller_ready",
+                "seller_needs_info", "domain_ending", "weekly_report", "monthly_report", "milestone")
+EXAMPLES |= {
+    f"custom-notification-{name}": {
+        "fields": {"title": "Changes to Desi Origins (3)",
+                   "message": "Asha changed the title & the <b>photo</b>.",
+                   "url": "https://app.levuche.com/sites/example", "workspaceName": "Desi Origins"},
+        "one": [], "may": []}
+    for name in MORE_NOTICES}
+
+
 def variants(example):
     """(name, fields): each form with everything, with nothing, and with each
     optional field missing."""
@@ -209,6 +224,32 @@ class Emails(unittest.TestCase):
                     for link in re.findall(r'href="(http[^"]+)"', card):
                         if link not in (build.SITE, build.OWNER[1]):
                             self.assertIn(unescape(link), text_out)
+
+    def test_a_summary_keeps_its_lines(self):
+        """A field named in `lines` keeps its sender's line breaks in the HTML
+        (the text part has them as sent); no other paragraph does."""
+        md = "## {{title}}\n\n{{message}}\n\nThanks, {{name}}.\n\n[Open]({{url}})"
+        page, text, design = drawn(md, lines="message")
+        kept = re.findall(r'<p style="[^"]*white-space:pre-line;[^"]*">(.*?)</p>', page)
+        self.assertEqual(kept, ["{{message}}"])
+        self.assertIn("white-space:pre-line;", str(design))
+        self.assertIn("{{message}}", text)
+        plain, _, _ = drawn(md)
+        self.assertNotIn("pre-line", plain)
+
+    def test_more_notices_are_one_email_each(self):
+        must = {"payout_failed", "seller_needs_info"}
+        for name in MORE_NOTICES:
+            meta, titles, blocks = build.read_content(
+                HERE / "content" / f"custom-notification-{name}.md")
+            page = build.email_html(meta, titles, blocks)
+            with self.subTest(name=name):
+                self.assertEqual(meta["lines"], "message")
+                self.assertEqual(meta["subject"], "{{title}}")
+                self.assertEqual(page.count("white-space:pre-line;"), 1)
+                # One nobody can turn off says so by not offering the choice.
+                self.assertEqual("To choose which emails you get" in page, name not in must)
+                self.assertIn("{{workspaceName}}", page)
 
     def test_no_order_link_reaches_a_seller(self):
         for path in (HERE / "content").glob("selling-*.md"):
