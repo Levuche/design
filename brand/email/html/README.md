@@ -108,7 +108,9 @@ through the Buildbase MCP), and put its file name in `assets.local.json`.
    with `{ "type": "html", "html": { "html": <out/<id>.html>, "design": <out/<id>.design.json> } }`
    (or `PATCH .../html` with `{ "subject", "html": { "html", "design" } }` once
    the template is HTML: `convert-type` refuses a template that already is,
-   and one made with a custom notification is). Save `out/<id>.txt` with
+   and one made with a custom notification is; there `"design": {}` has
+   Buildbase wrap the HTML in one block itself, and the field can't be
+   left out). Save `out/<id>.txt` with
    `PATCH .../text`, which wants `title`, `description` and `subject` too. Sign-in templates
    (category `auth`) need the "Sign-in emails" switch for AI agents, or go
    in as a proposal (`PUT .../proposal`) that a person applies.
