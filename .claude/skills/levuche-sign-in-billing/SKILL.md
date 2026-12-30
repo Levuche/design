@@ -118,6 +118,15 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
   `/sites/<id>/publish?done=paid|not-paid`; a pack returns to Settings >
   Section packs with `done=pack-…`. Only `workspace:billing:manage` may buy:
   anyone else is redirected back with a plain line, not an error.
+- Always name a currency, dollars included. Buildbase answers a list or a
+  purchase that names none in the org's first currency by letter, so once
+  rupees are on sale everyone would be asked for rupees. In the app, list
+  through `addOnsHere` (`src/lib/currency-here.ts`), never `bb.addOns.list`;
+  on levuche.com, read prices from `pricesHere()`
+  (`src/lib/prices-here.ts`). Both use the visitor's country and fall back to
+  dollars until every add-on has a price in its currency. The country table is
+  in both repos: change both together. How to add a currency:
+  `docs/DEPLOY.md` in the app, "Prices in another currency".
 - On refusal, log status, code, reason and message as JSON
   (`Buildbase did not start the checkout`) and put only a safe tag in the
   URL (`?done=not-bought&why=<CODE>`); `whyNoCheckout` turns known codes
