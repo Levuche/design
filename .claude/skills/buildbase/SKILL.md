@@ -212,10 +212,12 @@ menu path:
   and `buyerIp` from `CF-Connecting-IP`, plus `buyerIpCountry`
   (`Levuche/app#350`). A role without it answers 401 or 403.
 
-- **A custom notification's email can't start off and be turned on by each
-  person** (Notifications > Custom): the event's own Email switch off means
-  nobody gets it, whatever they choose; on, with User Control, everyone gets
-  it until they turn it off under Account > Notifications. Any member of a
+- **A custom notification's email switched off on the event is off for
+  everyone** (Notifications > Custom): nobody gets it, whatever they choose;
+  on, with User Control, everyone gets it until they turn it off under
+  Account > Notifications. To start it off and let each person turn it on,
+  leave the event's Email on and turn "Email starts on" off (with User
+  Control on; needs Buildbase's update of Dec 29, 2026, os#3401). Any member of a
   workspace can send one with their own session, to one member or to all,
   300 an hour for each workspace. Creating the event in the console makes
   its email, `custom-notification-<slug>`, as an HTML template: save its body
@@ -224,8 +226,26 @@ menu path:
   `{{message}}` and `{{url}}` are "not available": they are what the app
   sends, so they fill in at send time. `{{url}}` is kept only when it's on
   the app's own address, and Buildbase adds `{{workspaceName}}`, `{{name}}`
-  and `{{email}}` itself. Levuche's eight for a page's team:
+  and `{{email}}` itself. Levuche's eighteen for a page's team:
   `brand/email/html/README.md`.
+
+- **A notice no person starts is sent by the app's server**, not with a
+  member's session: `POST /api/v1/server/notifications/send` with the org
+  key (its API role needs `notifications_api_sends`, create), to `roles`,
+  `owner`, `userIds` or `everyone`, with `exclude` for the person who did it
+  and an `Idempotency-Key` so a retry tells nobody twice (os#3399). Money, a
+  buyer or a visitor's answer goes to `{ roles: ["admin"], owner: true }`
+  only: the template can't tell roles apart, so the server sends a second
+  copy without those lines to everyone else.
+
+- **Many notices as one email**: send `bundleKey` (and `bundleWindow`, `hour`
+  or `day`) and the email and push of that event wait and go as one, while
+  the bell keeps each (os#3401). The one email gets `title` with the count
+  and `message` as the first five titles, one to a line. An HTML email runs
+  those lines together unless the paragraph keeps line breaks, so a content
+  file for such a notice names `lines: message` in its header. An event with
+  "Offer a daily summary" on lets each person choose At once or Daily summary
+  for themselves.
 
 ## When you learn something
 
