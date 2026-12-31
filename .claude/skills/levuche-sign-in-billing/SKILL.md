@@ -155,7 +155,11 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
 
 - From Buildbase's public billing API (`src/lib/billing.ts`), never from
   copy: add-ons first, then plans in group `levuche`; revalidate 300 s;
-  sample `content/buildbase/billing.json` without an org.
+  sample `content/buildbase/billing.json` without an org, and while Buildbase
+  can't be asked. It is the one copy of our prices in the repo.
+- Copy names a price and never types it: `{price}` (one page), `{sitePrice}`
+  (several pages), `{domainPrice}` (a year of an own domain), filled in by
+  `words` from `pricesHere()`.
 - Buy button (`buy-add-on.tsx`): `usePurchaseAddOn` → Stripe Checkout;
   asks "For which page?" when signed in with several workspaces; signed out
   → sign in to `/pricing?buy=<slug>` then resumes once.
@@ -164,12 +168,21 @@ cancelUrl, metadata })`. `checkout` → redirect to Stripe;
 
 - The Levuche program is the app's own Buildbase program (Billing >
   Selling > Affiliates), one per environment: 30% (`percentBps` 3000),
-  30-day window and hold, $50 least payout, PayPal or Wise, open to join,
+  30-day window and hold, $25 least payout, paid in US dollars, PayPal or Wise, open to join,
   `covers.sources` add-on, credit pack and plan (never `order`: creators'
   sales pay Levuche 5%, so 30% of them would cost more than it earns),
   `tieOn: first_payment`, no `tieDays` (for life), `recurrence: all` (every
-  payment of a subscription earns, owner's choice 2026-12-11). These mirror
-  levuche.com's `AFFILIATE` (`src/lib/affiliate.ts`): change both together.
+  payment of a subscription earns, owner's choice 2026-12-11).
+- levuche.com's `/affiliates` reads the rate, window, hold, payout methods and
+  payout currency from the same guest route as the app (`getAffiliateTerms`,
+  variable `AFFILIATE_PROGRAM_ID`), and works out what an add-on earns from its
+  price in the visitor's currency. `AFFILIATE` in `src/lib/affiliate.ts` only
+  stands in when the program can't be read. The least payout isn't in that
+  answer, so it is typed there (`MIN_PAYOUT_MINOR`). A new rate also needs the
+  affiliate terms and the share picture changed by hand, and the terms promise
+  30 days' notice.
+- One program has one rate for every currency. Buildbase has no rate for a
+  single country.
 - A billing payment carries no referral, so the customer is tied: SDK 1.13
   and later send the kept `?ref=` token at sign-in and claim it for a
   signed-in person (`POST /me/referral`); 1.9 and older never tie, so
